@@ -5,41 +5,61 @@ type IntentLink = {
 };
 
 const DEFAULT_INTENT_LINKS: Omit<IntentLink, 'terms'>[] = [
-  { href: '/randevu', label: 'Ucretsiz kesif ve randevu' },
-  { href: '/hizmetler', label: 'Tum hizmetler' },
-  { href: '/iletisim', label: 'Iletisim ve hizli teklif' },
+  { href: '/randevu', label: 'Ücretsiz keşif ve randevu' },
+  { href: '/hizmetler', label: 'Tüm hizmetler' },
+  { href: '/iletisim', label: 'İletişim ve hızlı teklif' },
 ];
 
 const INTENT_LINKS: IntentLink[] = [
   {
+    href: '/bolgeler/sariyer/maslak-ofis-temizligi',
+    label: 'Maslak ofis temizliği',
+    terms: ['maslak ofis', 'maslak iş yeri', 'maslak plaza'],
+  },
+  {
+    href: '/bolgeler/sariyer/maslak',
+    label: 'Maslak temizlik şirketi',
+    terms: ['maslak temizlik şirketi', 'maslak temizlik'],
+  },
+  {
     href: '/hizmetler/ofis-temizligi',
-    label: 'Ofis Temizligi Hizmeti',
-    terms: ['ofis', 'kurumsal', 'is yeri', 'ofis temizligi'],
+    label: 'Ofis temizliği hizmeti',
+    terms: ['ofis', 'kurumsal', 'iş yeri', 'plaza', 'ofis temizliği'],
   },
   {
     href: '/hizmetler/insaat-sonrasi-temizlik',
-    label: 'Insaat Sonrasi Temizlik',
-    terms: ['insaat', 'tadilat', 'insaat sonrasi', 'tadilat sonrasi'],
+    label: 'İnşaat sonrası temizlik',
+    terms: ['inşaat', 'insaat', 'tadilat', 'teslim', 'sıfır daire', 'inşaat sonrası'],
   },
   {
     href: '/hizmetler/koltuk-yikama',
-    label: 'Koltuk Yikama Hizmeti',
-    terms: ['koltuk', 'yatak', 'yerinde koltuk yikama'],
+    label: 'Koltuk yıkama hizmeti',
+    terms: ['koltuk', 'yatak', 'kanepe', 'yerinde koltuk'],
   },
   {
     href: '/hizmetler/hali-temizligi',
-    label: 'Hali Temizligi Hizmeti',
-    terms: ['hali', 'hali yikama'],
+    label: 'Halı temizliği hizmeti',
+    terms: ['halı', 'hali', 'halı yıkama'],
+  },
+  {
+    href: '/hizmetler/cam-temizligi',
+    label: 'Cam temizliği hizmeti',
+    terms: ['cam temizliği', 'cam silme', 'vitrin cam'],
   },
   {
     href: '/hizmetler/dis-cephe-temizligi',
-    label: 'Dis Cephe ve Cam Temizligi',
-    terms: ['dis cephe', 'cam temizligi', 'ofis cam'],
+    label: 'Dış cephe temizliği',
+    terms: ['dış cephe', 'dis cephe', 'bina cephe', 'plaza cephe'],
   },
   {
     href: '/hizmetler/ev-temizligi',
-    label: 'Detayli Ev Temizligi',
-    terms: ['ev temizligi', 'bos ev', 'tasinma', 'gunluk temizlikci', 'apartman'],
+    label: 'Detaylı ev temizliği',
+    terms: ['ev temizliği', 'boş ev', 'taşınma', 'günlük temizlik', 'apartman', 'villa'],
+  },
+  {
+    href: '/fiyat-hesaplama',
+    label: 'Online fiyat hesaplama',
+    terms: ['fiyat', 'hesaplama', 'ücret', 'maliyet', 'ne kadar'],
   },
 ];
 
@@ -57,4 +77,3 @@ export function resolveIntentLinks(input: string, limit = 4): Array<{ href: stri
   }
   return links;
 }
-

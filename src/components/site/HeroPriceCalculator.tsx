@@ -9,6 +9,7 @@
 'use client';
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import {
   Home,
   Building2,
@@ -20,8 +21,10 @@ import {
   Sparkles,
   Check,
   MapPin,
+  Phone,
+  Calendar,
 } from 'lucide-react';
-import { SITE_CONTACT } from '@/config/site-contact';
+import { SITE_CONTACT, toTelHref } from '@/config/site-contact';
 import {
   SPACE_TYPES,
   ROOM_PRICES,
@@ -373,16 +376,40 @@ export function HeroPriceCalculator({
           </p>
         </div>
 
-        <a
-          href={whatsappHref}
-          target="_blank"
-          rel="nofollow noopener noreferrer"
-          onClick={handleWhatsappClick}
-          className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-500/30 transition-all hover:shadow-emerald-500/50 sm:text-base"
-        >
-          <MessageCircle className="h-5 w-5" />
-          WhatsApp&apos;tan Randevu Al
-        </a>
+        <div className="mt-4 flex flex-col gap-2">
+          <a
+            href={whatsappHref}
+            target="_blank"
+            rel="nofollow noopener noreferrer"
+            onClick={handleWhatsappClick}
+            data-source="price-calc-whatsapp"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-500/30 transition-all hover:shadow-emerald-500/50 sm:text-base"
+          >
+            <MessageCircle className="h-5 w-5" aria-hidden="true" />
+            WhatsApp&apos;tan teklif al
+          </a>
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <Link
+              href="/randevu"
+              data-source="price-calc-randevu"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-emerald-400/50 px-4 py-3 text-sm font-medium text-emerald-100 transition-colors hover:bg-emerald-500/15"
+            >
+              <Calendar className="h-4 w-4" aria-hidden="true" />
+              Ücretsiz keşif
+            </Link>
+            <a
+              href={toTelHref(SITE_CONTACT.phoneE164)}
+              data-source="price-calc-phone"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-slate-500 px-4 py-3 text-sm font-medium text-slate-200 transition-colors hover:border-emerald-500/40"
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              Ara: {SITE_CONTACT.phoneDisplay}
+            </a>
+          </div>
+          <p className="text-center text-[11px] text-slate-400">
+            Tahmini aralık bilgilendirme amaçlıdır; kesin bedel keşif sonrası yazılır.
+          </p>
+        </div>
       </div>
     </div>
   );

@@ -70,6 +70,19 @@ export function buildServicePageSeoLinks(serviceSlug: string, serviceTitle: stri
     { href: '/geo-sss', label: 'İlçe soru-cevap' },
   ];
 
+  if (serviceSlug === 'ofis-temizligi') {
+    hubs.push(
+      { href: '/bolgeler/sariyer/maslak', label: 'Maslak temizlik şirketi' },
+      { href: '/bolgeler/sariyer/maslak-ofis-temizligi', label: 'Maslak ofis temizliği' }
+    );
+  }
+  if (serviceSlug === 'cam-temizligi') {
+    hubs.push({ href: '/hizmetler/dis-cephe-temizligi', label: 'Dış cephe temizliği' });
+  }
+  if (serviceSlug === 'dis-cephe-temizligi') {
+    hubs.push({ href: '/hizmetler/cam-temizligi', label: 'Cam temizliği' });
+  }
+
   const intents = INTENT_LANDINGS.slice(0, 4).map((i) => ({
     href: `/cozumler/${i.slug}`,
     label: i.name,

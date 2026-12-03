@@ -12,6 +12,8 @@ import {
 } from '@/lib/seo';
 import { metadataForParamAwarePage } from '@/lib/param-page-metadata';
 import { StickySeoCtaBar } from '@/components/site/StickySeoCtaBar';
+import { WhyChooseZvt } from '@/components/site/WhyChooseZvt';
+import { SITE_CONTACT, toTelHref } from '@/config/site-contact';
 import { clampMetaDescription, clampMetaTitle } from '@/lib/meta-clamp';
 
 const pageTitle = clampMetaTitle('Temizlik Fiyatları 2026 & Anında Fiyat Hesaplama | İstanbul');
@@ -189,18 +191,34 @@ export default function FiyatHesaplamaPage() {
             <div className="mt-5 flex flex-col justify-center gap-3 sm:flex-row">
               <Link
                 href="/randevu"
-                className="rounded-xl bg-white px-6 py-3 text-sm font-semibold text-emerald-700 transition-transform hover:-translate-y-0.5"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-white px-6 py-3 text-sm font-semibold text-emerald-700 transition-transform hover:-translate-y-0.5"
               >
                 Randevu Oluştur
               </Link>
+              <a
+                href={toTelHref(SITE_CONTACT.phoneE164)}
+                className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/60 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+              >
+                Ara: {SITE_CONTACT.phoneDisplay}
+              </a>
               <Link
                 href="/iletisim"
-                className="rounded-xl border border-white/60 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/60 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-white/10"
               >
                 İletişime Geç
               </Link>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-10 dark:bg-slate-900">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+          <WhyChooseZvt
+            tone="light"
+            contextLabel="Fiyat hesaplama"
+            sourcePrefix="fiyat-hesaplama-why-zvt"
+          />
         </div>
       </section>
 
