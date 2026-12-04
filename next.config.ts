@@ -13,18 +13,24 @@ import type { NextConfig } from "next";
 // SECURITY CONFIGURATION
 // ============================================
 
-/** Content Security Policy (CSP) */
+/**
+ * Content Security Policy (CSP) — public HTML dahil tüm route’larda gönderilir.
+ * Not: `/:path*` bloğunda uzun süre eksikti; Outrun/A brief “CSP present” fail’inin kökü buydu.
+ * Sıkı default-src + bilinen third-party (GA4/Ads, Vercel, Dexter, fonts, Blob).
+ */
 const cspHeader = `
   default-src 'self';
-  script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://apiv4.dextergpt.com;
+  script-src 'self' 'unsafe-eval' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://www.googleadservices.com https://www.google.com https://apiv4.dextergpt.com https://va.vercel-scripts.com;
   style-src 'self' 'unsafe-inline' https://fonts.googleapis.com;
-  font-src 'self' https://fonts.gstatic.com;
-  img-src 'self' data: https: blob: https://zumrutvaditemizlik.com https://*.zumrutvaditemizlik.com https://images.unsplash.com https://*.public.blob.vercel-storage.com;
-  media-src 'self';
-  connect-src 'self' https://vitals.vercel-insights.com https://www.google-analytics.com https://apiv4.dextergpt.com;
+  font-src 'self' https://fonts.gstatic.com data:;
+  img-src 'self' data: https: blob: https://zumrutvaditemizlik.com https://*.zumrutvaditemizlik.com https://images.unsplash.com https://*.public.blob.vercel-storage.com https://www.google.com https://www.google.com.tr https://www.googletagmanager.com;
+  media-src 'self' blob:;
+  connect-src 'self' https://vitals.vercel-insights.com https://va.vercel-scripts.com https://*.vercel-insights.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com https://www.google.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://apiv4.dextergpt.com https://*.public.blob.vercel-storage.com;
+  frame-src 'self' https://www.googletagmanager.com https://www.google.com;
+  worker-src 'self' blob:;
   frame-ancestors 'none';
   base-uri 'self';
-  form-action 'self';
+  form-action 'self' https://wa.me;
   upgrade-insecure-requests;
 `.replace(/\s+/g, ' ').trim();
 
@@ -211,10 +217,14 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-      // All other routes
+      // All other routes (CSP burada yoktu → canlı HTML’de header boş görünüyordu)
       {
         source: '/:path*',
         headers: [
+          {
+            key: 'Content-Security-Policy',
+            value: cspHeader,
+          },
           {
             key: 'X-XSS-Protection',
             value: '1; mode=block',
@@ -249,6 +259,38 @@ const nextConfig: NextConfig = {
       {
         source: '/llms-full.txt',
         headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+      // RFC 9116 — Outrun security.txt (+ legacy /security.txt fallback)
+      {
+        source: '/.well-known/security.txt',
+        headers: [
+          { key: 'Content-Type', value: 'text/plain; charset=utf-8' },
+          { key: 'Cache-Control', value: 'public, max-age=86400' },
+          { key: 'X-Robots-Tag', value: 'noindex' },
+        ],
+      },
+      {
+        source: '/security.txt',
+        headers: [
+          { key: 'Content-Type', value: 'text/plain; charset=utf-8' },
+          { key: 'Cache-Control', value: 'public, max-age=86400' },
+          { key: 'X-Robots-Tag', value: 'noindex' },
+        ],
+      },
+      {
+        source: '/humans.txt',
+        headers: [
+          { key: 'Content-Type', value: 'text/plain; charset=utf-8' },
+          { key: 'Cache-Control', value: 'public, max-age=86400' },
+          { key: 'X-Robots-Tag', value: 'noindex' },
+        ],
+      },
+      {
+        source: '/manifest.webmanifest',
+        headers: [
+          { key: 'Content-Type', value: 'application/manifest+json; charset=utf-8' },
+          { key: 'Cache-Control', value: 'public, max-age=86400' },
+        ],
       },
     ];
   },

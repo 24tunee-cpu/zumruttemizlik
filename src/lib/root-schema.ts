@@ -81,6 +81,51 @@ export async function buildRootSchemaGraphJson(): Promise<string> {
   );
   const uniqueSameAs = [...new Set(sameAs)];
 
+  /** Outrun: knowsAbout Organization üzerinde aranır; konular doğrulanmış hizmet/bölge (uydurma ISO/yıl yok). */
+  const knowsAbout = [
+    'Sarıyer temizlik',
+    'Zekeriyaköy villa temizliği',
+    'Ferahevler temizlik',
+    'Maslak ofis temizliği',
+    'İnşaat sonrası temizlik',
+    'Ofis temizliği',
+    'Ev temizliği',
+    'Koltuk ve halı yıkama',
+    'Cam ve dış cephe temizliği',
+    'Uskumruköy temizlik',
+  ];
+
+  const areaServed = GEO_AREA_SERVED_PRIORITY.map((name) => {
+    const isAdmin =
+      name === 'İstanbul' || name.includes('Yakası') || name === 'İstanbul Avrupa Yakası';
+    return {
+      '@type': isAdmin ? 'AdministrativeArea' : 'City',
+      name,
+    };
+  });
+
+  /** Fiyat/AggregateRating yok — yalnızca hizmet adı + URL (GSC recovery uyumu). */
+  const offerListElement = SERVICE_LANDINGS.map((s, index) => ({
+    '@type': 'Offer',
+    position: index + 1,
+    itemOffered: {
+      '@type': 'Service',
+      name: s.name,
+      description: s.shortPitch,
+      url: `${base}/hizmetler/${s.slug}`,
+      areaServed: areaServed.slice(0, 5),
+      provider: { '@id': `${base}/#business` },
+    },
+  }));
+
+  const hasOfferCatalog = {
+    '@type': 'OfferCatalog',
+    name: 'Temizlik hizmetleri',
+    itemListElement: offerListElement,
+  };
+
+  const makesOffer = offerListElement;
+
   const organization: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
@@ -104,29 +149,10 @@ export async function buildRootSchemaGraphJson(): Promise<string> {
       postalCode: GEO_NAP.postalCode,
       addressCountry: GEO_NAP.addressCountry,
     },
+    knowsAbout,
+    hasOfferCatalog,
     ...(uniqueSameAs.length > 0 ? { sameAs: uniqueSameAs } : {}),
   };
-
-  const areaServed = GEO_AREA_SERVED_PRIORITY.map((name) => {
-    const isAdmin =
-      name === 'İstanbul' || name.includes('Yakası') || name === 'İstanbul Avrupa Yakası';
-    return {
-      '@type': isAdmin ? 'AdministrativeArea' : 'City',
-      name,
-    };
-  });
-
-  const makesOffer = SERVICE_LANDINGS.map((s) => ({
-    '@type': 'Offer',
-    itemOffered: {
-      '@type': 'Service',
-      name: s.name,
-      description: s.shortPitch,
-      url: `${base}/hizmetler/${s.slug}`,
-      areaServed: areaServed.slice(0, 5),
-      provider: { '@id': `${base}/#business` },
-    },
-  }));
 
   const localBusiness: Record<string, unknown> = {
     '@context': 'https://schema.org',
@@ -168,15 +194,8 @@ export async function buildRootSchemaGraphJson(): Promise<string> {
     ],
     areaServed,
     makesOffer,
-    knowsAbout: [
-      'Sarıyer temizlik',
-      'Zekeriyaköy villa temizliği',
-      'Ferahevler temizlik',
-      'İnşaat sonrası temizlik',
-      'Ofis temizliği',
-      'Ev temizliği',
-      'Uskumruköy temizlik',
-    ],
+    hasOfferCatalog,
+    knowsAbout,
     priceRange: '₺₺',
     hasMap:
       process.env.NEXT_PUBLIC_GBP_URL?.trim() ||

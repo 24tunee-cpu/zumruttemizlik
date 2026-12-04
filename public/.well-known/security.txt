@@ -1,0 +1,6 @@
+Contact: mailto:vedatgunenn@gmail.com
+Expires: 2027-12-04T00:00:00.000Z
+Preferred-Languages: tr, en
+Canonical: https://www.zumrutvaditemizlik.com/.well-known/security.txt
+Policy: https://www.zumrutvaditemizlik.com/gizlilik
+Acknowledgments: https://www.zumrutvaditemizlik.com/hakkimizda

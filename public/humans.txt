@@ -1,0 +1,12 @@
+/* TEAM */
+Company: Zümrüt Vadi Temizlik
+Contact: vedatgunenn@gmail.com
+Phone: +90 551 925 09 43
+Location: Ferahevler, Şen Aydın Sok. No:10, 34457 Sarıyer/İstanbul
+Site: https://www.zumrutvaditemizlik.com
+
+/* SITE */
+Standards: HTML5, Schema.org JSON-LD, llms.txt
+Language: tr-TR
+Doctype: HTML5
+Last update: 2026-12-04

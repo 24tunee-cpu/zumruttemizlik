@@ -156,5 +156,7 @@ function isCanonicalPublicPath(pathname: string): boolean {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|robots.txt|.*sitemap\\.xml$).*)'],
+  matcher: [
+    '/((?!_next/static|_next/image|favicon\\.ico|favicon\\.svg|robots\\.txt|security\\.txt|humans\\.txt|manifest\\.webmanifest|\\.well-known/|.*sitemap\\.xml$).*)',
+  ],
 };

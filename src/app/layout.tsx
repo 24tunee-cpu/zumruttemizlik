@@ -112,8 +112,12 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     ...rootMetadataBase,
     ...(googleVerify ? { verification: { google: googleVerify } } : {}),
+    manifest: "/manifest.webmanifest",
     icons: {
-      icon: [{ url: iconHref }],
+      icon: [
+        { url: "/favicon.svg", type: "image/svg+xml" },
+        { url: iconHref, type: "image/x-icon" },
+      ],
       shortcut: iconHref,
       apple: [{ url: iconHref }],
     },

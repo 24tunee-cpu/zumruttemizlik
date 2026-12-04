@@ -5,6 +5,11 @@ import { getSiteUrl } from '@/lib/seo';
  * Dinamik robots.txt — ortam URL’si ve sitemap adresi `getSiteUrl()` ile uyumludur.
  * Not: Crawl-delay Google tarafından yok sayılır (zararsız gürültü); Bing vb. için tutulur.
  * IndexNow anahtarı yoksa autopilot uyarı verir — robots bunu engellemez.
+ *
+ * AI crawler politikası (GEO): arama + kullanıcı-tetiklemeli fetch + (bilinçli) eğitim/grounding Allow.
+ * Admin/api/login ve query gürültüsü tüm gruplarda aynı Disallow (RFC 9309: kendi grubu *’ı tamamen değiştirir).
+ *
+ * Kaynaklar: Outrun GEO methodology · OpenAI bots · Anthropic · Perplexity · SEJ Nov 2026 UA list
  * @see https://nextjs.org/docs/app/api-reference/file-conventions/metadata/robots
  */
 export default function robots(): MetadataRoute.Robots {
@@ -33,43 +38,89 @@ export default function robots(): MetadataRoute.Robots {
     );
   }
 
+  /** Ortak public kural — her explicit grupta tekrarla (RFC 9309). */
+  const publicAllow = {
+    allow: '/' as const,
+    disallow,
+  };
+
   return {
     rules: [
       {
         userAgent: '*',
-        allow: '/',
-        disallow,
+        ...publicAllow,
         crawlDelay: 1,
       },
       {
         userAgent: 'Googlebot',
-        allow: '/',
-        disallow,
+        ...publicAllow,
         crawlDelay: 0.5,
       },
       {
-        userAgent: ['Bingbot', 'Slurp', 'DuckDuckBot'],
-        allow: '/',
-        disallow,
+        // Klasik arama + Apple Spotlight/Siri (Applebot-Extended = eğitim token’ı, ayrı grupta)
+        userAgent: ['Bingbot', 'bingbot', 'Slurp', 'DuckDuckBot', 'Applebot', 'Yandex', 'YandexBot'],
+        ...publicAllow,
         crawlDelay: 1,
       },
       {
-        // GEO/AEO: AI crawler’lar public içeriğe erişebilir (admin/api hariç)
+        /**
+         * AI / generative SEARCH index — Outrun “named explicitly” + vendor search opt-in.
+         * Kritik üçlü: OAI-SearchBot, Claude-SearchBot, PerplexityBot.
+         * Ek: DuckAssistBot, Amzn-SearchBot, MistralAI-Index, Meta AI index, Exa (place RAG).
+         */
+        userAgent: [
+          'OAI-SearchBot',
+          'Claude-SearchBot',
+          'PerplexityBot',
+          'DuckAssistBot',
+          'Amzn-SearchBot',
+          'MistralAI-Index',
+          'meta-webindexer',
+          'ExaSearchBot',
+          'Diffbot',
+        ],
+        ...publicAllow,
+        crawlDelay: 2,
+      },
+      {
+        /**
+         * Kullanıcı tetiklemeli fetch (ChatGPT/Claude/Perplexity “sayfayı aç”).
+         * Bazıları robots’u kısmen yok sayabilir; yine de niyet = Allow + aynı Disallow.
+         */
+        userAgent: [
+          'ChatGPT-User',
+          'Claude-User',
+          'Perplexity-User',
+          'Amzn-User',
+          'MistralAI-User',
+          'Google-Agent',
+          'Google-CloudVertexBot',
+          'meta-externalfetcher',
+          'OAI-AdsBot',
+        ],
+        ...publicAllow,
+        crawlDelay: 2,
+      },
+      {
+        /**
+         * Eğitim / grounding / corpus — ZVT GEO politikası: Allow (opt-out değil).
+         * Search görünürlüğü yukarıdaki search grubundan gelir; bu grup grounding/citability için.
+         */
         userAgent: [
           'GPTBot',
-          'ChatGPT-User',
-          'OAI-SearchBot',
           'ClaudeBot',
           'anthropic-ai',
           'Google-Extended',
-          'PerplexityBot',
           'Applebot-Extended',
+          'Amazonbot',
+          'MistralAI-Training',
           'Bytespider',
           'CCBot',
           'meta-externalagent',
+          'facebookexternalhit',
+          'Facebot',
         ],
-        allow: '/',
-        disallow,
+        ...publicAllow,
         crawlDelay: 2,
       },
     ],

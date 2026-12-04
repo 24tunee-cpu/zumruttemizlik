@@ -1,0 +1,38 @@
+{
+  "name": "Zümrüt Vadi Temizlik",
+  "short_name": "ZVT Temizlik",
+  "description": "Sarıyer ve Zekeriyaköy odaklı ev, ofis, inşaat sonrası ve koltuk/halı temizliği.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "lang": "tr-TR",
+  "dir": "ltr",
+  "background_color": "#ffffff",
+  "theme_color": "#00A86B",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/logo.ico",
+      "sizes": "48x48",
+      "type": "image/x-icon",
+      "purpose": "any"
+    }
+  ]
+}
