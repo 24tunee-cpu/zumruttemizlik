@@ -51,7 +51,7 @@ Bu dosya **tek ana anayasadır**. Üçüncü taraf Agent Skills (ör. `garrettjs
 | Adres (GBP=kod) | `Ferahevler, Şen Aydın Sok. No:10, 34457 Sarıyer/İstanbul` — `site-contact.ts` |
 | Maps | `https://maps.app.goo.gl/bdbJ7VSdWcWYcKmV7` |
 | Öncelik bölge (içerik) | Sarıyer / Zekeriyaköy ağırlıklı; Avrupa Yakası + İstanbul geneli hizmet anlatımı |
-| GBP birincil kategori | Temizlik Hizmetleri · saat: 24 saat açık · skor: 4.9 (12 yorum, 2026-11-02) |
+| GBP birincil kategori | Temizlik Hizmetleri · saat: 24 saat açık · skor: 4.9 (17 yorum, 2026-12-04) · Peyzaj/Tekne kaldırıldı (panel) |
 
 **Doğrulandı (2026-11-02):** İşyeri adresi + telefon + 7/24 GBP ile site hizalı.  
 **GBP panelinde manuel:** Peyzaj Mimarı ve (yoksa) Tekne temizliği kategorilerini kaldır; açıklamadan peyzaj çıkar.  
@@ -296,6 +296,7 @@ Her öneride: fayda · risk · efor · öncelik. Trafik/sıralama garantisi yok.
 | 2026-11-02 | Keşif sertleştirme: dürüst sitemap lastmod (`sitemap-lastmod`), WebSub hub+ping, galeri image sitemap, IndexNow proxy yedek, discovery-notify |
 | 2026-11-02 | Local SEO Skills (Garrett) user-global kuruldu; §0 hiyerarşi + `.cursor/skills/zvt-local-seo` köprü — AGENTS üstün, ücretli MCP varsayılan kapalı |
 | 2026-11-02 | A2 kapanış: NAP=GBP Ferahevler Şen Aydın No:10/34457, pin, sameAs Maps URL, llms/identity; Peyzaj kategorisi GBP’de kaldırılacak |
+| 2026-12-04 | GBP 4.9·17 yorum; Peyzaj/Tekne panelde kaldırıldı; social sameAs (YT/FB/IG/Pin/LI) + trust-signals 17; AI-öneri nihai rapor |
 | 2026-11-02 | Local SEO kod paketi: `gbp-links` UTM + Place ID yorum, sticky/footer Harita, citation tracker UI, SSS topic A6, A5 semt×hizmet, soft district claim + localized pair FAQ |
 | 2026-11-02 | SEO Beast OS: `.cursor/skills/zvt-seo-beast` + guardrails rule + `trust-signals.ts`; AGENTS §0 hiyerarşi güncellendi |
 | 2026-11-02 | Peak skill pack: progressive refs (verified-facts, AEO/GEO, discovery), `zvt-garrett-dispatch`, `zvt-programmatic-landing`, local GBP/citation/review refs |

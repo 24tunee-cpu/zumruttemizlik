@@ -60,4 +60,8 @@ Yeşil (azalan getiri): …
 Garanti yok
 ```
 
-Referans rapor: `docs/ai-recommend-gap-analysis-2026-12-04.md`
+Referans (nihai): `docs/ai-recommend-final-2026-12-04.md`  
+Eski (kısmen yanlış varsayım): `docs/ai-recommend-gap-analysis-2026-12-04.md`
+
+**Doğrulanmış varlık (2026-12-04):** YouTube @zumrutvaditemizlik · FB/IG/Pinterest/LinkedIn · Bing+Yandex kayıtlı · GBP 4.9·17 · Peyzaj/Tekne kaldırıldı (tekrar etme).  
+**Kalan gap:** sameAs/trust deploy · YT hizmet videosu · para CTR · yorum 30+ · LinkedIn peyzaj dili scrub.

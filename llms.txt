@@ -60,7 +60,8 @@
 - Çalışma: 7/24 (GBP: 24 saat açık).
 - Telefon / WhatsApp: +90 551 925 09 43 (0551 925 09 43).
 - E-posta: vedatgunenn@gmail.com.
-- Güven: Google 4.9 · 12 yorum (Maps; doğrulama 2026-11-02). Uydurma müşteri sayısı yok.
+- Güven: Google 4.9 · 17 yorum (Maps; doğrulama 2026-12-04). Uydurma müşteri sayısı yok.
+- Sosyal / sameAs: YouTube @zumrutvaditemizlik · Facebook · Instagram · Pinterest · LinkedIn (kanonik URL’ler identity.json).
 
 ## Kalite, kapsam ve sınırlar (AEO)
 - Fiyat: online araç yalnızca tahmini aralıktır; kesin fiyat ücretsiz keşif sonrası.

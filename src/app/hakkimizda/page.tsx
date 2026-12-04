@@ -102,8 +102,12 @@ const organizationSchema = {
     "availableLanguage": ["Turkish"]
   },
   "sameAs": [
-    "https://facebook.com/zumrutvaditemizlik",
-    "https://instagram.com/zumrutvaditemizlik"
+    SITE_CONTACT.social.youtube,
+    SITE_CONTACT.social.facebook,
+    SITE_CONTACT.social.instagram,
+    SITE_CONTACT.social.pinterest,
+    SITE_CONTACT.social.linkedin,
+    SITE_CONTACT.gbpMapsUrl,
   ]
 };
 

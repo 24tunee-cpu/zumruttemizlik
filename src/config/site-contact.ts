@@ -37,6 +37,18 @@ export const SITE_CONTACT = {
   /** Doğrulanmış GBP genel bağlantılar */
   gbpMapsUrl: 'https://maps.app.goo.gl/bdbJ7VSdWcWYcKmV7',
   gbpShareUrl: 'https://share.google/HlN1m0SZOleCgw6ZO',
+
+  /**
+   * Off-site entity / sameAs — AI + schema graph (2026-12-04 doğrulandı: hesaplar mevcut).
+   * Env varsa env üstün; yoksa bu kanonik URL’ler kullanılır.
+   */
+  social: {
+    youtube: 'https://www.youtube.com/@zumrutvaditemizlik',
+    facebook: 'https://www.facebook.com/people/Z%C3%BCmr%C3%BCt-Vadi-Temizlik/61591126602647/',
+    instagram: 'https://www.instagram.com/zumrutvaditemizlik/',
+    pinterest: 'https://tr.pinterest.com/zumrutvaditemizlik/',
+    linkedin: 'https://www.linkedin.com/company/z%C3%BCmr%C3%BCt-vadi-temizlik',
+  },
   /**
    * Google Place ID — yorum deep-link (doğrulandı 2026-11-02).
    * Override: NEXT_PUBLIC_GBP_PLACE_ID veya admin Haritalar externalPlaceId

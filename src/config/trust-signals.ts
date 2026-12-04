@@ -6,10 +6,10 @@
 import { SITE_CONTACT } from '@/config/site-contact';
 
 export const VERIFIED_TRUST = {
-  /** GBP / Maps aggregate — manuel doğrulama 2026-11-02 */
+  /** GBP / Maps aggregate — manuel doğrulama 2026-12-04 (panel screenshot: 4.9 · 17) */
   googleRating: 4.9,
-  googleReviewCount: 12,
-  verifiedAt: '2026-11-02',
+  googleReviewCount: 17,
+  verifiedAt: '2026-12-04',
   sourceLabel: 'Google',
   mapsPath: '/harita-ve-yorumlar',
   placeId: SITE_CONTACT.gbpPlaceId,

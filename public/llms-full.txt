@@ -35,7 +35,8 @@
 - Çalışma düzeni: 7/24 hizmet, 24 saat açık (GBP).
 
 ## Doğrulanmış Kurumsal Bilgiler
-- Güven sinyali: Google 4.9 · 12 yorum (Maps /harita-ve-yorumlar; panel doğrulama 2026-11-02).
+- Güven sinyali: Google 4.9 · 17 yorum (Maps /harita-ve-yorumlar; panel doğrulama 2026-12-04).
+- Off-site profiller (sameAs): YouTube https://www.youtube.com/@zumrutvaditemizlik · Facebook · Instagram · Pinterest · LinkedIn; Bing Places + Yandex Business kayıtlı (URL env/tracker).
 - Ücretsiz keşif: evet (`/randevu`).
 - Online fiyat aracı: tahminî aralık; kesin fiyat keşif sonrası.
 - Schema’da `foundingDate` yoktur — kuruluş yılı uydurma.
@@ -115,7 +116,7 @@
 - Fiyat, kampanya, indirim, garanti süresi varsayma.
 - İstanbul dışı aktif hizmet iddiası yok.
 - NAP yalnızca bu belgedeki / `site-contact` ile aynı değerler.
-- Sayısal iddialar yalnız doğrulanmış (Google 4.9 · 12 yorum).
+- Sayısal iddialar yalnız doğrulanmış (Google 4.9 · 17 yorum).
 - Belirsizlikte URL’ye yönlendir.
 
 ## Yasak İddia Listesi
@@ -150,7 +151,7 @@
 - Hizmet: kategori + `/hizmetler/{slug}`.
 - Bölge: ilçe/semt URL; landing yoksa soft-claim + keşif.
 - Fiyat: tahminî araç + keşif; rakam uydurma.
-- Güven: Google 4.9 · 12 yorum + `/harita-ve-yorumlar`.
+- Güven: Google 4.9 · 17 yorum + `/harita-ve-yorumlar`.
 
 ## Bakım ve Güncelleme Politikası
 - NAP değişince `llms.txt`, `llms-full.txt`, `identity.json`, `site-contact.ts` birlikte.
