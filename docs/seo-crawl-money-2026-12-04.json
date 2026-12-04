@@ -1,0 +1,669 @@
+{
+  "generatedAt": "2026-12-04T10:42:52.823Z",
+  "base": "https://www.zumrutvaditemizlik.com",
+  "pageCount": 47,
+  "bySev": {
+    "High": 0,
+    "Medium": 8,
+    "Low": 0,
+    "Info": 0
+  },
+  "top": [
+    {
+      "sev": "Medium",
+      "code": "missing_title",
+      "msg": "Title yok",
+      "url": "https://www.zumrutvaditemizlik.com/llms.txt"
+    },
+    {
+      "sev": "Medium",
+      "code": "missing_meta_desc",
+      "msg": "Meta description yok",
+      "url": "https://www.zumrutvaditemizlik.com/llms.txt"
+    },
+    {
+      "sev": "Medium",
+      "code": "missing_canonical",
+      "msg": "Canonical yok",
+      "url": "https://www.zumrutvaditemizlik.com/llms.txt"
+    },
+    {
+      "sev": "Medium",
+      "code": "missing_h1",
+      "msg": "H1 yok",
+      "url": "https://www.zumrutvaditemizlik.com/llms.txt"
+    },
+    {
+      "sev": "Medium",
+      "code": "missing_title",
+      "msg": "Title yok",
+      "url": "https://www.zumrutvaditemizlik.com/sitemap.xml"
+    },
+    {
+      "sev": "Medium",
+      "code": "missing_meta_desc",
+      "msg": "Meta description yok",
+      "url": "https://www.zumrutvaditemizlik.com/sitemap.xml"
+    },
+    {
+      "sev": "Medium",
+      "code": "missing_canonical",
+      "msg": "Canonical yok",
+      "url": "https://www.zumrutvaditemizlik.com/sitemap.xml"
+    },
+    {
+      "sev": "Medium",
+      "code": "missing_h1",
+      "msg": "H1 yok",
+      "url": "https://www.zumrutvaditemizlik.com/sitemap.xml"
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.zumrutvaditemizlik.com/",
+      "status": 200,
+      "title": "İstanbul Temizlik Şirketi | Sarıyer ve Zekeriyaköy",
+      "description": "Sarıyer ve Zekeriyaköy’de ev, ofis ve inşaat sonrası temizlik. Google 4.9 · 12 yorum. Ücretsiz keşif, aynı gün randevu — hemen ara: 0551 925 09 43.",
+      "canonical": "https://www.zumrutvaditemizlik.com",
+      "h1": "Zümrüt Vadi TemizlikSarıyer & Zekeriyaköy temizlik şirketi",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 8232,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler",
+      "status": 200,
+      "title": "İstanbul Temizlik Hizmetleri | Zümrüt Vadi Temizlik",
+      "description": "Zekeriyaköy, Sarıyer ve İstanbul Avrupa Yakası&#x27;nda ev, ofis, inşaat sonrası, halı-koltuk yıkama ve dış cephe temizliği. Ücretsiz keşif ve online fiyat hesapl…",
+      "canonical": "https://www.zumrutvaditemizlik.com/hizmetler",
+      "h1": "İstanbul Temizlik Hizmetleri",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 4561,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler/ev-temizligi",
+      "status": 200,
+      "title": "Ev Temizliği İstanbul | Sarıyer & Zekeriyaköy",
+      "description": "İstanbul ev temizliği: Sarıyer / Zekeriyaköy villa & daire. Ücretsiz keşif, şeffaf kapsam. Fiyat hesapla veya ara.",
+      "canonical": "https://www.zumrutvaditemizlik.com/hizmetler/ev-temizligi",
+      "h1": "Ev Temizliği — İstanbul",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 6742,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler/insaat-sonrasi-temizlik",
+      "status": 200,
+      "title": "İnşaat Sonrası Temizlik İstanbul | Fiyat & Teslim",
+      "description": "İnşaat sonrası temizlik İstanbul: ince toz, tadilat teslim. Sarıyer odaklı ekip. Ücretsiz keşif, şeffaf kapsam ve fiyat.",
+      "canonical": "https://www.zumrutvaditemizlik.com/hizmetler/insaat-sonrasi-temizlik",
+      "h1": "İnşaat Sonrası Temizlik — İstanbul",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 6713,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler/ofis-temizligi",
+      "status": 200,
+      "title": "Ofis Temizliği İstanbul | Kurumsal & Plaza",
+      "description": "İstanbul ofis temizliği: plaza, işyeri, mesai dışı. Maslak–Sarıyer hattı. Ücretsiz keşif ve periyodik paket — teklif al.",
+      "canonical": "https://www.zumrutvaditemizlik.com/hizmetler/ofis-temizligi",
+      "h1": "Ofis Temizliği — İstanbul",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 6600,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler/cam-temizligi",
+      "status": 200,
+      "title": "Cam Temizliği İstanbul | Ofis & Villa Cam Silme",
+      "description": "İstanbul cam temizliği: ofis, villa, vitrin. Sarıyer hattı ekip, ücretsiz keşif. İç/dış cam — fiyat hesapla veya hemen ara.",
+      "canonical": "https://www.zumrutvaditemizlik.com/hizmetler/cam-temizligi",
+      "h1": "Cam Temizliği — İstanbul",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 6192,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler/dis-cephe-temizligi",
+      "status": 200,
+      "title": "Dış Cephe Temizliği İstanbul | Cam & Bina Cephe",
+      "description": "İstanbul dış cephe temizliği: cam/cephe, güvenli erişim, su izi giderme. Sarıyer–Zekeriyaköy hattı. Ücretsiz keşif — fiyat hesapla veya ara.",
+      "canonical": "https://www.zumrutvaditemizlik.com/hizmetler/dis-cephe-temizligi",
+      "h1": "Dış Cephe Temizliği — İstanbul",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 6291,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler/koltuk-yikama",
+      "status": 200,
+      "title": "Koltuk Yıkama İstanbul | Yerinde Kanepe Temizliği",
+      "description": "İstanbul koltuk yıkama: yerinde kanepe/döşeme. Sarıyer hattı ekip, ücretsiz keşif. Hızlı randevu — ara veya fiyat hesapla.",
+      "canonical": "https://www.zumrutvaditemizlik.com/hizmetler/koltuk-yikama",
+      "h1": "Koltuk Yıkama — İstanbul",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 6302,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler/hali-temizligi",
+      "status": 200,
+      "title": "Halı Temizliği İstanbul | Profesyonel Halı Yıkama",
+      "description": "İstanbul halı temizliği ve halı yıkama. El dokuma ve makine halısına özel yöntemler, leke ve alerjen giderme. Ücretsiz bilgi için arayın.",
+      "canonical": "https://www.zumrutvaditemizlik.com/hizmetler/hali-temizligi",
+      "h1": "Halı Temizliği — İstanbul",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 6364,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler",
+      "status": 200,
+      "title": "İstanbul İlçe Temizlik Hizmetleri | Sarıyer",
+      "description": "Zekeriyaköy, Sarıyer, Beşiktaş, Şişli ve İstanbul&#x27;un 18 ilçesinde ev, ofis, inşaat sonrası temizlik. İlçe sayfaları ve ücretsiz keşif.",
+      "canonical": "https://www.zumrutvaditemizlik.com/bolgeler",
+      "h1": "İlçe Bazlı Temizlik Hizmetleri",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 5913,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer",
+      "status": 200,
+      "title": "Sarıyer Temizlik Şirketi | Ev & Zekeriyaköy Villa",
+      "description": "Sarıyer temizlik şirketi: ev, villa, inşaat sonrası. Zekeriyaköy odaklı. Google 4.9 · 12 yorum. Ücretsiz keşif · fiyat hesapla.",
+      "canonical": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer",
+      "h1": "Sarıyer Temizlik Şirketi — Ev & Zekeriyaköy Villa",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 6853,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/ev-temizligi",
+      "status": 200,
+      "title": "Sarıyer Ev Temizliği | Zekeriyaköy Villa",
+      "description": "Sarıyer ev temizliği: Zekeriyaköy villa & site. Ücretsiz keşif, şeffaf kapsam. Fiyat hesapla veya hemen ara — aynı gün dönüş.",
+      "canonical": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/ev-temizligi",
+      "h1": "Sarıyer Ev Temizliği",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 6844,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/insaat-sonrasi-temizlik",
+      "status": 200,
+      "title": "Sarıyer İnşaat Sonrası Temizlik | Fiyat",
+      "description": "Sarıyer inşaat sonrası temizlik: ince toz, teslim checklist. Villa & yeni teslim. Ücretsiz keşif, net kapsam ve fiyat.",
+      "canonical": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/insaat-sonrasi-temizlik",
+      "h1": "Sarıyer İnşaat Sonrası Temizlik",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 6942,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/ofis-temizligi",
+      "status": 200,
+      "title": "Sarıyer Ofis Temizliği | Maslak Plaza",
+      "description": "Sarıyer ofis temizliği: Maslak plaza & işyeri. Mesai dışı plan, ücretsiz keşif. Kurumsal hijyen paketi — teklif için ara.",
+      "canonical": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/ofis-temizligi",
+      "h1": "Sarıyer Ofis Temizliği",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 6835,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/cam-temizligi",
+      "status": 200,
+      "title": "Sarıyer Cam Temizliği | Villa & Ofis",
+      "description": "Sarıyer cam temizliği: villa, site, ofis. İç/dış cam, ücretsiz keşif. Zekeriyaköy ve Boğaz hattı ekip. Fiyat hesapla veya ara.",
+      "canonical": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/cam-temizligi",
+      "h1": "Sarıyer Cam Temizliği",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 6622,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/dis-cephe-temizligi",
+      "status": 200,
+      "title": "Sarıyer Dış Cephe Temizliği | Ücretsiz Keşif",
+      "description": "Sarıyer dış cephe temizliği (cam & bina). Konumda öne çıkan hizmet — ücretsiz keşif, güvenli erişim. Zekeriyaköy–Boğaz hattı. Hemen ara.",
+      "canonical": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/dis-cephe-temizligi",
+      "h1": "Sarıyer Dış Cephe Temizliği — Ücretsiz Keşif",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 6659,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/koltuk-yikama",
+      "status": 200,
+      "title": "Sarıyer Koltuk Yıkama | Yerinde Temizlik",
+      "description": "Sarıyer koltuk yıkama: yerinde kanepe/döşeme. Ücretsiz keşif, hızlı randevu. Zekeriyaköy–Maslak hattı. Fiyat için yazın veya ara.",
+      "canonical": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/koltuk-yikama",
+      "h1": "Sarıyer Koltuk Yıkama",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 6801,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/hali-temizligi",
+      "status": 200,
+      "title": "Sarıyer Halı Temizliği | Zümrüt Vadi Temizlik",
+      "description": "Sarıyer halı temizliği: Halı tipine göre doğru ürün ve teknikle derinlemesine hijyen sağlarız. Maslak, Zekeriyaköy, Tarabya ve yakın mahalleler. Boğaz hattı…",
+      "canonical": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/hali-temizligi",
+      "h1": "Sarıyer Halı Temizliği",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 6816,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/zekeriyakoy",
+      "status": 200,
+      "title": "Zekeriyaköy Temizlik Şirketi | Villa Ev Temizliği",
+      "description": "Zekeriyaköy temizlik şirketi: villa, site, inşaat sonrası, cam. Ücretsiz keşif, aynı gün randevu. Fiyat hesapla veya hemen ara.",
+      "canonical": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/zekeriyakoy",
+      "h1": "Zekeriyaköy Temizlik Şirketi",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 5581,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/zekeriyakoy-ev-temizligi",
+      "status": 200,
+      "title": "Zekeriyaköy Ev Temizliği | Villa & Daire",
+      "description": "Zekeriyaköy ev temizliği: villa ve site dairelerinde detaylı mutfak-banyo, cam ve periyodik paket. Ücretsiz keşif, gizlilik odaklı ekip.",
+      "canonical": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/zekeriyakoy-ev-temizligi",
+      "h1": "Zekeriyaköy Ev Temizliği Temizlik",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 5166,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/maslak",
+      "status": 200,
+      "title": "Maslak Temizlik Şirketi | Ofis & Plaza",
+      "description": "Maslak temizlik şirketi: ofis, plaza, rezidans. Kurumsal hijyen, mesai dışı, ücretsiz keşif. Hemen ara veya fiyat hesapla.",
+      "canonical": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/maslak",
+      "h1": "Maslak Temizlik Şirketi",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 4920,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/maslak-ofis-temizligi",
+      "status": 200,
+      "title": "Maslak Ofis Temizliği | Plaza & Kurumsal",
+      "description": "Maslak ofis temizliği: plaza katı, mesai dışı hijyen, toplantı odası ve mutfakette. Sözleşmeli veya tek seferlik. Ücretsiz keşif.",
+      "canonical": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/maslak-ofis-temizligi",
+      "h1": "Maslak Ofis Temizliği Temizlik",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 4889,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/tarabya",
+      "status": 200,
+      "title": "Tarabya Temizlik Şirketi | Boğaz Hattı Ev & Villa Temizliği",
+      "description": "Tarabya temizlik: Boğaz hattı konutları, villalar ve yazlıklarda detaylı ev temizliği, cam ve dış cephe temizliği. Ücretsiz keşif, gizlilik odaklı ekip.",
+      "canonical": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/tarabya",
+      "h1": "Tarabya Temizlik",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 4437,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/bahcekoy",
+      "status": 200,
+      "title": "Bahçeköy Temizlik Şirketi | Orman İçi Villa Temizliği",
+      "description": "Bahçeköy temizlik: orman içi villa ve site konutlarında detaylı ev temizliği, inşaat sonrası teslim, cam ve bahçe kenarı temizlik. Zekeriyaköy hattı operasyo…",
+      "canonical": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/bahcekoy",
+      "h1": "Bahçeköy Temizlik",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 4383,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/uskumrukoy",
+      "status": 200,
+      "title": "Uskumruköy Temizlik Şirketi | Villa & Site Temizliği",
+      "description": "Uskumruköy temizlik: villa ve site dairelerinde detaylı ev, inşaat sonrası, cam. Zekeriyaköy–Kilyos hattı operasyon. Ücretsiz keşif.",
+      "canonical": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/uskumrukoy",
+      "h1": "Uskumruköy Temizlik",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 4825,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/besiktas",
+      "status": 200,
+      "title": "Beşiktaş Temizlik Hizmetleri | İstanbul",
+      "description": "Levent ve çevresinde kurumsal hijyen, butik ofis ve rezidans projelerinde deneyimli ekipler.",
+      "canonical": "https://www.zumrutvaditemizlik.com/bolgeler/besiktas",
+      "h1": "Beşiktaş Temizlik Hizmetleri",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 5676,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sisli",
+      "status": 200,
+      "title": "Şişli Temizlik Hizmetleri | İstanbul",
+      "description": "Plaza, rezidans ve perakende hatlarında gece veya mesai dışı temizlik planlaması yapıyoruz.",
+      "canonical": "https://www.zumrutvaditemizlik.com/bolgeler/sisli",
+      "h1": "Şişli Temizlik Hizmetleri",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 5609,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/randevu",
+      "status": 200,
+      "title": "Ücretsiz Keşif Randevusu | İstanbul Temizlik",
+      "description": "Zekeriyaköy, Sarıyer ve İstanbul genelinde ücretsiz keşif randevusu. Ev, ofis, inşaat sonrası — aynı gün geri dönüş. Online form.",
+      "canonical": "https://www.zumrutvaditemizlik.com/randevu",
+      "h1": "İstanbul Temizlik Randevusu — Ücretsiz Keşif",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 2996,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/fiyat-hesaplama",
+      "status": 200,
+      "title": "Temizlik Fiyatları 2026 & Anında Fiyat Hesaplama | İstanbul",
+      "description": "İstanbul temizlik fiyatları 2026: ev, ofis, inşaat sonrası ve dış cephe temizliği için güncel fiyat aralıkları. Anında fiyat hesaplama aracıyla saniyeler içi…",
+      "canonical": "https://www.zumrutvaditemizlik.com/fiyat-hesaplama",
+      "h1": "İstanbul Temizlik Fiyatları & Anında Fiyat Hesaplama",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 4337,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/fiyatlar",
+      "status": 200,
+      "title": "Temizlik Fiyatları 2026 | İstanbul Fiyat Listesi | Zümrüt V…",
+      "description": "İstanbul temizlik fiyatları 2026: ev, ofis, inşaat sonrası, koltuk ve dış cephe temizliği güncel fiyat listesi. Sarıyer, Zekeriyaköy ve İstanbul geneli. Ücre…",
+      "canonical": "https://www.zumrutvaditemizlik.com/fiyatlar",
+      "h1": "İstanbul Temizlik Fiyatları",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 3601,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/iletisim",
+      "status": 200,
+      "title": "İletişim | Sarıyer Temizlik Teklif Hattı",
+      "description": "Zekeriyaköy, Sarıyer ve İstanbul Avrupa Yakası temizlik teklifi: 0551 925 09 43. Ücretsiz keşif, online fiyat, aynı gün dönüş.",
+      "canonical": "https://www.zumrutvaditemizlik.com/iletisim",
+      "h1": "Sarıyer & Zekeriyaköy İçin Bize Ulaşın",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 2650,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hakkimizda",
+      "status": 200,
+      "title": "Hakkımızda | Sarıyer & Zekeriyaköy Temizlik | Zümrüt Vadi Temizlik",
+      "description": "Zümrüt Vadi Temizlik: Sarıyer ve Zekeriyaköy odaklı ev, ofis, inşaat sonrası temizlik. Google 4.9 · 12 yorum. Ücretsiz keşif, şeffaf kapsam.",
+      "canonical": "https://www.zumrutvaditemizlik.com/hakkimizda",
+      "h1": "Sarıyer & Zekeriyaköy temizlik ekibi",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 2924,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/referanslar",
+      "status": 200,
+      "title": "Müşteri Yorumları ve Referanslar | İstanbul | Zümrüt Vadi Temizlik",
+      "description": "22 gerçek müşteri yorumu; ortalama 4.9/5. İstanbul temizlik referansları, ofis ve ev hizmeti deneyimleri — Zümrüt Vadi Temizlik.",
+      "canonical": "https://www.zumrutvaditemizlik.com/referanslar",
+      "h1": "Müşteri yorumları ve referanslar",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 10693,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/harita-ve-yorumlar",
+      "status": 200,
+      "title": "Google Harita & Yorumlar | Sarıyer",
+      "description": "Sarıyer / Ferahevler konum, Google 4.9 · 12 yorum. Yol tarifi ve yorum yazın.",
+      "canonical": "https://www.zumrutvaditemizlik.com/harita-ve-yorumlar",
+      "h1": "İstanbul Temizlik Hizmet Bölgelerimiz — Sarıyer Harita ve Yorumlar",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 3092,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/galeri",
+      "status": 200,
+      "title": "Temizlik Galeri | Önce/Sonra · İstanbul",
+      "description": "Ev, ofis, inşaat sonrası önce/sonra örnekler. Sarıyer & Zekeriyaköy. Google 4.9 · 12 yorum. Ücretsiz keşif.",
+      "canonical": "https://www.zumrutvaditemizlik.com/galeri",
+      "h1": "Temizlik Galerisi",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 2260,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/sss",
+      "status": 200,
+      "title": "Temizlik SSS | Fiyat · Randevu · Bölge",
+      "description": "İstanbul temizlik SSS: fiyat, süreç, randevu ve Sarıyer / Zekeriyaköy kapsamı. Kısa cevaplar, ücretsiz keşif.",
+      "canonical": "https://www.zumrutvaditemizlik.com/sss",
+      "h1": "Sıkça Sorulan Sorular",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 2541,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/cozumler",
+      "status": 200,
+      "title": "Temizlik Çözümleri | İnşaat, Taşınma, Ofis",
+      "description": "İnşaat sonrası, taşınma, kira teslim, boş ev ve kurumsal ofis temizliği. Sarıyer, Zekeriyaköy ve İstanbul. Ücretsiz keşif + online fiyat.",
+      "canonical": "https://www.zumrutvaditemizlik.com/cozumler",
+      "h1": "Temizlik Çözümleri",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 3315,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/cozumler/insaat-sonrasi-temizlik",
+      "status": 200,
+      "title": "İnşaat Sonrası Temizlik İstanbul | Teslim Öncesi Detay",
+      "description": "İstanbul inşaat ve tadilat sonrası detay temizlik: ince toz, boya izleri, cam ve zemin teslim hazırlığı. Sarıyer, Zekeriyaköy ve Avrupa Yakası. Ücretsiz keşi…",
+      "canonical": "https://www.zumrutvaditemizlik.com/cozumler/insaat-sonrasi-temizlik",
+      "h1": "İnşaat & Tadilat Sonrası Profesyonel Temizlik",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 4149,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/cozumler/ofis-temizligi",
+      "status": 200,
+      "title": "Ofis Temizliği İstanbul | Kurumsal & Plaza Hijyeni",
+      "description": "İstanbul ofis ve plaza temizliği: günlük, haftalık, aylık planlar. Maslak, Levent, Şişli, Sarıyer. Mesai dışı uygulama, kurumsal sözleşme. Ücretsiz keşif.",
+      "canonical": "https://www.zumrutvaditemizlik.com/cozumler/ofis-temizligi",
+      "h1": "Ofis & Kurumsal Temizlik Hizmeti",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 3776,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/insaat-sonrasi-temizlik-fiyatlari-2026",
+      "status": 200,
+      "title": "İnşaat Sonrası Temizlik Fiyatları 2026 | İstanbul",
+      "description": "2026 inşaat sonrası temizlik fiyat aralıkları (tahmini). Sarıyer odaklı ekip, ücretsiz keşif. Online hesapla veya hemen ara.",
+      "canonical": "https://www.zumrutvaditemizlik.com/blog/insaat-sonrasi-temizlik-fiyatlari-2026",
+      "h1": "İnşaat Sonrası Temizlik Fiyatları 2026: Teslim Öncesi Rehber",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 8558,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/ofis-temizligi-fiyatlari-2026-istanbul",
+      "status": 200,
+      "title": "Ofis Temizliği Fiyatları 2026 | İstanbul",
+      "description": "İstanbul ofis temizliği fiyatları 2026 (tahmini). Plaza/işyeri paketleri, ücretsiz keşif. Maslak–Sarıyer hattı — teklif al.",
+      "canonical": "https://www.zumrutvaditemizlik.com/blog/ofis-temizligi-fiyatlari-2026-istanbul",
+      "h1": "Ofis Temizliği Fiyatları 2026: m² Bazlı Kurumsal Rehber",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 8713,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/cam-temizligi-fiyatlari-2026-istanbul",
+      "status": 200,
+      "title": "Cam Temizliği Fiyatları 2026 | İstanbul",
+      "description": "İstanbul cam temizliği fiyatları 2026. Ofis & villa cam silme, ücretsiz keşif. Sarıyer hattı — hesapla veya ara.",
+      "canonical": "https://www.zumrutvaditemizlik.com/blog/cam-temizligi-fiyatlari-2026-istanbul",
+      "h1": "Cam Temizliği Fiyatları 2026: Daire, Ofis ve Villa Rehberi",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 8053,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/dis-cephe-temizligi-fiyatlari-2026",
+      "status": 200,
+      "title": "Dış Cephe Temizliği Fiyatları 2026 | İstanbul",
+      "description": "Dış cephe temizliği fiyatları 2026 (tahmini). Cam & bina cephe, güvenli erişim. Ücretsiz keşif — Sarıyer odaklı ekip.",
+      "canonical": "https://www.zumrutvaditemizlik.com/blog/dis-cephe-temizligi-fiyatlari-2026",
+      "h1": "Dış Cephe Temizliği Fiyatları 2026: Cam ve Cephe m² Rehberi",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 7972,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/koltuk-yikama-fiyatlari-2026-istanbul",
+      "status": 200,
+      "title": "Koltuk Yıkama Fiyatları 2026 | İstanbul",
+      "description": "İstanbul koltuk yıkama fiyatları 2026 (tahmini). Yerinde kanepe/döşeme. Ücretsiz keşif — Sarıyer hattı ekip.",
+      "canonical": "https://www.zumrutvaditemizlik.com/blog/koltuk-yikama-fiyatlari-2026-istanbul",
+      "h1": "Koltuk Yıkama Fiyatları 2026: Yerinde Profesyonel Rehber",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 8261,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/hali-temizligi-fiyatlari-2026-istanbul",
+      "status": 200,
+      "title": "Halı Temizliği Fiyatları 2026 | İstanbul m² Tablo",
+      "description": "2026 halı temizliği fiyatları İstanbul: m² birim fiyat, yerinde yıkama, halı tipi farkları. Ücretsiz keşif ve fiyat hesaplama aracı.",
+      "canonical": "https://www.zumrutvaditemizlik.com/blog/hali-temizligi-fiyatlari-2026-istanbul",
+      "h1": "Halı Temizliği Fiyatları 2026: Yerinde ve m² Rehberi",
+      "h1Count": 1,
+      "noindex": false,
+      "textLen": 7882,
+      "findings": []
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/llms.txt",
+      "status": 200,
+      "title": "",
+      "description": "",
+      "canonical": "",
+      "h1": "",
+      "h1Count": 0,
+      "noindex": false,
+      "textLen": 4666,
+      "findings": [
+        {
+          "sev": "Medium",
+          "code": "missing_title",
+          "msg": "Title yok"
+        },
+        {
+          "sev": "Medium",
+          "code": "missing_meta_desc",
+          "msg": "Meta description yok"
+        },
+        {
+          "sev": "Medium",
+          "code": "missing_canonical",
+          "msg": "Canonical yok"
+        },
+        {
+          "sev": "Medium",
+          "code": "missing_h1",
+          "msg": "H1 yok"
+        }
+      ]
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/sitemap.xml",
+      "status": 200,
+      "title": "",
+      "description": "",
+      "canonical": "",
+      "h1": "",
+      "h1Count": 0,
+      "noindex": false,
+      "textLen": 2855,
+      "findings": [
+        {
+          "sev": "Medium",
+          "code": "missing_title",
+          "msg": "Title yok"
+        },
+        {
+          "sev": "Medium",
+          "code": "missing_meta_desc",
+          "msg": "Meta description yok"
+        },
+        {
+          "sev": "Medium",
+          "code": "missing_canonical",
+          "msg": "Canonical yok"
+        },
+        {
+          "sev": "Medium",
+          "code": "missing_h1",
+          "msg": "H1 yok"
+        }
+      ]
+    }
+  ]
+}

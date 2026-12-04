@@ -1,0 +1,65 @@
+﻿/**
+ * ZVT lead / contact event taxonomy (MEAS-001).
+ * Effective: 2026-12-03 — micro contact ≠ generate_lead.
+ *
+ * Primary (`generate_lead`): verified successful quote/appointment/contact submit only.
+ * Micro: phone_click, whatsapp_click, cta_click, calculator events.
+ */
+
+export const LEAD_EVENT_TAXONOMY_VERSION = '2026-12-03-meas-001';
+
+export const PRIMARY_LEAD_EVENT = 'generate_lead' as const;
+
+export const MICRO_EVENTS = {
+  phoneClick: 'phone_click',
+  whatsappClick: 'whatsapp_click',
+  ctaClick: 'cta_click',
+  emailClick: 'email_click',
+} as const;
+
+/** Sources that qualify as primary lead in LeadAssistant (form submit with persistence). */
+export function isLeadAssistantPrimarySource(source: string): boolean {
+  return source.includes('quote-submit');
+}
+
+/** Micro contact / navigation intent (must not map to generate_lead). */
+export function isLeadAssistantMicroSource(source: string): boolean {
+  return (
+    source.includes('whatsapp') ||
+    source.includes('call') ||
+    source.includes('quote-wa') ||
+    source.includes('open') ||
+    source.includes('quote')
+  );
+}
+
+const recentPrimary = new Map<string, number>();
+const PRIMARY_DEDUPE_MS = 4000;
+
+/**
+ * Prevents double generate_lead from the same success path within a short window
+ * (e.g. Strict Mode / duplicate success callbacks). Distinct form submits use distinct keys.
+ */
+export function shouldEmitPrimaryLead(dedupeKey: string, now = Date.now()): boolean {
+  const key = dedupeKey.trim() || 'unknown';
+  const prev = recentPrimary.get(key);
+  if (prev != null && now - prev < PRIMARY_DEDUPE_MS) {
+    return false;
+  }
+  recentPrimary.set(key, now);
+  return true;
+}
+
+/** Test helper — clears dedupe state. */
+export function resetPrimaryLeadDedupeForTests(): void {
+  recentPrimary.clear();
+}
+
+export type CtaDestination = 'appointment' | 'price_calculator' | 'other';
+
+export function classifyCtaPath(pathname: string): CtaDestination | null {
+  const path = pathname.split('?')[0];
+  if (path === '/randevu') return 'appointment';
+  if (path === '/fiyat-hesaplama') return 'price_calculator';
+  return null;
+}

@@ -1,0 +1,91 @@
+/**
+ * Phase 2 SEO-004 — ticari blog → hizmet köprüleri (HİZMETE BAĞLA).
+ * Runtime: blog detay sayfasında slug eşleşince gösterilir (DB reseed gerekmez).
+ */
+
+export type BlogMoneyBridge = {
+  eyebrow: string;
+  headline: string;
+  body: string;
+  primary: { href: string; label: string };
+  secondary?: { href: string; label: string }[];
+};
+
+/** Onaylı P1 HİZMETE BAĞLA (blog_url_action_matrix) */
+export const BLOG_MONEY_BRIDGES: Record<string, BlogMoneyBridge> = {
+  'insaat-sonrasi-temizlik-fiyatlari-2026': {
+    eyebrow: 'Hizmet sayfası',
+    headline: 'İnşaat sonrası temizlik için kapsam ve teklif',
+    body: 'Fiyat rehberi tahmini aralık verir. Tadilat sonrası, sıfır daire ve teslim öncesi işlerde kapsam listesi, süreç ve ücretsiz keşif hizmet sayfasındadır.',
+    primary: {
+      href: '/hizmetler/insaat-sonrasi-temizlik',
+      label: 'İnşaat sonrası temizlik hizmeti',
+    },
+    secondary: [
+      { href: '/fiyat-hesaplama?intent=insaat-sonrasi-temizlik', label: 'Online fiyat hesapla' },
+      { href: '/randevu', label: 'Ücretsiz keşif randevusu' },
+      { href: '/bolgeler/sariyer/insaat-sonrasi-temizlik', label: 'Sarıyer inşaat sonrası' },
+    ],
+  },
+  'ofis-temizligi-fiyatlari-2026-istanbul': {
+    eyebrow: 'Hizmet sayfası',
+    headline: 'Ofis ve plaza temizliği teklifi',
+    body: 'm² ve paket notları rehberdedir. Mesai dışı plan, kurumsal checklist ve teklif süreci ofis temizliği hizmet sayfasında.',
+    primary: {
+      href: '/hizmetler/ofis-temizligi',
+      label: 'Ofis temizliği hizmeti',
+    },
+    secondary: [
+      { href: '/bolgeler/sariyer/maslak-ofis-temizligi', label: 'Maslak ofis temizliği' },
+      { href: '/fiyat-hesaplama?intent=ofis-temizligi', label: 'Fiyat hesapla' },
+      { href: '/randevu', label: 'Keşif randevusu' },
+    ],
+  },
+  'cam-temizligi-fiyatlari-2026-istanbul': {
+    eyebrow: 'Hizmet sayfası',
+    headline: 'Cam temizliği — villa, ofis, vitrin',
+    body: 'Fiyat örnekleri rehberde. İç/dış cam, erişim ve keşif akışı cam temizliği hizmet sayfasında.',
+    primary: {
+      href: '/hizmetler/cam-temizligi',
+      label: 'Cam temizliği hizmeti',
+    },
+    secondary: [
+      { href: '/hizmetler/dis-cephe-temizligi', label: 'Dış cephe temizliği' },
+      { href: '/fiyat-hesaplama', label: 'Fiyat hesapla' },
+      { href: '/iletisim', label: 'Teklif iste' },
+    ],
+  },
+  'istanbul-temizlik-fiyatlari-online-hesaplama-2026': {
+    eyebrow: 'Hesaplama + hizmetler',
+    headline: 'Tahmini aralık hesaplayın, hizmeti seçin',
+    body: 'Online hesaplayıcı tahmini aralık üretir; kesin bedel keşif sonrası netleşir. Ev, ofis veya inşaat sonrası için doğru hizmet sayfasına geçin.',
+    primary: {
+      href: '/fiyat-hesaplama',
+      label: 'Online fiyat hesaplama',
+    },
+    secondary: [
+      { href: '/hizmetler/ev-temizligi', label: 'Ev temizliği' },
+      { href: '/hizmetler/insaat-sonrasi-temizlik', label: 'İnşaat sonrası' },
+      { href: '/hizmetler/ofis-temizligi', label: 'Ofis temizliği' },
+      { href: '/randevu', label: 'Ücretsiz keşif' },
+    ],
+  },
+  'plaza-dis-cephe-cam-temizligi-profesyonel-cozumler-neden-onemli': {
+    eyebrow: 'Hizmet sayfaları',
+    headline: 'Plaza cam ve dış cephe temizliği',
+    body: 'Güvenli erişim ve kurumsal planlama için cam veya dış cephe hizmet sayfalarından teklif alın.',
+    primary: {
+      href: '/hizmetler/dis-cephe-temizligi',
+      label: 'Dış cephe temizliği',
+    },
+    secondary: [
+      { href: '/hizmetler/cam-temizligi', label: 'Cam temizliği' },
+      { href: '/hizmetler/ofis-temizligi', label: 'Ofis temizliği' },
+      { href: '/bolgeler/sariyer/maslak', label: 'Maslak temizlik' },
+    ],
+  },
+};
+
+export function getBlogMoneyBridge(slug: string): BlogMoneyBridge | null {
+  return BLOG_MONEY_BRIDGES[slug] ?? null;
+}

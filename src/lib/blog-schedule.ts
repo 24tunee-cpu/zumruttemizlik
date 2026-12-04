@@ -18,6 +18,12 @@ export const BLOG_V7_SCHEDULE_ANCHOR_ISO = '2026-11-11T00:00:00.000Z';
 /** v7 günlük yayın (CPU/keşif dengesi) */
 export const BLOG_V7_PUBLISH_PER_DAY = 5;
 
+/** V11 money/lead kuyruk — v10 sonrası (2 Ara 2026), 5/gün drip */
+export const BLOG_V11_SCHEDULE_ANCHOR_ISO = '2026-12-02T00:00:00.000Z';
+
+/** v11 günlük yayın */
+export const BLOG_V11_PUBLISH_PER_DAY = 5;
+
 /** v4 etkileşim içerikleri (geriye dönük) */
 export const BLOG_V4_PUBLISH_PER_DAY = 5;
 

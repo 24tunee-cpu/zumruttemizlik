@@ -1,0 +1,149 @@
+﻿'use client';
+
+import { useEffect } from 'react';
+import {
+  classifyCtaPath,
+  MICRO_EVENTS,
+} from '@/lib/lead-events';
+
+declare global {
+  interface Window {
+    dataLayer?: Array<Record<string, unknown>>;
+    gtag?: (command: string, ...args: unknown[]) => void;
+  }
+}
+
+function pushEvent(eventName: string, params: Record<string, unknown>) {
+  if (typeof window === 'undefined') return;
+  window.dataLayer?.push({ event: eventName, ...params });
+  window.gtag?.('event', eventName, params);
+}
+
+function sendToBackend(payload: Record<string, unknown>) {
+  if (typeof window === 'undefined') return;
+  const body = JSON.stringify(payload);
+
+  if (navigator.sendBeacon) {
+    const blob = new Blob([body], { type: 'application/json' });
+    navigator.sendBeacon('/api/marketing-events', blob);
+    return;
+  }
+
+  void fetch('/api/marketing-events', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body,
+    keepalive: true,
+  });
+}
+
+/**
+ * Global click tracker — contact intent (micro) only.
+ * Does NOT emit `generate_lead` (MEAS-001). Primary leads come from form success paths.
+ */
+export default function MarketingEventTracker() {
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const target = event.target as Element | null;
+      if (!target) return;
+
+      const anchor = target.closest('a[href]') as HTMLAnchorElement | null;
+      if (!anchor) return;
+
+      const href = (anchor.getAttribute('href') || '').trim();
+      if (!href) return;
+
+      const text = (anchor.textContent || '').trim().slice(0, 80);
+      const source = anchor.dataset.source || 'unknown';
+      const location = window.location.pathname;
+
+      if (href.startsWith('tel:')) {
+        const payload = {
+          link_url: href,
+          link_text: text,
+          source,
+          location,
+          page_location: location,
+          cta_type: 'phone',
+          method: 'phone',
+        };
+        pushEvent(MICRO_EVENTS.phoneClick, payload);
+        sendToBackend({ eventType: MICRO_EVENTS.phoneClick, ...payload });
+        return;
+      }
+
+      if (href.includes('wa.me') || href.includes('whatsapp.com')) {
+        const payload = {
+          link_url: href,
+          link_text: text,
+          source,
+          location,
+          page_location: location,
+          cta_type: 'whatsapp',
+          method: 'whatsapp',
+        };
+        pushEvent(MICRO_EVENTS.whatsappClick, payload);
+        sendToBackend({ eventType: MICRO_EVENTS.whatsappClick, ...payload });
+        return;
+      }
+
+      try {
+        const pathOnly = href.startsWith('http')
+          ? new URL(href).pathname
+          : href.split('?')[0];
+        const cta = classifyCtaPath(pathOnly);
+        if (cta) {
+          const payload = {
+            link_url: href,
+            link_text: text,
+            source,
+            location,
+            page_location: location,
+            cta_type: cta,
+            method: cta,
+          };
+          pushEvent(MICRO_EVENTS.ctaClick, payload);
+          sendToBackend({ eventType: MICRO_EVENTS.ctaClick, ...payload });
+        }
+      } catch {
+        /* ignore bad href */
+      }
+
+      if (href.startsWith('mailto:')) {
+        const payload = {
+          link_url: href,
+          link_text: text,
+          source,
+          location,
+          page_location: location,
+          cta_type: 'email',
+        };
+        pushEvent(MICRO_EVENTS.emailClick, payload);
+        sendToBackend({ eventType: MICRO_EVENTS.emailClick, ...payload });
+      }
+
+      if (href.includes('google.com/maps')) {
+        if (
+          source === 'gmb_map_click' ||
+          source === 'gmb_review_click' ||
+          source === 'gmb_directions_click'
+        ) {
+          const payload = {
+            link_url: href,
+            link_text: text,
+            source,
+            location,
+            page_location: location,
+          };
+          pushEvent(source, payload);
+          sendToBackend({ eventType: source, ...payload });
+        }
+      }
+    };
+
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
+
+  return null;
+}
