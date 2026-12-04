@@ -49,12 +49,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     `${districtData.name} bölgesinde ofis temizliği, inşaat sonrası temizlik, koltuk yıkama ve daha fazlası için hızlı teklif alın.`;
   const description = clampMetaDescription(
     isSariyerHub
-      ? `Sarıyer temizlik şirketi: ev, villa, inşaat sonrası. Zekeriyaköy odaklı. ${formatGoogleTrustLine()}. Ücretsiz keşif · fiyat hesapla.`
+      ? `Sarıyer temizlik şirketi: villa, müstakil ev, taşınma ve inşaat sonrası. Zekeriyaköy–Maslak hattı. ${formatGoogleTrustLine()}. Ücretsiz keşif · fiyat hesapla.`
       : descBase
   );
   const pageTitle = clampMetaTitle(
     isSariyerHub
-      ? 'Sarıyer Temizlik Şirketi | Ev & Zekeriyaköy Villa'
+      ? 'Sarıyer Temizlik Şirketi | Ücretsiz Keşif'
       : `${districtData.name} Temizlik Hizmetleri | İstanbul`
   );
 
@@ -104,7 +104,7 @@ export default async function DistrictPage({ params }: Props) {
     `Merhaba, ${districtData.name} temizlik için ücretsiz keşif ve fiyat teklifi almak istiyorum.`
   )}`;
   const h1 = isSariyerHub
-    ? 'Sarıyer Temizlik Şirketi — Ev & Zekeriyaköy Villa'
+    ? 'Sarıyer Temizlik Şirketi — Villa, Ev & İnşaat Sonrası'
     : `${districtData.name} Temizlik Hizmetleri`;
 
   const publishedDistrictBlogs = await prisma.blogPost.findMany({
@@ -239,10 +239,38 @@ export default async function DistrictPage({ params }: Props) {
                 </Link>
                 <span className="text-slate-600">·</span>
                 <Link
+                  href="/bolgeler/sariyer/maslak"
+                  className="text-emerald-300 underline underline-offset-2 hover:text-emerald-200"
+                >
+                  Maslak temizlik şirketi
+                </Link>
+                <span className="text-slate-600">·</span>
+                <Link
                   href="/bolgeler/sariyer/maslak-ofis-temizligi"
                   className="text-emerald-300 underline underline-offset-2 hover:text-emerald-200"
                 >
-                  Maslak ofis temizliği
+                  Maslak ofis
+                </Link>
+                <span className="text-slate-600">·</span>
+                <Link
+                  href="/hizmetler/insaat-sonrasi-temizlik"
+                  className="text-emerald-300 underline underline-offset-2 hover:text-emerald-200"
+                >
+                  İnşaat sonrası
+                </Link>
+                <span className="text-slate-600">·</span>
+                <Link
+                  href="/hizmetler/ofis-temizligi"
+                  className="text-emerald-300 underline underline-offset-2 hover:text-emerald-200"
+                >
+                  Ofis temizliği
+                </Link>
+                <span className="text-slate-600">·</span>
+                <Link
+                  href="/bolgeler/sariyer/cam-temizligi"
+                  className="text-emerald-300 underline underline-offset-2 hover:text-emerald-200"
+                >
+                  Sarıyer cam temizliği
                 </Link>
                 <span className="text-slate-600">·</span>
                 <Link

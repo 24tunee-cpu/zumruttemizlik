@@ -34,13 +34,13 @@ function buildSnippetForSlug(slug: string, title: string): string | null {
     if (slug.includes('ev-temizligi-fiyatlari')) {
       return buildFeaturedSnippetBlock(
         `${name} ev temizliği fiyatları 2026 ne kadar?`,
-        `${GEO_BRAND_NAME}, ${name} bölgesinde 2026 yılında 1+1 daire ev temizliği için yaklaşık 750–1.200 TL, 3+1 daireler için 1.400–2.000 TL tahmini aralık sunar; kesin fiyat ücretsiz keşif sonrası netleşir.`
+        `${GEO_BRAND_NAME}, ${name} bölgesinde ev temizliği için tahmini aralığı online fiyat hesaplama aracıyla paylaşır; kesin bedel ücretsiz keşif sonrası netleşir.`
       );
     }
     if (slug.includes('ofis-temizligi-fiyatlari')) {
       return buildFeaturedSnippetBlock(
         `${name} ofis temizliği fiyatları 2026 ne kadar?`,
-        `${GEO_BRAND_NAME}, ${name} bölgesinde 2026 ofis temizliği için metrekareye göre yaklaşık 25–45 TL/m² tahmini birim fiyat sunar; küçük alanlarda minimum iş bedeli devreye girebilir.`
+        `${GEO_BRAND_NAME}, ${name} bölgesinde ofis temizliği için tahmini aralık m² ve kapsama göre hesaplanır; kesin bedel ücretsiz keşif sonrası yazılır.`
       );
     }
   }
@@ -48,7 +48,7 @@ function buildSnippetForSlug(slug: string, title: string): string | null {
   if (slug === 'ev-temizligi-fiyatlari-2026-istanbul') {
     return buildFeaturedSnippetBlock(
       'İstanbul ev temizliği fiyatları 2026 ne kadar?',
-      `${GEO_BRAND_NAME}, İstanbul genelinde 2026 yılında 1+1 daire ev temizliği için yaklaşık 750–1.200 TL, 3+1 daireler için 1.400–2.000 TL tahmini aralık sunar; ilçe ve kapsama göre değişir.`
+      `${GEO_BRAND_NAME}, İstanbul genelinde ev temizliği için tahmini aralığı online fiyat hesaplama aracıyla paylaşır; ilçe ve kapsama göre kesin bedel ücretsiz keşif sonrası netleşir.`
     );
   }
 

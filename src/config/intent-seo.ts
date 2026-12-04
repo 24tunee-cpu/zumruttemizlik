@@ -59,7 +59,7 @@ export const INTENT_LANDINGS: IntentLanding[] = [
     heroDescription:
       'İnce inşaat tozu, boya-sıva kalıntıları, dolap içleri ve cam yüzeylerde teslim standardında detay temizlik. Sarıyer, Zekeriyaköy ve İstanbul genelinde hızlı ekip yönlendirmesi.',
     serviceSlug: 'insaat-sonrasi-temizlik',
-    priceHint: "45–120 TL/m² · taban 8.000 TL'den",
+    priceHint: 'Tahmini aralık online hesaplanır · kesin bedel keşif sonrası',
     blogSlug: 'insaat-sonrasi-temizlik-fiyatlari-2026',
     includes: [
       'İnce toz ve moloz kalıntısı temizliği',

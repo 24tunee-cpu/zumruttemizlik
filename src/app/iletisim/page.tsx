@@ -17,9 +17,9 @@ import { metadataForParamAwarePage } from '@/lib/param-page-metadata';
 import { StickySeoCtaBar } from '@/components/site/StickySeoCtaBar';
 import { clampMetaDescription, clampMetaTitle } from '@/lib/meta-clamp';
 
-const iletisimTitle = clampMetaTitle('İletişim | Sarıyer Temizlik Teklif Hattı');
+const iletisimTitle = clampMetaTitle(`İletişim | Ara ${SITE_CONTACT.phoneDisplay}`);
 const iletisimDescription = clampMetaDescription(
-  `Zekeriyaköy, Sarıyer ve İstanbul Avrupa Yakası temizlik teklifi: ${SITE_CONTACT.phoneDisplay}. Ücretsiz keşif, online fiyat, aynı gün dönüş.`
+  `Temizlik teklifi ve ücretsiz keşif: ${SITE_CONTACT.phoneDisplay} · WhatsApp aynı hat. Sarıyer–Zekeriyaköy. Randevu veya fiyat hesapla.`
 );
 
 const BASE_METADATA: Metadata = {

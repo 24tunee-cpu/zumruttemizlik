@@ -115,36 +115,62 @@ export default function NeighborhoodLanding({ data }: { data: NeighborhoodLandin
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
+              <a
+                href={callHref}
+                data-source={`neighborhood-${data.slug}-phone`}
+                className="rounded-lg bg-emerald-500 px-5 py-2.5 font-medium text-white transition-colors hover:bg-emerald-600"
+              >
+                Ara: {SITE_CONTACT.phoneDisplay}
+              </a>
+              <a
+                href={`https://wa.me/${SITE_CONTACT.whatsappDigits}?text=${encodeURIComponent(
+                  `Merhaba, ${data.name} temizlik için teklif almak istiyorum.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-source={`neighborhood-${data.slug}-wa`}
+                className="rounded-lg border border-emerald-500/40 px-5 py-2.5 font-medium text-emerald-200 transition-colors hover:bg-emerald-500/10"
+              >
+                WhatsApp teklif
+              </a>
               <Link
                 href={buildCalculatorHref({ intent: intentSlug, district: data.districtSlug })}
-                className="rounded-lg bg-emerald-500 px-5 py-2.5 font-medium text-white transition-colors hover:bg-emerald-600"
+                className="rounded-lg border border-slate-600 px-5 py-2.5 font-medium text-slate-200 transition-colors hover:border-emerald-500/40"
               >
                 Anında Fiyat Hesapla
               </Link>
-              <a
-                href={callHref}
-                className="rounded-lg border border-emerald-500/40 px-5 py-2.5 font-medium text-emerald-200 transition-colors hover:bg-emerald-500/10"
+              <Link
+                href="/randevu"
+                className="rounded-lg border border-slate-600 px-5 py-2.5 font-medium text-slate-200 transition-colors hover:border-emerald-500/40"
               >
-                Hemen Ara: {SITE_CONTACT.phoneDisplay}
-              </a>
+                Ücretsiz keşif
+              </Link>
             </div>
 
             {featuredServices.length > 0 && (
               <section className="mt-10 rounded-2xl border border-slate-700 bg-slate-800/40 p-6">
                 <h2 className="text-xl font-semibold">{data.name}’de sunduğumuz hizmetler</h2>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
-                  {featuredServices.map((s) => (
-                    <Link
-                      key={s.slug}
-                      href={`/bolgeler/${data.districtSlug}/${s.slug}`}
-                      className="rounded-lg border border-slate-700 bg-slate-800/50 p-4 transition-colors hover:border-emerald-500/40 hover:bg-slate-800"
-                    >
-                      <p className="font-medium text-white">
-                        {data.districtName} {s.name}
-                      </p>
-                      <p className="mt-1 line-clamp-2 text-sm text-slate-400">{s.shortPitch}</p>
-                    </Link>
-                  ))}
+                  {featuredServices.map((s) => {
+                    const href =
+                      data.slug === 'maslak' && s.slug === 'ofis-temizligi'
+                        ? '/bolgeler/sariyer/maslak-ofis-temizligi'
+                        : `/bolgeler/${data.districtSlug}/${s.slug}`;
+                    const label =
+                      data.slug === 'maslak' && s.slug === 'ofis-temizligi'
+                        ? 'Maslak Ofis Temizliği'
+                        : `${data.districtName} ${s.name}`;
+                    return (
+                      <Link
+                        key={s.slug}
+                        href={href}
+                        className="rounded-lg border border-slate-700 bg-slate-800/50 p-4 transition-colors hover:border-emerald-500/40 hover:bg-slate-800"
+                      >
+                        <p className="font-medium text-white">{label}</p>
+                        <p className="mt-1 line-clamp-2 text-sm text-slate-400">{s.shortPitch}</p>
+                      </Link>
+                    );
+                  })}
                 </div>
               </section>
             )}

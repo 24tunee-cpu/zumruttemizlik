@@ -13,53 +13,53 @@ export const SERVICE_SEED_DATA: ServiceSeedRow[] = [
     title: 'Ev Temizliği',
     slug: 'ev-temizligi',
     shortDesc:
-      'İstanbul’da profesyonel ev temizliği: mutfak, banyo ve yaşam alanlarında derinlemesine hijyen. Tek seferlik veya düzenli paketlerle güvenilir hizmet.',
-    description: `İstanbul’un tüm ilçelerinde sunduğumuz ev temizliği hizmetiyle yaşam alanınızı sağlıklı ve ferah tutuyoruz. Mutfak tezgâhları, dolap önleri, banyo fayansları, klozet ve duş kabinleri; toz alma, süpürme, silme ve zemin bakımı profesyonel ekipmanlarla yapılır.
+      'Sarıyer ve Zekeriyaköy odaklı detaylı ev temizliği: mutfak, banyo, zemin ve seçilen alanlar. Tek seferlik veya düzenli paket; kapsam keşifte yazılır.',
+    description: `Zekeriyaköy–Sarıyer hattında villa, müstakil ve site dairelerinde mutfak, banyo, yaşam alanı toz/yüzey/zemin temizliğini checklist ile uygularız. Öncelik alanları keşif veya brieften netleşir.
 
-Düzenli ev temizliği paketleri (haftalık, iki haftada bir veya aylık) ile yoğun tempoda bile evinizin standartını koruyabilirsiniz. Tek seferlik genel temizlik, taşınma öncesi/sonrası veya özel gün öncesi detaylı temizlik taleplerinize uygun planlama sunuyoruz.
+Tek seferlik derin temizlik veya haftalık/aylık paket planlanabilir. Cam, koltuk veya halı temizliği ayrı hizmet olarak eklenebilir.
 
-Çocuklu aileler ve alerji hassasiyeti olanlar için yüzey uyumlu, güvenli ürün seçimi ve gerektiğinde dezenfeksiyon uygulamalarıyla hijyeni ön planda tutuyoruz. Ücretsiz keşif ve şeffaf fiyatlandırma ile Zümrüt Vadi Temizlik’e hemen ulaşın.`,
+Çocuklu / evcil hayvanlı hanelerde yüzeye uygun ürün seçilir. Online hesaplayıcı tahmini aralık verir; kesin bedel ücretsiz keşif sonrası yazılır.`,
     image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800',
     icon: 'Home',
     features: [
       'Mutfak ve banyo detay temizliği',
       'Toz alma ve zemin bakımı',
       'Düzenli veya tek seferlik paketler',
-      'İstanbul geneli hızlı randevu',
-      'Hijyen ve dezenfeksiyon desteği',
+      'Sarıyer–Zekeriyaköy odaklı planlama',
+      'Keşif sonrası yazılı kapsam',
     ],
-    priceRange: '400 TL – 1.800 TL (metrekareye göre)',
+    priceRange: 'Ücretsiz keşif sonrası net teklif',
     order: 1,
     isActive: true,
-    metaTitle: 'Ev Temizliği İstanbul | Sarıyer & Zekeriyaköy',
+    metaTitle: 'Ev Temizliği İstanbul | Villa & Daire',
     metaDesc:
-      'İstanbul’da profesyonel ev temizliği. Derinlemesine mutfak, banyo ve genel temizlik; düzenli paketler, uygun fiyat. Hemen randevu alın.',
+      'İstanbul ev temizliği: Zekeriyaköy–Sarıyer villa ve daire. Mutfak–banyo detay, ücretsiz keşif. Fiyat hesapla veya hemen ara.',
   },
   {
     title: 'Ofis Temizliği',
     slug: 'ofis-temizligi',
     shortDesc:
-      'Kurumsal ofis temizliği ve İstanbul iş yeri hijyeni: günlük, haftalık veya aylık planlar. Çalışan sağlığı ve marka imajınız için düzenli profesyonel ekip.',
-    description: `Ofis temizliği, çalışan verimliliği, iş güvenliği ve müşterilerinize yansıyan kurumsal imaj için kritik öneme sahiptir. Açık ofis, yönetici odaları, toplantı salonları, ortak mutfak ve WC alanlarında standartlara uygun temizlik protokolleri uyguluyoruz.
+      'Mesai dışı plaza ve iş yeri hijyeni: ortak alan, toplantı odası, mutfakette. Maslak–Sarıyer hattı; kapsam keşifte yazılır.',
+    description: `Plaza katı, açık ofis ve butik iş yerlerinde masa çevresi, toplantı odası, mutfakette, tuvalet ve ortak koridor checklist’i ile çalışırız. Mesai dışı veya hafta sonu slot tercih edilebilir.
 
-Günlük yüzey temizliği, haftalık detay çalışması veya aylık derin temizlik seçenekleriyle ihtiyacınıza göre esnek sözleşmeler sunuyoruz. Zemin cinsi (halı, parke, seramik), cam yüzeyler ve elektronik ekipman çevresi için güvenli yöntemler kullanıyoruz.
+Periyodik (haftalık/aylık) sözleşme veya tek seferlik derin temizlik / taşınma teslimi planlanır. Ofis camı ayrı kalem olabilir.
 
-İstanbul’daki işletmelere yönelik kurumsal temizlik çözümlerimizle KVKK ve işyeri hijyeni beklentilerine uyumlu, kayıt altına alınabilir hizmet yapısı sağlıyoruz. Keşif sonrası sabit fiyat veya metrekare bazlı teklif ile şeffaf çalışıyoruz.`,
+Maslak–Sarıyer hattı önceliklidir; kesin bedel ücretsiz keşif sonrası yazılır. Online araç yalnızca tahmini aralık verir.`,
     image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800',
     icon: 'Building2',
     features: [
-      'Günlük / haftalık / aylık planlar',
-      'Ortak alan ve WC hijyeni',
-      'Cam ve zemin profesyonel bakım',
-      'Kurumsal sözleşme ve raporlama',
-      'İstanbul geneli ekip desteği',
+      'Mesai dışı / hafta sonu plan',
+      'Ortak alan ve mutfakette hijyeni',
+      'Periyodik veya tek seferlik paket',
+      'Maslak–Sarıyer plaza hattı',
+      'Yazılı kapsam ve keşif teklifi',
     ],
-    priceRange: '350 TL – 3.500 TL (alan ve sıklığa göre)',
+    priceRange: 'Ücretsiz keşif sonrası net teklif',
     order: 2,
     isActive: true,
-    metaTitle: 'Ofis Temizliği İstanbul | Kurumsal & Plaza',
+    metaTitle: 'Ofis Temizliği İstanbul | Plaza & İş Yeri',
     metaDesc:
-      'İstanbul ofis temizliği ve kurumsal iş yeri hijyeni. Esnek günlük/haftalık planlar, profesyonel ekip. Teklif için iletişime geçin.',
+      'İstanbul ofis ve iş yeri temizliği: plaza, mesai dışı, periyodik paket. Maslak–Sarıyer. Ücretsiz keşif — kurumsal teklif.',
   },
   {
     title: 'Koltuk Yıkama',
@@ -80,7 +80,7 @@ Profesyonel makinelerle derinlemesine yıkama, emiş gücü yüksek vakumlama ve
       'Yerinde servis (İstanbul)',
       'Hızlı kuruma süreci',
     ],
-    priceRange: '180 TL – 650 TL (parça ve kumaşa göre)',
+    priceRange: 'Ücretsiz keşif sonrası net teklif',
     order: 3,
     isActive: true,
     metaTitle: 'Koltuk Yıkama İstanbul | Kanepe ve Döşeme Temizliği',
@@ -106,7 +106,7 @@ Derinlemesine yıkama ile halı ömrünü uzatırken iç mekan hava kalitesini i
       'Kontrollü kurutma',
       'İstanbul geneli hizmet',
     ],
-    priceRange: '120 TL – 1.200 TL (m² ve halı tipine göre)',
+    priceRange: 'Ücretsiz keşif sonrası net teklif',
     order: 4,
     isActive: true,
     metaTitle: 'Halı Temizliği İstanbul | Profesyonel Halı Yıkama',
@@ -132,7 +132,7 @@ Endüstriyel süpürgeler, yüzey uyumlu kimyasallar ve detay fırçaları ile f
       'Teslime hazır teslim',
       'İstanbul geneli proje desteği',
     ],
-    priceRange: '600 TL – 6.000 TL (metrekare ve kirliliğe göre)',
+    priceRange: 'Ücretsiz keşif sonrası net teklif',
     order: 5,
     isActive: true,
     metaTitle: 'İnşaat Sonrası Temizlik İstanbul | Fiyat & Teslim',
@@ -143,53 +143,53 @@ Endüstriyel süpürgeler, yüzey uyumlu kimyasallar ve detay fırçaları ile f
     title: 'Cam Temizliği',
     slug: 'cam-temizligi',
     shortDesc:
-      'İç ve dış cephe cam temizliği, vitrin ve yüksek cam güvenli erişim. İstanbul’da iş yeri ve konut için parlak, lekesiz sonuç ve düzenli bakım paketleri.',
-    description: `Cam yüzeylerinizin iç ve dış cephe temizliğinde hem estetik hem güvenlik standartlarına uygun çalışıyoruz. Ofis katları, mağaza vitrinleri, konut balkonları ve cephe camlarında profesyonel silecek, uzatma sistemleri ve gerektiğinde yüksek erişim ekipmanları kullanıyoruz.
+      'İç/dış cam, villa, ofis ve vitrin yüzeylerinde lekesiz cam temizliği. Erişim keşifte planlanır; bina cephesi (taş/kompozit) ayrı dış cephe hizmetidir.',
+    description: `Villa, site ve ofislerde iç/dış cam, kış bahçesi camı ve vitrin yüzeylerini profesyonel silecek ve iz bırakmayan ürünlerle temizliyoruz. Çerçeve ve pervaz detayı checklist’e dahildir.
 
-Çerçeve ve doğrama bölgelerinde biriken toz ve yağmur izlerini gidererek uzun süreli parlaklık sağlıyoruz. Periyodik cam temizliği paketleri ile işletmenizin vitrin görünürlüğünü ve çalışma alanlarınızın ışık kalitesini koruyabilirsiniz.
+Yüksek veya zor erişimli camlarda güvenlik aparatları keşifte belirlenir. Periyodik paketlerle ofis ve site cam bakımı planlanabilir.
 
-İstanbul’da dış cephe cam temizliği ve iç mekan cam silme hizmetlerinde sigortalı ekip ve iş güvenliği prosedürleriyle hizmet veriyoruz. Metrekare ve erişim zorluğuna göre net fiyatlandırma sunuyoruz.`,
+Bina taşı / kompozit / boyalı cephe yüzeyi bu hizmetin dışında kalır; o işler dış cephe temizliği olarak ayrı teklif edilir. Kesin bedel ücretsiz keşif sonrası yazılır; online araç yalnızca tahmini aralık verir.`,
     image: 'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800',
     icon: 'PanelTop',
     features: [
-      'İç ve dış cephe cam',
-      'Vitrin ve ofis yüzeyleri',
-      'Güvenli yüksek erişim',
-      'Çerçeve ve doğrama temizliği',
-      'Düzenli bakım paketleri',
+      'İç ve dış cam yüzeyleri',
+      'Villa, ofis ve vitrin camı',
+      'Güvenli erişim planı',
+      'Çerçeve ve pervaz detayı',
+      'Periyodik bakım seçeneği',
     ],
-    priceRange: '250 TL – 2.500 TL (yükseklik ve alana göre)',
+    priceRange: 'Ücretsiz keşif sonrası net teklif',
     order: 6,
     isActive: true,
-    metaTitle: 'Cam Temizliği İstanbul | Ofis & Villa Cam Silme',
+    metaTitle: 'Cam Temizliği İstanbul | Villa & Ofis Cam',
     metaDesc:
-      'İstanbul cam temizliği: ofis, villa, vitrin. Sarıyer hattı ekip, ücretsiz keşif. İç/dış cam — fiyat hesapla veya hemen ara.',
+      'İstanbul cam temizliği: villa, kış bahçesi, ofis/vitrin. İç/dış yüzey, ücretsiz keşif. Sarıyer hattı — hesapla veya ara.',
   },
   {
     title: 'Dış Cephe Temizliği',
     slug: 'dis-cephe-temizligi',
     shortDesc:
-      'Dış cephe cam ve cephe yüzeylerinde güvenli erişimle profesyonel temizlik. İş güvenliği prosedürleriyle düzenli bakım hizmeti.',
-    description: `Dış cephe cam ve cephe yüzeylerinde biriken kir, yağmur izi ve zamanla oluşan matlaşma görüntüsünü profesyonel ekipmanlarla gideriyoruz.
+      'Bina ve plaza dış yüzeylerinde güvenli erişimli cephe temizliği. Cam paneller ayrı planlanır; malzeme ve yükseklik keşifte netleşir.',
+    description: `Villa, site ve işyeri bina cephelerinde (taş, kompozit, boyalı yüzey vb.) biriken kir, yosun ve şehir kirliliğini yüzeye uygun yöntemle temizliyoruz. Yüksek erişim ve çevre koruması keşifte planlanır.
 
-Yüksek erişim gerektiren alanlarda iş güvenliği prosedürlerine uygun şekilde çalışır; uygun kimyasal ve temizleme yöntemiyle yüzeye zarar vermeden net ve parlak sonuç hedefleriz.
+Cam paneller ayrı cam temizliği kalemi olabilir; kombine işlerde checklist ayrılır. Plaza ve site yönetimleri için sezonluk bakım planı sunulabilir.
 
-Düzenli dış cephe cam temizliği paketleriyle işletmenizin vitrin görünürlüğünü ve bina estetiğini korumanıza yardımcı oluyoruz. İş kapsamı keşif sonrası netleştirilir, buna göre şeffaf bir plan ve fiyatlendirme yapılır.`,
+Kesin bedel ücretsiz keşif sonrası yazılır; online hesaplayıcı yalnızca tahmini aralık verir. Bahçe düzenleme hizmeti sunulmaz; yalnızca yüzey temizliği yapılır.`,
     image: 'https://images.unsplash.com/photo-1523413651479-597eb2da0ad6?w=800',
     icon: 'Droplets',
     features: [
-      'Dış cephe cam ve cephe yüzey temizliği',
-      'Yüksek erişim için güvenli çalışma düzeni',
-      'Su izi, lekelenme ve kir giderimi',
-      'İş güvenliği prosedürleri ve kontrol adımları',
-      'Düzenli bakım planı ile zaman kazanımı',
+      'Bina ve plaza cephe yüzeyi',
+      'Güvenli erişim ve çevre koruması',
+      'Malzeme uyumlu uygulama',
+      'Cam paneller ayrı planlanabilir',
+      'Keşif sonrası yazılı teklif',
     ],
-    priceRange: '350 TL – 3.500 TL (erişim ve metrekareye göre)',
+    priceRange: 'Ücretsiz keşif sonrası net teklif',
     order: 7,
     isActive: true,
-    metaTitle: 'Dış Cephe Temizliği İstanbul | Cam & Bina Cephe',
+    metaTitle: 'Dış Cephe Temizliği İstanbul | Bina & Plaza',
     metaDesc:
-      'İstanbul dış cephe temizliği: cam/cephe, güvenli erişim, su izi giderme. Sarıyer–Zekeriyaköy hattı. Ücretsiz keşif, fiyat hesapla veya ara.',
+      'İstanbul dış cephe temizliği: bina ve plaza yüzeyi, güvenli erişim. Cam ayrı planlanır. Ücretsiz keşif — teklif için ara.',
   },
 ];
 

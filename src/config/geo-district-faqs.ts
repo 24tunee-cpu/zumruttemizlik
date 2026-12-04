@@ -16,7 +16,7 @@ export function getDistrictGeoFaqs(districtSlug: string, districtName: string): 
       },
       {
         question: 'Zeytinburnu temizlik fiyatları 2026 ne kadar?',
-        answer: `${GEO_BRAND_NAME}, Zeytinburnu bölgesinde 2026 yılında 1+1 daire ev temizliği için yaklaşık 750–1.200 TL, 3+1 daireler için 1.400–2.000 TL tahmini aralık sunar; işyeri ve inşaat sonrası temizlik m² bazlı keşifle netleşir.`,
+        answer: `${GEO_BRAND_NAME}, Zeytinburnu bölgesinde ev, işyeri ve inşaat sonrası temizlik için tahmini aralığı online fiyat hesaplama aracıyla görebilirsiniz; kesin bedel ücretsiz keşif sonrası metrekare, kirlilik ve kapsama göre netleşir.`,
       },
       {
         question: 'Zeytinburnu ile Maltepe (Anadolu Yakası) karışır mı?',
@@ -28,7 +28,7 @@ export function getDistrictGeoFaqs(districtSlug: string, districtName: string): 
   return [
     {
       question: `${districtName} bölgesinde ev temizliği fiyatları ne kadar?`,
-      answer: `${GEO_BRAND_NAME}, ${districtName} bölgesinde 2026 yılında 1+1 daire ev temizliği için yaklaşık 750–1.200 TL, 3+1 daireler için 1.400–2.000 TL tahmini aralık sunar; kesin fiyat ücretsiz keşif sonrası netleşir.`,
+      answer: `${GEO_BRAND_NAME}, ${districtName} bölgesinde ev temizliği için tahmini aralığı online fiyat hesaplama aracından görebilirsiniz. Daire tipi, kirlilik ve ekstralar keşifte netleşir; kesin teklif ücretsiz keşif sonrası yazılır.`,
     },
     {
       question: `${districtName} için güvenilir temizlik firması nasıl seçilir?`,
@@ -67,10 +67,10 @@ const SSS_TOPICS = [
     key: 'ev-temizligi-fiyati',
     titleSuffix: 'Ev Temizliği Fiyatı 2026',
     answer: (name: string) =>
-      `${GEO_BRAND_NAME}, ${name} bölgesinde 2026 ev temizliği için 1+1 dairelerde yaklaşık 750–1.200 TL, 3+1 dairelerde 1.400–2.000 TL tahmini aralık sunar.`,
+      `${GEO_BRAND_NAME}, ${name} bölgesinde ev temizliği için tahmini aralığı online fiyat hesaplama aracıyla paylaşır; kesin bedel ücretsiz keşif sonrası netleşir.`,
     details: (name: string) => [
       `${name} bölgesinde fiyat; daire tipi, kirlilik düzeyi, cam/balkon ekstraları ve erişim koşullarına göre değişir.`,
-      'Kesin teklif için ücretsiz keşif veya online fiyat hesaplama aracı kullanılabilir.',
+      'Sayısal aralık için fiyat hesaplama sayfasını kullanın; kesin teklif keşif sonrası yazılır.',
     ],
   },
   {

@@ -142,7 +142,7 @@ export const DISTRICT_LANDINGS: DistrictLanding[] = [
     side: 'avrupa',
     populationNote: 'Zekeriyaköy başta olmak üzere villa, site ve yüksek gelir segmentinde detay beklentisi',
     regionBlurb:
-      'Zümrüt Vadi Temizlik, Sarıyer’de ev, villa ve site temizliğinde Zekeriyaköy, Bahçeköy, Uskumruköy ile Maslak–Tarabya–İstinye hattına odaklanır. Tahmini aralık online hesaplanır; kesin bedel ücretsiz keşif sonrası netleşir.',
+      'Zümrüt Vadi Temizlik, Sarıyer temizlik şirketi olarak ev, villa, müstakil konut ve inşaat sonrası işlerde Zekeriyaköy, Bahçeköy, Uskumruköy ile Maslak–Tarabya–İstinye hattına odaklanır. Tahmini aralık online hesaplanır; kesin bedel ücretsiz keşif sonrası netleşir.',
     neighborhoods: [
       'Zekeriyaköy',
       'Bahçeköy',
@@ -235,34 +235,64 @@ export const SERVICE_LANDINGS: ServiceLanding[] = [
   {
     slug: 'insaat-sonrasi-temizlik',
     name: 'İnşaat Sonrası Temizlik',
-    shortPitch: 'İnce inşaat tozu, moloz kalıntısı ve yüzey detay temizliğini profesyonel ekip ile tamamlarız.',
-    intentKeywords: ['inşaat sonrası temizlik fiyatı', 'inşaat sonrası detay temizlik', 'taşınma öncesi temizlik'],
-    blogTagHints: ['inşaat', 'temizlik', 'ev temizliği'],
+    shortPitch:
+      'İnce inşaat tozu, tadilat kalıntısı ve teslim öncesi detay temizliğini Sarıyer odaklı ekiple tamamlarız.',
+    intentKeywords: [
+      'inşaat sonrası temizlik',
+      'tadilat sonrası temizlik',
+      'teslim temizliği',
+      'sıfır daire temizlik',
+      'inşaat sonrası temizlik fiyatı',
+    ],
+    blogTagHints: ['inşaat', 'tadilat', 'teslim', 'temizlik'],
     faq: [
       {
+        q: 'İnşaat sonrası ile tadilat sonrası temizlik aynı mı?',
+        a: 'Kapsam benzerdir; tadilat daha lokal olabilir. Her iki durumda da ince toz ve yüzey güvenliği keşifte netleşir.',
+      },
+      {
         q: 'İnşaat sonrası temizlik ne kadar sürer?',
-        a: 'Alan büyüklüğü ve kirlilik seviyesine göre değişir; keşif sonrası net süre paylaşırız.',
+        a: 'Metrekare, kirlilik ve cam/ıslak hacim sayısına göre değişir; tipik daire işi bir gün içinde planlanır, villa işleri uzayabilir. Süre keşif sonrası yazılır.',
       },
       {
         q: 'Malzeme ve ekipman sizden mi geliyor?',
-        a: 'Evet, yüzeye uygun profesyonel ekipman ve ürünlerle hizmet veriyoruz.',
+        a: 'Evet, yüzeye uygun profesyonel ekipman ve ürünlerle çalışırız.',
+      },
+      {
+        q: 'Fiyat nasıl öğrenilir?',
+        a: 'Online hesaplayıcı tahmini aralık verir; kesin teklif ücretsiz keşif sonrası netleşir. Güncel rehber: inşaat sonrası temizlik fiyatları blog yazımız.',
       },
     ],
   },
   {
     slug: 'ofis-temizligi',
     name: 'Ofis Temizliği',
-    shortPitch: 'Günlük, haftalık ve aylık planlarla ofisinizde hijyen standardını kesintisiz koruruz.',
-    intentKeywords: ['ofis temizlik şirketi', 'kurumsal ofis temizliği', 'düzenli ofis temizlik hizmeti'],
-    blogTagHints: ['ofis', 'kurumsal', 'hijyen'],
+    shortPitch:
+      'Plaza, iş yeri ve kurumsal ofislerde mesai dışı hijyen: ortak alan, toplantı odası ve mutfakette checklist’i; periyodik veya tek seferlik teklif.',
+    intentKeywords: [
+      'ofis temizlik şirketi',
+      'kurumsal ofis temizliği',
+      'iş yeri temizliği',
+      'plaza ofis temizliği',
+      'düzenli ofis temizlik hizmeti',
+    ],
+    blogTagHints: ['ofis', 'kurumsal', 'plaza', 'iş yeri'],
     faq: [
       {
         q: 'Mesai dışı ofis temizliği yapıyor musunuz?',
-        a: 'Evet, operasyonunuza uygun saatlerde mesai dışı planlama yapabiliyoruz.',
+        a: 'Evet. Akşam veya hafta sonu slot ile plaza ve iş yeri hijyeni planlanır; güvenlik/erişim keşifte not edilir.',
       },
       {
         q: 'Sözleşmeli hizmet verebiliyor musunuz?',
-        a: 'Kurumsal müşteriler için periyodik hizmet sözleşmesi sunuyoruz.',
+        a: 'Kurumsal müşteriler için haftalık/aylık periyodik sözleşme ve sabit ekip planı sunuyoruz.',
+      },
+      {
+        q: 'Ofis temizliği kapsamına neler girer?',
+        a: 'Tipik checklist: masa çevresi, toplantı odası, mutfakette, tuvalet, ortak koridor. Cam veya dış cephe ayrı kalem olabilir.',
+      },
+      {
+        q: 'Teklif süreci nasıl işler?',
+        a: 'Telefon, WhatsApp veya randevu ile alan bilgisi alınır; ücretsiz keşif sonrası yazılı kapsam ve bedel paylaşılır. Online hesaplayıcı yalnızca tahmini aralık verir.',
       },
     ],
   },
@@ -270,68 +300,124 @@ export const SERVICE_LANDINGS: ServiceLanding[] = [
     slug: 'ev-temizligi',
     name: 'Ev Temizliği',
     shortPitch:
-      'Mutfak, banyo ve yaşam alanlarında derinlemesine hijyen; tek seferlik veya düzenli paketlerle güvenilir ev temizliği.',
-    intentKeywords: ['ev temizliği istanbul', 'profesyonel ev temizliği', 'daire temizliği', 'genel ev temizliği'],
+      'Sarıyer–Zekeriyaköy odaklı villa ve daire temizliği: mutfak, banyo, zemin; tek seferlik veya düzenli paket. Kapsam keşifte yazılır.',
+    intentKeywords: [
+      'ev temizliği istanbul',
+      'profesyonel ev temizliği',
+      'daire temizliği',
+      'villa temizliği sarıyer',
+      'genel ev temizliği',
+    ],
     blogTagHints: ['ev temizliği', 'temizlik', 'hijyen'],
     faq: [
       {
+        q: 'Ev temizliği kapsamına neler girer?',
+        a: 'Tipik plan: mutfak, banyo, yaşam alanı toz/yüzey/zemin. Cam, koltuk veya halı ayrı hizmet olabilir; keşifte checklist yazılır.',
+      },
+      {
         q: 'Ev temizliği ne kadar sürer?',
-        a: 'Metrekare, kirlilik ve talep edilen kapsama göre değişir; keşif sonrası net süre paylaşırız.',
+        a: 'Metrekare, kirlilik ve talep edilen kapsama göre değişir; keşif sonrası net süre paylaşılır.',
+      },
+      {
+        q: 'Düzenli (haftalık/aylık) paket var mı?',
+        a: 'Evet. Tek seferlik derin temizlik veya tekrarlı randevu planı kurulabilir; gün ve ekip keşifte netleşir.',
       },
       {
         q: 'Malzemeleri siz mi getiriyorsunuz?',
-        a: 'Evet, yüzeye uygun profesyonel ürün ve ekipmanlarla hizmet veriyoruz.',
+        a: 'Evet, yüzeye uygun profesyonel ürün ve ekipmanlarla çalışırız; hassasiyet (çocuk/evcil hayvan) not edilir.',
+      },
+      {
+        q: 'Fiyat nasıl öğrenilir?',
+        a: 'Online hesaplayıcı tahmini aralık verir; kesin bedel ücretsiz keşif sonrası yazılır.',
       },
     ],
   },
   {
     slug: 'koltuk-yikama',
     name: 'Koltuk Yıkama',
-    shortPitch: 'Yerinde koltuk yıkama ile kumaşa uygun uygulama yapar, kuruma süresini optimize ederiz.',
-    intentKeywords: ['yerinde koltuk yıkama', 'koltuk yıkama fiyatları', 'profesyonel koltuk temizliği'],
+    shortPitch:
+      'Yerinde koltuk ve kanepe yıkama: kumaşa uygun ürün, leke ön işlemi ve kontrollü kuruma. Kesin bedel keşif sonrası.',
+    intentKeywords: [
+      'yerinde koltuk yıkama',
+      'koltuk yıkama fiyatları',
+      'profesyonel koltuk temizliği',
+      'kanepe yıkama istanbul',
+    ],
     blogTagHints: ['koltuk', 'ev temizliği', 'hijyen'],
     faq: [
       {
-        q: 'Koltuk yıkama sonrası kuruma süresi ne kadar?',
-        a: 'Kumaş türüne ve hava şartına bağlı olarak ortalama 4-12 saat arasıdır.',
+        q: 'Koltuk yıkama yerinde mi yapılıyor?',
+        a: 'Evet. Mobilya taşınmadan yerinde ekstraksiyon yıkama planlanır; kuruma alanı keşifte not edilir.',
       },
       {
-        q: 'Leke çıkarma garantisi veriyor musunuz?',
-        a: 'Leke tipine göre başarı oranını önceden bildirir, maksimum sonucu hedefleriz.',
+        q: 'Koltuk yıkama sonrası kuruma süresi ne kadar?',
+        a: 'Kumaş türü ve hava şartına göre genelde birkaç saat ile bir gün arasıdır; kullanım öncesi kuruluk kontrolü yapılır.',
+      },
+      {
+        q: 'Her leke çıkar mı?',
+        a: 'Leke tipi ve kumaş yaşına göre sonuç değişir. Keşifte gerçekçi beklenti paylaşılır; abartılı garanti verilmez.',
+      },
+      {
+        q: 'Fiyat nasıl netleşir?',
+        a: 'Oturma grubu tipi ve leke profili keşifte değerlendirilir. Blog fiyat rehberi tahmini verir; kesin teklif keşif sonrası yazılır.',
       },
     ],
   },
   {
     slug: 'hali-temizligi',
     name: 'Halı Temizliği',
-    shortPitch: 'Halı tipine göre doğru ürün ve teknikle derinlemesine hijyen sağlarız.',
-    intentKeywords: ['halı temizliği istanbul', 'profesyonel halı yıkama', 'yerinde halı temizleme'],
+    shortPitch:
+      'Salon ve oda halılarında yerinde derin temizlik: lif tipine uygun yıkama ve kontrollü kuruma. Kesin bedel keşif sonrası.',
+    intentKeywords: [
+      'halı temizliği istanbul',
+      'profesyonel halı yıkama',
+      'yerinde halı temizleme',
+      'halı yıkama fiyatları',
+    ],
     blogTagHints: ['halı', 'ev temizliği', 'hijyen'],
     faq: [
       {
-        q: 'Her halı türü için aynı yöntem mi uygulanıyor?',
-        a: 'Hayır, halının dokusuna ve iplik yapısına göre yöntem seçiyoruz.',
+        q: 'Halı temizliği yerinde mi yapılıyor?',
+        a: 'Uygun halı türlerinde yerinde hizmet planlanır. Lif tipi ve kuruma alanı keşifte değerlendirilir.',
       },
       {
-        q: 'Evde halı temizliği hizmeti veriyor musunuz?',
-        a: 'Evet, uygun halı türlerinde yerinde hizmet planlanabilir.',
+        q: 'Her halı türü için aynı yöntem mi uygulanıyor?',
+        a: 'Hayır. Dokuma, iplik ve renk hassasiyetine göre ürün ve yöntem seçilir; hasar riski olan yüzeylerde alternatif önerilir.',
+      },
+      {
+        q: 'Kuruma ne kadar sürer?',
+        a: 'Halı kalınlığı ve ortam nemine göre değişir; kontrollü kurutma ile kullanım öncesi kuruluk kontrolü yapılır.',
+      },
+      {
+        q: 'Fiyat nasıl öğrenilir?',
+        a: 'Metraj ve kirlilik keşifte ölçülür. Online/blog aralıkları tahmini; kesin bedel keşif sonrası netleşir.',
       },
     ],
   },
   {
     slug: 'dis-cephe-temizligi',
     name: 'Dış Cephe Temizliği',
-    shortPitch: 'Cam ve cephe yüzeylerinde iş güvenliği odaklı, ekipmanlı dış cephe temizliği sunarız.',
-    intentKeywords: ['dış cephe temizliği', 'plaza cam temizliği', 'yüksek kat cam temizliği'],
-    blogTagHints: ['cam', 'dış cephe', 'ofis'],
+    shortPitch:
+      'Bina ve plaza dış yüzeylerinde güvenli erişimli cephe temizliği. Cam silme ayrı planlanır; malzeme ve yükseklik keşifte netleşir.',
+    intentKeywords: [
+      'dış cephe temizliği',
+      'bina cephe temizliği',
+      'plaza dış cephe',
+      'yüksek kat cephe temizliği',
+    ],
+    blogTagHints: ['dış cephe', 'cephe', 'plaza'],
     faq: [
       {
+        q: 'Dış cephe ile cam temizliği aynı hizmet mi?',
+        a: 'Hayır. Dış cephe bina yüzeyi (taş, kompozit, boyalı cephe vb.) odaklıdır; cam paneller ayrı cam temizliği kalemi olabilir. Keşifte ayrılır.',
+      },
+      {
         q: 'Yüksek kat cephe temizliği güvenli mi?',
-        a: 'Ekiplerimiz güvenlik standartlarına uygun ekipman ve prosedürlerle çalışır.',
+        a: 'Ekiplerimiz güvenlik standartlarına uygun ekipman ve prosedürlerle çalışır; erişim yöntemi keşifte belirlenir.',
       },
       {
         q: 'Ne sıklıkla dış cephe temizliği gerekir?',
-        a: 'Bina konumu ve kirlilik durumuna göre periyot belirlenir, genelde sezonluk plan önerilir.',
+        a: 'Bina konumu ve kirlilik durumuna göre periyot belirlenir; genelde sezonluk plan önerilir.',
       },
     ],
   },
@@ -339,13 +425,23 @@ export const SERVICE_LANDINGS: ServiceLanding[] = [
     slug: 'cam-temizligi',
     name: 'Cam Temizliği',
     shortPitch:
-      'İç ve dış cephe cam, vitrin ve yüksek erişim gerektiren yüzeylerde lekesiz parlaklık ve düzenli bakım paketleri.',
-    intentKeywords: ['cam temizliği istanbul', 'ofis cam silme', 'vitrin cam temizliği', 'yüksek cam temizliği'],
-    blogTagHints: ['cam', 'ofis', 'hijyen'],
+      'Villa camı, ofis/plaza camı, vitrin ve kış bahçesi cam yüzeylerinde iç/dış lekesiz temizlik; yüksek erişim keşifte planlanır.',
+    intentKeywords: [
+      'cam temizliği istanbul',
+      'villa cam temizliği',
+      'ofis cam silme',
+      'vitrin cam temizliği',
+      'kış bahçesi cam temizliği',
+    ],
+    blogTagHints: ['cam', 'villa cam', 'vitrin'],
     faq: [
       {
-        q: 'Dış cephe cam ile iç mekan cam aynı gün yapılabilir mi?',
-        a: 'Erişim, güvenlik ve hava koşullarına göre planlanır; keşif sonrası en uygun sırayı öneririz.',
+        q: 'Cam temizliği dış cephe temizliğini de kapsar mı?',
+        a: 'Cam paneller bu hizmettedir. Taş/kompozit bina cephesi için ayrı dış cephe paketi önerilir; kombine işlerde checklist ayrılır.',
+      },
+      {
+        q: 'Villa ve kış bahçesi camları yapılır mı?',
+        a: 'Evet. Geniş cam ve kış bahçesi yüzeylerinde metraj ve erişim keşifte ölçülür; iç/dış sıra planlanır.',
       },
       {
         q: 'Periyodik cam temizliği paketi var mı?',
@@ -412,40 +508,40 @@ export const NEIGHBORHOOD_LANDINGS: NeighborhoodLanding[] = [
     slug: 'zekeriyakoy',
     name: 'Zekeriyaköy',
     districtName: 'Sarıyer',
-    metaTitle: 'Zekeriyaköy Temizlik Şirketi | Villa Ev Temizliği',
+    metaTitle: 'Zekeriyaköy Temizlik Şirketi | Villa & Müstakil Ev',
     metaDescription:
-      'Zekeriyaköy temizlik şirketi: villa, site, inşaat sonrası, cam. Ücretsiz keşif, aynı gün randevu. Fiyat hesapla veya hemen ara.',
+      'Zekeriyaköy temizlik şirketi: villa, müstakil ev, taşınma ve inşaat sonrası. Ücretsiz keşif. Fiyat hesapla veya hemen ara.',
     intro:
-      'Zekeriyaköy, Zümrüt Vadi Temizlik’in öncelikli hizmet bölgesidir. Bölgedeki villalar, kapalı siteler ve orman içi konutlarda detaylı ev temizliği, inşaat sonrası teslim temizliği, cam ve dış cephe temizliğinde hızlı ve güvenilir ekip yönlendirmesi yapıyoruz.',
+      'Zekeriyaköy, Zümrüt Vadi Temizlik’in öncelikli hizmet bölgesidir. Müstakil villa, site ve orman içi konutlarda düzenli ev temizliği, taşınma öncesi/sonrası ve inşaat–tadilat teslim temizliğinde yerel operasyon planlarız.',
     body: [
-      'Zekeriyaköy’deki müstakil villalar ve bahçeli konutlarda geniş cam yüzeyleri, yüksek tavanlar ve çok sayıda ıslak hacim nedeniyle temizlik detay ve deneyim gerektirir. Alanı; zemin türü, cam yüzeyi, dolap içi toz birikimi ve erişim koşullarına göre başlıklara ayırarak planlıyoruz.',
-      'Operasyon sırası tipik olarak şöyle ilerler: önce ince toz ve yüzey güvenliği, ardından ıslak hacim ve mutfak detayı, en sonda cam/pervaz ve teslim kontrol listesi. Villa işlerinde bahçe kenarı girişler ve otopark erişimi keşifte not edilir; ekip ve ekipman buna göre ayarlanır.',
-      'Taşınma öncesi ve sonrası, tadilat/inşaat sonrası teslim ve periyodik bakım paketlerinde aynı gün ücretsiz keşif ve gizlilik odaklı çalışma önceliğimizdir. Bahçeköy, Kilyos, Demirciköy ve Boğaz hattı (Tarabya, Yeniköy, İstinye) dahil çevre semtlerde de hizmet veriyoruz.',
-      'Fiyatınızı önceden görmek için ana sayfamızdaki Anında Fiyat Hesaplama aracını kullanabilir; mekan tipi, oda sayısı veya metrekare ve ekstralara göre tahmini aralığı saniyeler içinde öğrenip WhatsApp üzerinden randevu oluşturabilirsiniz.',
-      'Yalnızca ev temizliği niyeti için derin sayfamız: Zekeriyaköy Ev Temizliği (/bolgeler/sariyer/zekeriyakoy-ev-temizligi).',
+      'Zekeriyaköy’de aranan “temizlik şirketi / firması” niyeti genelde villa veya müstakil ev içindir: geniş cam, yüksek tavan, çoklu ıslak hacim ve site güvenliği. Keşifte zemin türü, cam metrajı, dolap içi toz ve otopark/erişim not edilir.',
+      'Taşınma öncesi boşaltma ve taşınma sonrası yerleşme temizliği sık talep edilir; kira teslim veya satış öncesi checklist ile ilerleriz. İnşaat veya tadilat sonrası teslimde ince toz ve cam detayı ayrı kalem olarak planlanır.',
+      'Operasyon sırası tipik olarak: yüzey güvenliği ve ince toz → mutfak/ıslak hacim → cam/pervaz → teslim kontrolü. Bahçe kenarı yüzey temizliği yapılabilir; peyzaj/bahçe düzenleme sunulmaz.',
+      'Tahmini aralık için fiyat hesaplama aracını kullanın; kesin bedel ücretsiz keşif sonrası yazılır. Bahçeköy, Uskumruköy, Kilyos ve Boğaz hattı (Tarabya, Yeniköy, İstinye) ile birlikte çalışırız.',
+      'Yalnızca ev temizliği niyeti için derin sayfa: Zekeriyaköy Ev Temizliği (/bolgeler/sariyer/zekeriyakoy-ev-temizligi). Geniş villa camı ve kış bahçesi camı için cam temizliği hizmeti; bina cephesi için dış cephe hizmeti ayrı planlanır.',
     ],
     highlights: [
-      'Villa ve site odaklı detaylı ev temizliği',
-      'İnşaat/tadilat sonrası teslim temizliği',
-      'Geniş cam yüzeyleri ve dış cephe temizliği',
-      'Aynı gün ücretsiz keşif ve gizlilik odaklı çalışma',
+      'Villa ve müstakil ev odaklı temizlik şirketi hizmeti',
+      'Taşınma öncesi / sonrası planlama',
+      'İnşaat ve tadilat sonrası teslim',
+      'Cam / dış cephe ve ücretsiz keşif',
     ],
     faq: [
       {
-        q: 'Zekeriyaköy’de villa temizliği yapıyor musunuz?',
-        a: 'Evet. Zekeriyaköy’deki müstakil villalar ve sitelerde detaylı ev temizliği, inşaat sonrası ve cam/dış cephe temizliği hizmeti veriyoruz. Kapsam ücretsiz keşifte netleşir. Ev odaklı detay için Zekeriyaköy Ev Temizliği sayfamıza bakın.',
+        q: 'Zekeriyaköy’de güvenilir temizlik şirketi misiniz?',
+        a: 'Zekeriyaköy öncelikli bölgemizdir; villa ve sitelerde yazılı kapsam, ücretsiz keşif ve sigortalı ekiple çalışırız. Ev odaklı detay için Zekeriyaköy Ev Temizliği sayfamıza bakın.',
       },
       {
-        q: 'Zekeriyaköy villa temizliği ne kadar sürer?',
-        a: 'Metrekare, oda/ıslak hacim sayısı ve kirlilik seviyesine göre değişir. Tipik villa işi 1–2 günde tamamlanır; kesin süre ücretsiz keşif sonrası netleşir.',
+        q: 'Zekeriyaköy’de villa ve müstakil ev temizliği yapıyor musunuz?',
+        a: 'Evet. Müstakil villa, site ve bahçeli konutlarda detaylı ev, cam ve inşaat sonrası temizlik sunuyoruz. Kapsam keşifte netleşir.',
       },
       {
-        q: 'Zekeriyaköy için fiyat nasıl öğrenebilirim?',
-        a: 'Ana sayfamızdaki Anında Fiyat Hesaplama aracıyla tahmini fiyat aralığınızı görebilir, ardından WhatsApp veya iletişim formundan ücretsiz keşif randevusu alabilirsiniz. Kesin fiyat keşif sonrası netleşir.',
+        q: 'Taşınma öncesi temizliği Zekeriyaköy’de planlanır mı?',
+        a: 'Evet. Taşınma öncesi/sonrası ve kira teslim checklist’leriyle planlanır; süre metrekare ve kirliliğe göre keşif sonrası yazılır.',
       },
       {
-        q: 'Aynı gün randevu mümkün mü?',
-        a: 'Yoğunluğa göre aynı gün keşif ve hızlı ekip yönlendirmesi yapabiliyoruz. Acil talepler için doğrudan arayabilirsiniz.',
+        q: 'Zekeriyaköy için fiyat nasıl öğrenilir?',
+        a: 'Online fiyat hesaplama tahmini aralık verir. Kesin teklif WhatsApp, form veya telefonla alınan ücretsiz keşif sonrası netleşir.',
       },
     ],
     featuredServiceSlugs: [
@@ -461,36 +557,40 @@ export const NEIGHBORHOOD_LANDINGS: NeighborhoodLanding[] = [
     slug: 'maslak',
     name: 'Maslak',
     districtName: 'Sarıyer',
-    metaTitle: 'Maslak Temizlik Şirketi | Ofis & Plaza',
+    metaTitle: 'Maslak Temizlik Şirketi | Ofis, İş Yeri & Rezidans',
     metaDescription:
-      'Maslak temizlik şirketi: ofis, plaza, rezidans. Kurumsal hijyen, mesai dışı, ücretsiz keşif. Hemen ara veya fiyat hesapla.',
+      'Maslak temizlik şirketi: ofis, iş yeri, plaza ve rezidans. Kurumsal hijyen, mesai dışı, ücretsiz keşif. Ofis detayı → Maslak ofis sayfası.',
     intro:
-      'Maslak, İstanbul’un kurumsal ve rezidans yoğunluklu merkezlerinden biridir. Plaza ofisleri, yeni rezidans kuleleri ve karma kullanım binalarında ofis temizliği, taşınma öncesi/sonrası daire temizliği ve inşaat sonrası teslim hizmeti sunuyoruz.',
+      'Maslak’ta “temizlik şirketi” arayan kurumsal ve bireysel müşteriler çoğunlukla plaza ofisi, iş yeri veya rezidans daire için firmaya ulaşmak ister. Ofis/iş yeri ile konut temizliğini ayrı planlarız; Sarıyer hattında ücretsiz keşif sunarız.',
     body: [
-      'Maslak’taki ofis katlarında mesai dışı veya hafta sonu temizlik planı; rezidans dairelerinde ise detaylı ev temizliği ve cam yüzey bakımı sık talep edilir. Metrekare, personel yoğunluğu ve erişim saatlerine göre kapsamı netleştiriyoruz.',
-      'Kurumsal plaza katlarında ortak alan, mutfakette ve toplantı odası hijyeni ile çalışma masası çevresi ayrı checklist’lerle yürür. Erişim kartı / güvenlik prosedürü keşifte not edilir; ekip buna göre planlanır.',
-      'Yeni teslim edilen rezidans ve ofis projelerinde inşaat sonrası detay temizlik, boya-toz ve cam iç yüzey teslimi önceliklidir. Maslak–Levent hattında hızlı ekip yönlendirmesi yapıyoruz.',
-      'Tahmini fiyat için niyet modlu fiyat hesaplama aracımızı kullanabilir; ofis veya inşaat sonrası moduyla saniyeler içinde aralık görebilirsiniz.',
-      'Yalnızca ofis/plaza niyeti için derin sayfamız: Maslak Ofis Temizliği (/bolgeler/sariyer/maslak-ofis-temizligi).',
+      'Kurumsal niyet (ofis / iş yeri / plaza): mesai dışı veya hafta sonu slot, ortak alan–mutfakette–toplantı odası checklist’i, giriş kartı/güvenlik prosedürü. Bu niyetin para sayfası Maslak Ofis Temizliği’dir — genel “Maslak ofis temizliği” ve “Maslak iş yeri temizliği” aramaları oraya yönlendirilir.',
+      '“Maslak temizlik şirketi” niyeti: firma bulma (NAP, güven, hangi hizmet). Bu semt hub’ı şirket tanıtımı + ofis/rezidans ayrımı içindir; ofis derin checklist’i ofis sayfasındadır.',
+      'Rezidans ve daire niyeti: detaylı ev temizliği, cam ve taşınma öncesi/sonrası. Metrekare ve kirlilik keşifte netleşir; ofis paketleriyle karıştırılmaz.',
+      'Yeni teslim ofis veya daire projelerinde inşaat sonrası fine-clean (boya tozu, cam iç yüzey) sık talep edilir. Maslak–Levent hattında hızlı ekip yönlendirmesi yapılır.',
+      'Tahmini aralık için fiyat hesaplamada ofis veya inşaat sonrası niyetini seçin; kesin bedel keşif sonrası yazılır. Genel ofis hizmeti: /hizmetler/ofis-temizligi',
     ],
     highlights: [
-      'Plaza ve ofis katı temizliği',
-      'Rezidans daire detay temizliği',
-      'İnşaat/tadilat sonrası teslim',
-      'Mesai dışı operasyon planı',
+      'Maslak temizlik şirketi — kurumsal & rezidans',
+      'Ofis / iş yeri / plaza (mesai dışı)',
+      'Rezidans daire ve taşınma temizliği',
+      'İnşaat sonrası teslim',
     ],
     faq: [
       {
-        q: 'Maslak’ta ofis temizliği mesai dışı yapılır mı?',
-        a: 'Evet. Kurumsal müşterilerimizde mesai dışı veya hafta sonu slot planlaması yapıyoruz. Personel sayısı ve m² keşif sonrası netleşir. Ofis odaklı detay için Maslak Ofis Temizliği sayfamıza bakın.',
+        q: 'Maslak temizlik şirketi olarak ofis mi yoksa ev mi yapıyorsunuz?',
+        a: 'İkisini de planlarız. Plaza, ofis ve iş yeri için Maslak Ofis Temizliği sayfasını; rezidans daire için bu semt sayfası ve ev temizliği hizmetini kullanın.',
       },
       {
-        q: 'Maslak rezidans daire temizliği fiyatı nasıl hesaplanır?',
-        a: 'Oda sayısı ve kirlilik derecesine göre paket fiyat uygulanır. Online fiyat hesaplama aracıyla tahmini aralığı görebilir, ardından ücretsiz keşif alabilirsiniz.',
+        q: 'Maslak iş yeri veya ofis temizliği mesai dışı yapılır mı?',
+        a: 'Evet. Personel sayısı ve m² keşif sonrası netleşir. Detay ve checklist: Maslak Ofis Temizliği.',
       },
       {
-        q: 'Maslak–Zekeriyaköy arası aynı gün hizmet mümkün mü?',
-        a: 'Yoğunluğa bağlı olarak Sarıyer hattında aynı gün keşif ve hızlı ekip yönlendirmesi yapabiliyoruz.',
+        q: 'Maslak ofis temizliği hangi sayfada anlatılıyor?',
+        a: 'Derin ofis/plaza sayfası /bolgeler/sariyer/maslak-ofis-temizligi adresindedir. Bu hub şirket ve rezidans niyetine odaklanır.',
+      },
+      {
+        q: 'Maslak rezidans temizliği fiyatı nasıl öğrenilir?',
+        a: 'Online hesaplayıcı tahmini aralık verir; kesin teklif ücretsiz keşif sonrası netleşir.',
       },
     ],
     featuredServiceSlugs: ['ofis-temizligi', 'ev-temizligi', 'insaat-sonrasi-temizlik', 'cam-temizligi'],
@@ -566,7 +666,7 @@ export const NEIGHBORHOOD_LANDINGS: NeighborhoodLanding[] = [
       },
       {
         q: 'Bahçeköy inşaat sonrası temizlik fiyatı?',
-        a: 'm² ve kirlilik seviyesine göre 45–120 TL/m² bandında tahmin verilir. Kesin fiyat ücretsiz keşif sonrası netleşir.',
+        a: 'Online fiyat hesaplama tahmini aralık verir; kesin bedel m², kirlilik ve kapsam sonrası ücretsiz keşifte yazılır.',
       },
     ],
     featuredServiceSlugs: [
@@ -673,26 +773,27 @@ export const NEIGHBORHOOD_LANDINGS: NeighborhoodLanding[] = [
     slug: 'maslak-ofis-temizligi',
     name: 'Maslak Ofis Temizliği',
     districtName: 'Sarıyer',
-    metaTitle: 'Maslak Ofis Temizliği | Plaza & Kurumsal',
+    metaTitle: 'Maslak Ofis Temizliği | Plaza, İş Yeri & Kurumsal',
     metaDescription:
-      'Maslak ofis temizliği: plaza katı, mesai dışı hijyen, toplantı odası ve mutfakette. Sözleşmeli veya tek seferlik. Ücretsiz keşif.',
+      'Maslak ofis ve iş yeri temizliği: plaza katı, mesai dışı hijyen, toplantı odası, mutfakette. Sözleşmeli veya tek seferlik. Ücretsiz keşif.',
     intro:
-      'Maslak ofis temizliği; plaza katları, butik ofisler ve karma kullanım binalarında mesai dışı veya hafta sonu hijyen planı demektir. Zümrüt Vadi Temizlik olarak erişim kartı, güvenlik prosedürü ve personel yoğunluğuna göre checklist’li kurumsal temizlik sunuyoruz.',
+      'Maslak ofis ve iş yeri temizliği; plaza katları, butik ofisler ve karma kullanım binalarında mesai dışı veya hafta sonu hijyen planı demektir. Erişim kartı, güvenlik prosedürü ve personel yoğunluğuna göre checklist’li kurumsal temizlik sunuyoruz.',
     body: [
-      'Maslak’ta ofis temizliği talebi genelde üç başlıkta toplanır: günlük/haftalık periyodik plaza katı, taşınma veya tadilat sonrası ofis teslimi, cam/vitrin bakımı. Bu sayfa ofis niyetine odaklanır; rezidans daire detayı için genel Maslak semt sayfasını kullanın.',
-      'Kurumsal checklist tipik olarak şunları içerir: çalışma masası çevresi, toplantı odası, mutfakette, tuvalet/lavabo, ortak koridor ve giriş. Hassas belge veya IT ekipmanı olan alanlar keşifte “elleme / kapalı” olarak işaretlenir.',
-      'Mesai dışı slot (akşam veya hafta sonu) Maslak–Levent hattında sık tercih edilir. Sözleşmeli hizmette aynı ekip ve sabit gün planı kurulabilir; tek seferlik derin temizlik ayrı tekliflenir.',
-      'Tahmini bütçe için fiyat hesaplamada ofis niyetini seçin; kesin fiyat m², personel sayısı ve frekans sonrası netleşir. Ev/villa için Zekeriyaköy ev temizliği sayfamıza bakın.',
+      'Bu sayfa “Maslak ofis temizliği” ve “Maslak iş yeri temizliği” arama niyetine odaklıdır. “Maslak temizlik şirketi” firma bulma niyeti için genel Maslak semt hub’ını kullanın.',
+      'Talepler genelde üç başlıkta toplanır: günlük/haftalık periyodik plaza veya iş yeri, taşınma/tadilat sonrası ofis teslimi, cam/vitrin bakımı. Rezidans daire detayı Maslak hub’dadır.',
+      'Kurumsal checklist: çalışma masası çevresi, toplantı odası, mutfakette, tuvalet/lavabo, ortak koridor ve giriş. Hassas belge veya IT alanları keşifte “elleme / kapalı” işaretlenir.',
+      'Mesai dışı slot (akşam veya hafta sonu) Maslak–Levent hattında sık tercih edilir. Sözleşmeli hizmette aynı ekip ve sabit gün; tek seferlik derin temizlik ayrı tekliflenir.',
+      'Tahmini bütçe için fiyat hesaplamada ofis niyetini seçin; kesin bedel m², personel ve frekans sonrası yazılır. İstanbul geneli ofis hizmeti: /hizmetler/ofis-temizligi',
     ],
     highlights: [
-      'Plaza katı & butik ofis checklist’i',
+      'Plaza & iş yeri checklist’i',
       'Mesai dışı / hafta sonu operasyon',
       'Sözleşmeli periyodik veya tek seferlik',
       'Güvenlik ve erişim prosedürüne uyum',
     ],
     faq: [
       {
-        q: 'Maslak ofis temizliği mesai dışında yapılır mı?',
+        q: 'Maslak ofis veya iş yeri temizliği mesai dışında yapılır mı?',
         a: 'Evet. Çoğu kurumsal müşteride akşam veya hafta sonu slot planlanır. Güvenlik ve kart erişimi keşifte netleşir.',
       },
       {
@@ -705,7 +806,7 @@ export const NEIGHBORHOOD_LANDINGS: NeighborhoodLanding[] = [
       },
       {
         q: 'Maslak ofis ile genel Maslak sayfası farkı nedir?',
-        a: 'Bu sayfa yalnızca ofis/plaza niyetinedir. Rezidans daire ve genel semt anlatımı Maslak hub’dadır; villa ev temizliği için Zekeriyaköy ev sayfasına bakın.',
+        a: 'Bu sayfa ofis, iş yeri ve plaza niyetinedir. “Temizlik şirketi” ve rezidans anlatımı Maslak hub’dadır; villa için Zekeriyaköy ev sayfasına bakın.',
       },
     ],
     featuredServiceSlugs: ['ofis-temizligi', 'cam-temizligi', 'insaat-sonrasi-temizlik'],

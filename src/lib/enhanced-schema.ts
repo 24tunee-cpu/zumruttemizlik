@@ -13,35 +13,30 @@ const SERVICE_TEMPLATES = {
   'ev-temizligi': {
     name: 'Ev Temizliği',
     description: 'Profesyonel ev temizliği hizmeti. Tüm odalar, mutfak, banyo temizliği.',
-    priceRange: '750-2000₺',
     duration: '2-4 saat',
     areaServed: 'İstanbul ve çevresi'
   },
   'ofis-temizligi': {
     name: 'Ofis Temizliği',
     description: 'Kurumsal ofis temizliği. Günlük, haftalık, aylık programlar.',
-    priceRange: '1500-5000₺',
     duration: '3-6 saat',
     areaServed: 'İstanbul Avrupa ve Anadolu Yakası'
   },
   'insaat-sonrasi-temizlik': {
     name: 'İnşaat Sonrası Temizlik',
     description: 'İnşaat sonrası profesyonel temizlik. Toz, boya, inşaat artıkları.',
-    priceRange: '2000-8000₺',
     duration: '1-3 gün',
     areaServed: 'Tüm İstanbul'
   },
   'koltuk-yikama': {
     name: 'Koltuk Yıkama',
     description: 'Deri ve kumaş koltuk yıkama. Yerinde hizmet, leke çıkarma.',
-    priceRange: '300-1500₺',
     duration: '1-2 saat',
     areaServed: 'İstanbul içi'
   },
   'hali-yikama': {
     name: 'Halı Yıkama',
     description: 'Modern halı yıkama teknolojisi. Leke çıkarma, hijyenik temizlik.',
-    priceRange: '200-800₺',
     duration: '24-48 saat',
     areaServed: 'İstanbul ve çevre iller'
   }
@@ -73,7 +68,7 @@ function createServiceSchema(
     },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: `${template.name} Fiyatları`,
+      name: `${template.name} teklif`,
       itemListElement: [
         {
           '@type': 'Offer',
@@ -81,12 +76,8 @@ function createServiceSchema(
             '@type': 'Service',
             name: template.name
           },
-          priceSpecification: {
-            '@type': 'PriceSpecification',
-            priceCurrency: 'TRY',
-            priceRange: template.priceRange
-          },
-          availability: 'https://schema.org/InStock'
+          availability: 'https://schema.org/InStock',
+          description: 'Tahmini aralık online hesaplanır; kesin bedel ücretsiz keşif sonrası netleşir.'
         }
       ]
     },
@@ -291,7 +282,7 @@ export async function createEnhancedServiceSchema(
   const serviceFAQs = [
     {
       question: `${template.name} fiyatları ne kadar?`,
-      answer: `${template.name} hizmetimiz ${template.priceRange} arasında değişmektedir.`
+      answer: `${template.name} için tahmini aralık online fiyat hesaplama aracında görünür; kesin bedel ücretsiz keşif sonrası netleşir.`
     },
     {
       question: `${template.name} ne kadar sürer?`,

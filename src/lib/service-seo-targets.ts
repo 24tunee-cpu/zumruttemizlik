@@ -38,12 +38,21 @@ const SERVICE_KEYWORD_MAP: Array<{ matcher: RegExp; keywords: string[] }> = [
     ],
   },
   {
-    matcher: /cam|cephe/i,
+    matcher: /dis[- ]?cephe|dış cephe|cephe/i,
+    keywords: [
+      'dış cephe temizliği istanbul',
+      'bina cephe temizliği',
+      'plaza dış cephe temizliği',
+      'yüksek kat cephe temizliği',
+    ],
+  },
+  {
+    matcher: /cam/i,
     keywords: [
       'cam temizliği istanbul',
-      'dış cephe cam temizliği',
+      'villa cam temizliği',
       'ofis cam temizliği',
-      'plaza cam temizliği',
+      'vitrin cam temizliği',
     ],
   },
   {

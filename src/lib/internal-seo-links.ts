@@ -70,6 +70,45 @@ export function buildServicePageSeoLinks(serviceSlug: string, serviceTitle: stri
     { href: '/geo-sss', label: 'İlçe soru-cevap' },
   ];
 
+  if (serviceSlug === 'ofis-temizligi') {
+    hubs.push(
+      { href: '/bolgeler/sariyer/maslak', label: 'Maslak temizlik şirketi' },
+      { href: '/bolgeler/sariyer/maslak-ofis-temizligi', label: 'Maslak ofis temizliği' }
+    );
+  }
+  if (serviceSlug === 'ev-temizligi') {
+    hubs.push(
+      { href: '/bolgeler/sariyer/zekeriyakoy', label: 'Zekeriyaköy temizlik' },
+      { href: '/bolgeler/sariyer/zekeriyakoy-ev-temizligi', label: 'Zekeriyaköy ev temizliği' },
+      { href: '/hizmetler/koltuk-yikama', label: 'Koltuk yıkama' },
+      { href: '/hizmetler/hali-temizligi', label: 'Halı temizliği' }
+    );
+  }
+  if (serviceSlug === 'koltuk-yikama') {
+    hubs.push(
+      { href: '/hizmetler/hali-temizligi', label: 'Halı temizliği' },
+      { href: '/hizmetler/ev-temizligi', label: 'Ev temizliği' }
+    );
+  }
+  if (serviceSlug === 'hali-temizligi') {
+    hubs.push(
+      { href: '/hizmetler/koltuk-yikama', label: 'Koltuk yıkama' },
+      { href: '/hizmetler/ev-temizligi', label: 'Ev temizliği' }
+    );
+  }
+  if (serviceSlug === 'cam-temizligi') {
+    hubs.push({ href: '/hizmetler/dis-cephe-temizligi', label: 'Dış cephe temizliği' });
+  }
+  if (serviceSlug === 'dis-cephe-temizligi') {
+    hubs.push({ href: '/hizmetler/cam-temizligi', label: 'Cam temizliği' });
+  }
+  if (serviceSlug === 'insaat-sonrasi-temizlik') {
+    hubs.push(
+      { href: '/hizmetler/cam-temizligi', label: 'Cam temizliği' },
+      { href: '/hizmetler/ev-temizligi', label: 'Ev temizliği' }
+    );
+  }
+
   const intents = INTENT_LANDINGS.slice(0, 4).map((i) => ({
     href: `/cozumler/${i.slug}`,
     label: i.name,

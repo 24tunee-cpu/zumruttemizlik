@@ -48,7 +48,10 @@ import {
   resolveBlogCanonicalUrl,
   isCannibalDuplicate,
 } from '@/config/seo-cannibalization';
+import { shouldNoindexOfftopicBlog } from '@/config/blog-offtopic-noindex';
 import { StickySeoCtaBar } from '@/components/site/StickySeoCtaBar';
+import { BlogMoneyBridge } from '@/components/site/BlogMoneyBridge';
+import { getBlogMoneyBridge } from '@/config/blog-money-bridges';
 import { createEnhancedArticleSchema } from '@/lib/enhanced-schema';
 import {
   generateTopicClusterLinks,
@@ -187,9 +190,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         description: metaDesc,
         images: ogImage ? [ogImage] : undefined,
       },
-      robots: isCannibalDuplicate(post.slug)
-        ? { index: false, follow: true }
-        : { index: true, follow: true },
+      robots:
+        isCannibalDuplicate(post.slug) ||
+        shouldNoindexOfftopicBlog(post.slug, {
+          title: post.title,
+          tags: post.tags,
+          category: post.category,
+        })
+          ? { index: false, follow: true }
+          : { index: true, follow: true },
     };
   } catch (error) {
     return {
@@ -404,6 +413,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   const intentLinks = resolveIntentLinks(
     [post.title, post.category, ...(post.tags || [])].join(' ')
   );
+  const moneyBridge = getBlogMoneyBridge(post.slug);
 
   return (
     <>
@@ -469,6 +479,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           {/* Article Content */}
           <main className="flex-1 bg-slate-900">
             <article className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+              {moneyBridge ? <BlogMoneyBridge bridge={moneyBridge} /> : null}
               <div
                 className={`${styles.body} max-w-none text-lg`}
                 dangerouslySetInnerHTML={{
@@ -477,6 +488,11 @@ export default async function BlogPostPage({ params }: PageProps) {
                     : enhancedPostContent
                 }}
               />
+              {moneyBridge ? (
+                <div className="mt-10">
+                  <BlogMoneyBridge bridge={moneyBridge} />
+                </div>
+              ) : null}
 
               {!useTopicCluster && wordCount < MIN_INDEXABLE_WORD_COUNT && (
                 <section className="mt-8 rounded-xl border border-amber-500/30 bg-amber-500/10 p-4">
@@ -609,12 +625,22 @@ export default async function BlogPostPage({ params }: PageProps) {
 
               {/* Share & CTA */}
               <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-700 pt-8 sm:flex-row">
-                <Link
-                  href="/iletisim"
-                  className="w-full rounded-lg bg-emerald-500 px-6 py-3 text-center font-medium text-white transition-colors hover:bg-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:ring-offset-slate-900 sm:w-auto"
-                >
-                  Profesyonel Hizmet Al
-                </Link>
+                <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+                  <Link
+                    href="/randevu"
+                    data-source="blog-footer-randevu"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg bg-emerald-500 px-6 py-3 text-center font-medium text-white transition-colors hover:bg-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2 focus:ring-offset-slate-900 sm:w-auto"
+                  >
+                    Ücretsiz keşif / randevu
+                  </Link>
+                  <Link
+                    href="/iletisim"
+                    data-source="blog-footer-iletisim"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-slate-500 px-6 py-3 text-center font-medium text-slate-200 transition-colors hover:border-emerald-500/40 sm:w-auto"
+                  >
+                    İletişim
+                  </Link>
+                </div>
 
                 <div className="flex items-center gap-4">
                   <span className="text-sm text-slate-400">

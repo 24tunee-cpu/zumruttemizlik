@@ -23,7 +23,7 @@ import SiteLayout from '../../site/layout';
 import { Sparkles, Check, ArrowRight, Phone, Clock, Shield } from 'lucide-react';
 import Link from 'next/link';
 import { DISTRICT_LANDINGS, getServiceBySlug } from '@/config/programmatic-seo';
-import { SITE_CONTACT } from '@/config/site-contact';
+import { SITE_CONTACT, toTelHref } from '@/config/site-contact';
 import RelatedSeoLinks from '@/components/site/RelatedSeoLinks';
 import { StickySeoCtaBar } from '@/components/site/StickySeoCtaBar';
 import { WhyChooseZvt } from '@/components/site/WhyChooseZvt';
@@ -32,7 +32,7 @@ import {
   buildServiceExtractAnswer,
 } from '@/components/site/GeoExtractAnswer';
 import { buildServicePageSeoLinks } from '@/lib/internal-seo-links';
-import { SERVICE_CTR_META } from '@/lib/gsc-ctr-overrides';
+import { SERVICE_CTR_META, SERVICE_HERO_OVERRIDES } from '@/lib/gsc-ctr-overrides';
 import {
   canonicalUrl,
   generateBreadcrumbSchema,
@@ -44,6 +44,8 @@ import { keywordsForPage } from '@/lib/seo-keywords';
 import { serviceFaqFromFeatures, serviceKeywordsFromTitleAndSlug } from '@/lib/service-seo-targets';
 import { clampMetaDescription, clampMetaTitle, stripMetaEmoji } from '@/lib/meta-clamp';
 import { formatGoogleTrustLine } from '@/config/trust-signals';
+import { isStockImageUrl, pickServiceImage } from '@/lib/service-images';
+import { getCanonicalServiceCopy } from '@/lib/service-canonical-copy';
 
 // ============================================
 // TYPES
@@ -99,56 +101,73 @@ const DEFAULT_CONTENT_PACK: ServiceContentPack = {
 const SERVICE_CONTENT_PACKS: Record<string, ServiceContentPack> = {
   'ev-temizligi': {
     idealFor: [
-      'Yoğun iş temposunda düzenli temizlik takvimi oluşturmak isteyen hanelerde',
+      'Zekeriyaköy–Sarıyer hattında villa, müstakil veya site dairesi düzenli bakımında',
       'Taşınma öncesi/sonrası, misafir öncesi veya mevsim geçişi genel temizlikte',
-      'Mutfak-banyo odaklı hijyen kontrolü gereken aile kullanımında',
+      'Mutfak–banyo odaklı hijyen ve seçilen yaşam alanlarında detay isteyen hanelerde',
+      'Tek seferlik derin temizlik veya haftalık/aylık paket planı kurmak isteyenlerde',
     ],
     process: [
-      'Öncelik alanları (mutfak, banyo, yaşam alanı) belirlenir.',
-      'Toz alma, yüzey temizliği ve zemin uygulaması sıralı yürütülür.',
-      'Nihai kontrol ve kullanıcı notları ile süreç kapatılır.',
+      'Keşif veya brieften öncelik alanları (mutfak, banyo, yaşam alanı) belirlenir.',
+      'Toz alma, yüzey, ıslak hacim ve zemin uygulaması sıralı yürütülür.',
+      'İsteğe bağlı cam veya koltuk/halı ayrı hizmet olarak planlanabilir.',
+      'Nihai kontrol ve kullanıcı notları ile süreç kapatılır; kesin bedel keşif sonrası yazılır.',
     ],
     equipment: ['Mikrofiber toz alma seti', 'Yüzey uyumlu pH dengeli ürünler', 'Derz ve köşe detay ekipmanları'],
     standards: [
       'Temas yoğun yüzeyler için artırılmış hijyen protokolü',
       'Kullanıcı hassasiyetine göre ürün seçimi (çocuk/evcil hayvan vb.)',
       'Tekrarlı randevuda aynı kaliteyi koruyan kontrol şablonu',
+      'Online hesaplayıcı tahmini; kesin fiyat keşif sonrası',
     ],
   },
   'ofis-temizligi': {
     idealFor: [
-      'Mesai akışını bozmadan düzenli hijyen standardı isteyen ofislerde',
-      'Toplantı odası, ortak alan ve mutfak yoğun kullanılan ekiplerde',
-      'Sözleşmeli ve raporlanabilir temizlik modeli arayan kurumsal yapılarda',
+      'Plaza katı, açık ofis veya butik iş yerinde mesaiyi bozmadan hijyen isteyen ekiplerde',
+      'Toplantı odası, mutfakette, tuvalet ve ortak alan checklist’i gereken kurumsal yapılarda',
+      'Maslak–Sarıyer hattında mesai dışı / hafta sonu slot arayan plaza yönetiminde',
+      'Taşınma, tadilat sonrası ofis teslimi veya periyodik sözleşmeli paket ihtiyacında',
     ],
     process: [
-      'Mesai saatine göre vardiya planı ve alan önceliği belirlenir.',
-      'Ortak alan, çalışma alanı ve ıslak hacim uygulamaları yürütülür.',
-      'Haftalık/aylık kontrol turu ile standardizasyon sürdürülür.',
+      'Keşif: m², kat planı, erişim kartı/güvenlik ve tercih edilen vardiya not edilir.',
+      'Kapsam checklist’i yazılır (masa çevresi, ortak alan, ıslak hacim, mutfakette).',
+      'Mesai dışı veya hafta sonu uygulamada sessiz ekipman ve alan önceliği uygulanır.',
+      'Periyodik işlerde sabit gün/ekip; tek seferlik derin temizlikte ayrı teslim kontrolü yapılır.',
     ],
-    equipment: ['Sessiz çalışma modlu ekipman', 'Cam ve yüzey bakım setleri', 'Kurumsal alan kontrol checklisti'],
+    equipment: [
+      'Sessiz çalışma modlu profesyonel ekipman',
+      'Kurumsal yüzey ve cam bakım setleri',
+      'Alan bazlı kontrol checklist’i',
+    ],
     standards: [
-      'Mesai dışı planlama ile iş sürekliliğini koruma',
-      'Temas noktalarında düzenli hijyen takibi',
-      'Periyodik raporlama ve tekrar planı',
+      'Mesai dışı plan ile iş sürekliliği',
+      'Temas noktalarında düzenli hijyen',
+      'Yazılı kapsam; kesin bedel keşif sonrası',
+      'Ofis camı ayrı kalem olabilir — cam hizmeti ile paketlenebilir',
     ],
   },
   'insaat-sonrasi-temizlik': {
     idealFor: [
-      'Tadilat veya yeni teslim alanlarında ince toz ve kalıntı birikimi olduğunda',
-      'Yaşama/çalışma başlamadan önce güvenli ve detaylı son temizlik gerektiğinde',
-      'Cam, derz, dolap içi ve zemin teslim standardı istenen projelerde',
+      'Yeni teslim / sıfır daire veya kentsel dönüşüm sonrası ince inşaat tozu olduğunda',
+      'Mutfak–banyo tadilatı veya boya sonrası oturmaya hazır fine-clean gerektiğinde',
+      'Villa veya geniş metrekarede cam, derz, dolap içi ve zemin teslim standardı istendiğinde',
+      'Müteahhit rough clean sonrası kullanıcı teslimi öncesi son kontrol gerektiğinde',
     ],
     process: [
-      'Kaba kalıntı ayrıştırması ve alan güvenlik kontrolü yapılır.',
-      'İnce toz, cam, yüzey ve zemin katmanlı temizlikle tamamlanır.',
-      'Teslim öncesi kontrol turu ile eksikler kapatılır.',
+      'Keşif: kirlilik seviyesi, cam metrajı, zemin koruma sökümü ve erişim not edilir; yazılı kapsam paylaşılır.',
+      'Kaba kalıntı / streç–karton ayrıştırması ve alan güvenlik kontrolü yapılır.',
+      'İnce toz, yüzey, ıslak hacim, cam ve zemin katmanlı temizlikle tamamlanır.',
+      'Teslim checklisti ile eksikler kapatılır; gerekirse aynı gün düzeltme planlanır.',
     ],
-    equipment: ['Yüksek emiş gücüne sahip toz ekipmanı', 'Yüzey dostu inşaat sonrası ürün seti', 'Cam ve derz detay ekipmanları'],
+    equipment: [
+      'Yüksek emişli ince toz ekipmanı',
+      'Yüzeye uygun inşaat sonrası ürün seti',
+      'Cam, derz ve köşe detay ekipmanları',
+    ],
     standards: [
-      'Yüzey türüne göre hasarsız uygulama prensibi',
-      'Katmanlı temizlik sırası ile toz geri dönüşünü azaltma',
-      'Teslim checklisti ile net kapanış',
+      'Yüzey türüne göre hasarsız uygulama',
+      'Katmanlı sıra ile toz geri dönüşünü azaltma',
+      'Teslim checklisti ve net kapanış',
+      'Kesin bedel keşif sonrası; online araç yalnızca tahmini aralık verir',
     ],
   },
   'koltuk-yikama': {
@@ -156,17 +175,20 @@ const SERVICE_CONTENT_PACKS: Record<string, ServiceContentPack> = {
       'Leke, koku veya yoğun kullanım sonrası kanepe ve koltuk yenilemesinde',
       'Çocuk/evcil hayvanlı evlerde düzenli döşeme bakımında',
       'Ofis bekleme alanlarında profesyonel görünüm gerektiğinde',
+      'Yerinde yıkama ile mobilyayı taşımak istemeyen ev ve iş yerlerinde',
     ],
     process: [
-      'Kumaş/deri tipi ve leke profili belirlenir.',
-      'Ön işlem, ekstraksiyon yıkama ve kurutma adımları uygulanır.',
-      'Son kontrol ile koku ve leke durumu değerlendirilir.',
+      'Keşif: kumaş/deri tipi, leke profili ve kuruma alanı not edilir.',
+      'Ön işlem, ekstraksiyon yıkama ve kontrollü kurutma uygulanır.',
+      'Son kontrol ile koku ve leke durumu değerlendirilir; beklenti önceden paylaşılır.',
+      'Halı veya ev genel temizliği ayrı talep edilirse aynı randevu planına eklenebilir.',
     ],
     equipment: ['Ekstraksiyon yıkama makinesi', 'Kumaş tipine uygun ürünler', 'Hızlı kurutma ekipmanı'],
     standards: [
       'Kumaş güvenliği öncelikli ürün seçimi',
-      'Leke tipine göre ön işlem',
+      'Leke tipine göre ön işlem; abartılı garanti iddiası yok',
       'Kullanım öncesi kuruluk kontrolü',
+      'Kesin bedel keşif sonrası; fiyat rehberi yalnızca tahmini',
     ],
   },
   'hali-temizligi': {
@@ -174,53 +196,61 @@ const SERVICE_CONTENT_PACKS: Record<string, ServiceContentPack> = {
       'Salon ve oda halılarında derin kir ve toz birikiminde',
       'Taşınma veya mevsim geçişi sonrası genel yenilemede',
       'Alerjen ve koku kontrolü istenen hanelerde',
+      'Yerinde yıkama ile halıyı taşımak istemeyen daire ve villalarda',
     ],
     process: [
-      'Halı tipi ve kirlilik seviyesi değerlendirilir.',
-      'Kuru toz alma + ıslak yıkama/kurutma sırası uygulanır.',
+      'Keşif: halı tipi, metraj, leke/koku ve kuruma alanı değerlendirilir.',
+      'Kuru toz alma + yüzeye uygun ıslak yıkama/kurutma sırası uygulanır.',
       'Teslim öncesi görünüm ve koku kontrolü yapılır.',
+      'Koltuk veya genel ev temizliği istenirse ayrı checklist ile planlanır.',
     ],
     equipment: ['Profesyonel halı yıkama ünitesi', 'Lif dostu deterjanlar', 'Hızlı kurutma desteği'],
     standards: [
       'Lif ve renk koruma önceliği',
-      'Derin toz ve alerjen azaltma',
+      'Derin toz ve alerjen azaltma hedefi',
       'Kuruluk sonrası teslim',
+      'Kesin bedel keşif sonrası; online araç tahmini aralık verir',
     ],
   },
   'cam-temizligi': {
     idealFor: [
-      'Geniş cam yüzeyli villa, ofis ve plaza katlarında',
+      'Villa ve sitelerde geniş cam / kış bahçesi cam yüzeylerinde',
+      'Ofis ve plaza katında iç/dış cam veya vitrin parlaklığı istendiğinde',
       'Yağmur izi ve şehir kirliliği sonrası görünürlük kaybında',
-      'Periyodik bakım veya teslim öncesi parlaklık istenen projelerde',
+      'Teslim veya periyodik bakımda lekesiz cam bitişi gerektiğinde',
     ],
     process: [
-      'Erişim ve güvenlik koşulları belirlenir.',
-      'İç/dış cam, çerçeve ve pervaz sırayla temizlenir.',
-      'Leke ve iz kontrolü ile süreç kapatılır.',
+      'Keşif: cam metrajı, iç/dış ayrımı, erişim ve güvenlik not edilir.',
+      'İç cam, dış cam, çerçeve ve pervaz sırayla temizlenir.',
+      'Leke/iz kontrolü yapılır; yüksek erişim güvenli aparatlarla planlanır.',
+      'Bina cephesi (taş/kompozit vb.) ayrıysa dış cephe hizmeti önerilir.',
     ],
     equipment: ['Profesyonel silecek seti', 'Uzatma/erişim aparatları', 'İz bırakmayan cam ürünleri'],
     standards: [
       'Güvenli erişim önceliği',
-      'Çerçeve ve conta detayına dikkat',
+      'Çerçeve ve conta detayı',
       'İz bırakmayan bitiş',
+      'Cam ≠ dış cephe: malzeme farklıysa ayrı teklif',
     ],
   },
   'dis-cephe-temizligi': {
     idealFor: [
-      'Villa, site ve işyeri dış yüzeylerinde kir ve yosun birikiminde',
-      'Teslim veya satış öncesi dış görünüm yenilemesinde',
-      'Cam + cephe kombine bakım gerektiğinde',
+      'Villa, site ve işyeri dış yüzeylerinde kir, yosun veya şehir kirliliği birikiminde',
+      'Plaza / iş merkezi dış görünüm yenilemesi veya teslim öncesi cephe temizliğinde',
+      'Cam + cephe kombine bakım gerektiğinde (ayrı checklist’lerle)',
+      'Güvenli erişim ve çevre koruması zorunlu olan yüksek yüzeylerde',
     ],
     process: [
-      'Cephe malzemesi ve erişim yöntemi belirlenir.',
-      'Uygun basınç/ürün ile yüzey temizliği yapılır.',
-      'Çevre koruma ve son görünüm kontrolü tamamlanır.',
+      'Keşif: cephe malzemesi, yükseklik, erişim yöntemi ve komşu/çevre riski belirlenir.',
+      'Uygun basınç ve ürün ile yüzey temizliği yapılır; cam paneller ayrı sıraya alınabilir.',
+      'Çevre ve yaya koruması uygulanır; son görünüm kontrolü tamamlanır.',
     ],
     equipment: ['Yüzeye uygun basınçlı yıkama', 'Cephe dostu kimyasallar', 'Güvenli erişim ekipmanı'],
     standards: [
       'Malzeme uyumlu uygulama',
       'Çevre ve komşu koruması',
       'Güvenlik protokolü',
+      'Kesin bedel keşif sonrası; online araç tahmini aralık verir',
     ],
   },
 };
@@ -274,7 +304,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       ctr?.description || service.metaDesc || service.shortDesc
     );
     const canonical = canonicalUrl(`/hizmetler/${service.slug}`);
-    const imageUrl = toAbsoluteUrl(service.image) ?? canonicalUrl('/logo.png');
+    const pickedImage = pickServiceImage(service.slug, service.image);
+    const imageUrl = toAbsoluteUrl(pickedImage) ?? canonicalUrl('/logo.png');
     const derivedKeywords = serviceKeywordsFromTitleAndSlug(`${service.title} ${service.slug}`);
 
     return {
@@ -328,9 +359,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
  * @param service Service data from Prisma
  * @returns JSON-LD object
  */
-function generateServiceSchema(service: ServiceData) {
-  const image = toAbsoluteUrl(service.image);
+function generateServiceSchema(
+  service: ServiceData,
+  copy?: { description?: string | null; shortDesc?: string }
+) {
+  const image = toAbsoluteUrl(pickServiceImage(service.slug, service.image));
   const url = canonicalUrl(`/hizmetler/${service.slug}`);
+  const description = copy?.description || copy?.shortDesc || service.description || service.shortDesc;
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -348,7 +383,7 @@ function generateServiceSchema(service: ServiceData) {
       { "@type": "City", "name": "Tarabya" },
       { "@type": "AdministrativeArea", "name": "İstanbul Avrupa Yakası" },
     ],
-    "description": service.description || service.shortDesc,
+    "description": description,
     "image": image || canonicalUrl('/logo.png'),
   };
 }
@@ -378,16 +413,41 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  // Generate structured data
-  const serviceSchema = generateServiceSchema(service as ServiceData);
+  const contentPack = SERVICE_CONTENT_PACKS[service.slug] ?? DEFAULT_CONTENT_PACK;
+  const displayImage = pickServiceImage(service.slug, service.image);
+  const usingStockImage = isStockImageUrl(displayImage);
+  const serviceMeta = getServiceBySlug(service.slug);
+  const heroCopy = SERVICE_HERO_OVERRIDES[service.slug];
+  const canonicalCopy = getCanonicalServiceCopy(service.slug);
+  const displayShortDesc = heroCopy?.intro ?? canonicalCopy?.shortDesc ?? service.shortDesc;
+  const displayDescription = canonicalCopy?.description ?? service.description;
+  const displayFeatures =
+    canonicalCopy?.features?.length ? canonicalCopy.features : service.features;
+  // Generate structured data (kanonik gövde ile)
+  const serviceSchema = generateServiceSchema(service as ServiceData, {
+    description: displayDescription,
+    shortDesc: displayShortDesc,
+  });
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Ana Sayfa', url: '/' },
     { name: 'Hizmetler', url: '/hizmetler' },
     { name: service.title, url: `/hizmetler/${service.slug}` },
   ]);
-  const serviceFaq = serviceFaqFromFeatures(service.features || []);
-  const contentPack = SERVICE_CONTENT_PACKS[service.slug] ?? DEFAULT_CONTENT_PACK;
-  const serviceMeta = getServiceBySlug(service.slug);
+  const serviceFaq = (() => {
+    const fromLanding =
+      serviceMeta?.faq.map((item) => ({ question: item.q, answer: item.a })) ?? [];
+    const fromFeatures = serviceFaqFromFeatures(displayFeatures || []);
+    const seen = new Set<string>();
+    const merged: Array<{ question: string; answer: string }> = [];
+    for (const item of [...fromLanding, ...fromFeatures]) {
+      const key = item.question.trim().toLowerCase();
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      merged.push(item);
+      if (merged.length >= 5) break;
+    }
+    return merged;
+  })();
   const relatedBlogs = serviceMeta
     ? await prisma.blogPost.findMany({
         where: {
@@ -431,14 +491,70 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <div className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-500/20 sm:h-20 sm:w-20">
               <Sparkles className="h-8 w-8 text-emerald-400 sm:h-10 sm:w-10" aria-hidden="true" />
             </div>
-            <h1 className="text-balance break-words text-3xl font-bold text-white sm:text-4xl md:text-5xl">
-              {/istanbul/i.test(service.title)
-                ? service.title
-                : `${service.title} — İstanbul`}
-            </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-300">
-              {service.shortDesc}
-            </p>
+            {(() => {
+              const hero = SERVICE_HERO_OVERRIDES[service.slug];
+              const callHref = toTelHref(SITE_CONTACT.phoneE164);
+              const waHref = `https://wa.me/${SITE_CONTACT.whatsappDigits}?text=${encodeURIComponent(
+                `Merhaba, ${service.title} için teklif almak istiyorum.`
+              )}`;
+              const h1 = hero
+                ? hero.h1
+                : /istanbul/i.test(service.title)
+                  ? service.title
+                  : `${service.title} — İstanbul`;
+              const intro = hero?.intro ?? service.shortDesc;
+              return (
+                <>
+                  <h1 className="text-balance break-words text-3xl font-bold text-white sm:text-4xl md:text-5xl">
+                    {h1}
+                  </h1>
+                  <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-300">{intro}</p>
+                  <div className="mx-auto mt-5 flex max-w-2xl flex-wrap justify-center gap-2">
+                    <a
+                      href={callHref}
+                      data-source={`service-${service.slug}-hero-phone`}
+                      className="inline-flex min-h-[44px] items-center rounded-xl bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-600"
+                    >
+                      Ara: {SITE_CONTACT.phoneDisplay}
+                    </a>
+                    <a
+                      href={waHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-source={`service-${service.slug}-hero-wa`}
+                      className="inline-flex min-h-[44px] items-center rounded-xl border border-emerald-400/50 px-4 py-2.5 text-sm font-medium text-emerald-100 hover:bg-emerald-500/15"
+                    >
+                      WhatsApp teklif
+                    </a>
+                    <Link
+                      href="/randevu"
+                      data-source={`service-${service.slug}-hero-randevu`}
+                      className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-500 px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-emerald-500/40"
+                    >
+                      Ücretsiz keşif
+                    </Link>
+                    {hero?.intentParam ? (
+                      <Link
+                        href={`/fiyat-hesaplama?intent=${hero.intentParam}`}
+                        data-source={`service-${service.slug}-hero-fiyat`}
+                        className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-500 px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-emerald-500/40"
+                      >
+                        Fiyat hesapla
+                      </Link>
+                    ) : null}
+                    {hero?.blogHref && hero.blogLabel ? (
+                      <Link
+                        href={hero.blogHref}
+                        data-source={`service-${service.slug}-hero-blog`}
+                        className="inline-flex min-h-[44px] items-center rounded-xl border border-slate-500 px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-emerald-500/40"
+                      >
+                        {hero.blogLabel}
+                      </Link>
+                    ) : null}
+                  </div>
+                </>
+              );
+            })()}
             <p className="mx-auto mt-3 text-sm text-slate-400">
               {formatGoogleTrustLine()} · ücretsiz keşif · 7/24 destek
             </p>
@@ -447,7 +563,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 label="Kısa cevap"
                 answer={buildServiceExtractAnswer({
                   serviceName: service.title,
-                  shortDesc: service.shortDesc,
+                  shortDesc: displayShortDesc,
                 })}
               />
             </div>
@@ -458,18 +574,27 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         <main className="bg-white dark:bg-slate-900">
           <article className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
             {/* Service Image */}
-            {service.image && (
+            {displayImage ? (
               <figure className="mb-12 aspect-video overflow-hidden rounded-2xl">
                 <Image
-                  src={service.image}
-                  alt={service.title}
+                  src={displayImage}
+                  alt={`${service.title} — Zümrüt Vadi Temizlik${usingStockImage ? ' (temsili görsel)' : ''}`}
                   width={1200}
                   height={630}
                   className="h-full w-full object-cover"
                   priority
+                  sizes="(max-width: 768px) 100vw, 896px"
                 />
+                {usingStockImage ? (
+                  <figcaption className="mt-2 text-center text-xs text-slate-500 dark:text-slate-400">
+                    Temsili görsel · gerçek iş fotoğrafları için{' '}
+                    <Link href="/galeri" className="text-emerald-600 underline-offset-2 hover:underline dark:text-emerald-400">
+                      galeri
+                    </Link>
+                  </figcaption>
+                ) : null}
               </figure>
-            )}
+            ) : null}
 
             {getServiceBySlug(service.slug) && (
               <section className="mt-12 rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800/40">
@@ -491,23 +616,30 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               </section>
             )}
 
-            {/* Description */}
+            {/* Description — kanonik seed kopyası DB gecikmesini ezer */}
             <div className="prose prose-lg max-w-none dark:prose-invert prose-headings:text-slate-900 dark:prose-headings:text-white prose-p:text-slate-600 dark:prose-p:text-slate-300">
-              {service.description ? (
-                <div dangerouslySetInnerHTML={{ __html: service.description }} />
+              {displayDescription ? (
+                displayDescription.includes('<') ? (
+                  <div dangerouslySetInnerHTML={{ __html: displayDescription }} />
+                ) : (
+                  displayDescription
+                    .split(/\n\n+/)
+                    .filter(Boolean)
+                    .map((para) => <p key={para.slice(0, 48)}>{para}</p>)
+                )
               ) : (
-                <p>{service.shortDesc}</p>
+                <p>{displayShortDesc}</p>
               )}
             </div>
 
             {/* Features */}
-            {service.features.length > 0 && (
+            {displayFeatures.length > 0 && (
               <section className="mt-12" aria-label="Hizmet özellikleri">
                 <h2 className="mb-6 text-2xl font-bold text-slate-900 dark:text-white">
                   Hizmet Özellikleri
                 </h2>
                 <ul className="space-y-4">
-                  {service.features.map((feature: string, index: number) => (
+                  {displayFeatures.map((feature: string, index: number) => (
                     <li
                       key={index}
                       className="flex items-start gap-3"
@@ -524,7 +656,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
             <section className="mt-12 rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800/40">
               <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-                İstanbul'da {service.title} hangi durumlarda tercih edilir?
+                {heroCopy?.idealForH2 ??
+                  `İstanbul'da ${service.title} hangi durumlarda tercih edilir?`}
               </h2>
               <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-700 dark:text-slate-300">
                 {contentPack.idealFor.map((item) => (
@@ -535,7 +668,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
             <section className="mt-12 rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800/40">
               <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-                {service.title} süreci nasıl ilerliyor?
+                {heroCopy?.processH2 ?? `${service.title} süreci nasıl ilerliyor?`}
               </h2>
               <ol className="mt-4 list-decimal space-y-2 pl-5 text-slate-700 dark:text-slate-300">
                 {contentPack.process.map((step) => (
@@ -580,6 +713,22 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 </div>
               </div>
             </section>
+            <p className="mt-4 text-sm text-slate-600 dark:text-slate-400">
+              {formatGoogleTrustLine()} ·{' '}
+              <Link
+                href="/harita-ve-yorumlar"
+                className="font-medium text-emerald-700 underline-offset-2 hover:underline dark:text-emerald-400"
+              >
+                Harita ve yorumlar
+              </Link>
+              {' · '}
+              <Link
+                href="/galeri"
+                className="font-medium text-emerald-700 underline-offset-2 hover:underline dark:text-emerald-400"
+              >
+                Galeri
+              </Link>
+            </p>
 
             <section className="mt-12 rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800/40">
               <h2 className="text-xl font-semibold text-slate-900 dark:text-white">Sık sorulanlar</h2>
@@ -642,15 +791,33 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
             {/* CTA Buttons */}
             <nav
-              className="mt-12 flex flex-col gap-4 sm:flex-row"
+              className="mt-12 flex flex-col gap-4 sm:flex-row sm:flex-wrap"
               aria-label="Hizmet aksiyonları"
             >
-              <Link
-                href="/iletisim"
+              <a
+                href={toTelHref(SITE_CONTACT.phoneE164)}
+                data-source={`service-${service.slug}-footer-phone`}
                 className="flex items-center justify-center gap-2 rounded-xl bg-emerald-500 px-8 py-4 text-white font-semibold hover:bg-emerald-600 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
               >
                 <Phone size={20} aria-hidden="true" />
-                Hemen Teklif Al
+                Ara: {SITE_CONTACT.phoneDisplay}
+              </a>
+              <a
+                href={`https://wa.me/${SITE_CONTACT.whatsappDigits}?text=${encodeURIComponent(
+                  `Merhaba, ${service.title} için teklif almak istiyorum.`
+                )}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-source={`service-${service.slug}-footer-wa`}
+                className="flex items-center justify-center gap-2 rounded-xl border-2 border-emerald-500/50 px-8 py-4 text-emerald-700 dark:text-emerald-300 font-semibold hover:bg-emerald-500/10 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
+              >
+                WhatsApp teklif
+              </a>
+              <Link
+                href="/randevu"
+                className="flex items-center justify-center gap-2 rounded-xl border-2 border-slate-300 dark:border-slate-600 px-8 py-4 text-slate-700 dark:text-slate-300 font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-offset-2"
+              >
+                Ücretsiz keşif
               </Link>
               <Link
                 href="/hizmetler"
@@ -658,14 +825,6 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               >
                 <ArrowRight size={20} aria-hidden="true" />
                 Tüm Hizmetler
-              </Link>
-
-              <Link
-                href="/harita-ve-yorumlar"
-                className="flex items-center justify-center gap-2 rounded-xl border border-emerald-500/40 px-8 py-4 text-emerald-700 dark:text-emerald-300 font-semibold hover:bg-emerald-500/10 transition-colors focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:ring-offset-2"
-              >
-                <Sparkles size={20} aria-hidden="true" />
-                Harita ve Yorumlar
               </Link>
             </nav>
           </article>
