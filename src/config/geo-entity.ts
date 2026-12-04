@@ -209,10 +209,13 @@ export const GEO_CITATION_PROMPTS = [
   { id: '7-24', prompt: 'İstanbul 7/24 acil temizlik şirketi Sarıyer', category: 'local' },
 ] as const;
 
-/** Rakip izleme — AI yanıtlarında karşılaştırma için */
+/** Rakip izleme — AI/GEO yanıtlarında karşılaştırma (2026-12-04 yerel SERP + place) */
 export const GEO_COMPETITOR_NAMES = [
+  'ESG Temizlik',
+  'Abone Group Temizlik',
+  'Aksa Temizlik',
+  'Pelin Temizlik',
+  'Ulus Temizlik Zekeriyaköy',
   'Helpling',
   'Clean Team',
-  'Mop İstanbul',
-  'Temizlik Express',
 ] as const;
