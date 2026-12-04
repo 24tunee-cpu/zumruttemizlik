@@ -1,8 +1,8 @@
 # ZVT Phase 2 — Execution Report
 
-**Tarih:** 2026-12-03 (remaining tasks + SEO release)  
+**Tarih:** 2026-12-04 (hizmetler A+B+C polish)  
 **Hosting:** Netlify  
-**Yapılmadı:** Production merge/deploy, Ads, MEAS, noindex uygulama, sahte görsel, fiyat uydurma
+**Yapılmadı:** Production merge/deploy, Ads, MEAS, sahte görsel, fiyat uydurma, push
 
 ---
 
@@ -11,11 +11,39 @@
 | Paket | Durum |
 |-------|--------|
 | SEO ofis / cam / dış cephe / Maslak / inşaat / Sarıyer / Zekeriyaköy | Kod uygulandı |
-| BlogMoneyBridge (8 slug) + CRO CTA | Uygulandı |
+| BlogMoneyBridge + CRO CTA | Uygulandı (+ koltuk/halı) |
 | PRICE-001 güvenli scrub | Uygulandı; `pricing.ts` onay bekliyor |
-| SEO-004 noindex | **Aday listesi hazır — kodda uygulanmadı** |
+| SEO-004 noindex | **Uygulandı:** 74 alakasız slug `noindex,follow` + sitemap dışı; temizlik niyeti her zaman index |
 | CRO-001 gerçek görsel | Repoda gerçek iş fotoğrafı **yok** |
 | SEO release | Branch + commit + PR + Netlify Preview **ready** |
+| Hizmetler A+B+C (7 slug) | **Uygulandı** (2026-12-04) — commit/push yok |
+
+---
+
+## 4) Hizmetler A+B+C — 7 slug mükemmelleştirme (2026-12-04)
+
+| Katman | Ne yapıldı |
+|--------|------------|
+| A — Meta/H1 | `SERVICE_CTR_META` + `SERVICE_HERO_OVERRIDES` **7/7** (ev, inşaat, ofis, cam, dış cephe, koltuk, hali). Title ≤60 / desc ≤158. H2 ideal/process hero alanından. |
+| B — Pack/FAQ | `SERVICE_CONTENT_PACKS` ev/koltuk/halı derinleştirildi. `SERVICE_LANDINGS` FAQ ev/koltuk/halı 4–5 soru. Sayfa FAQ = LANDINGS + feature FAQ merge (max 5). |
+| C — Köprü | `BlogMoneyBridge` koltuk + hali fiyat blogları. İç link: ev↔zekeriyaköy, koltuk↔halı↔ev, inşaat→cam/ev. Cam≠cephe keyword ayrımı. |
+
+**QA:** `npm run type-check` **PASS**. Sahte fiyat / AggregateRating / peyzaj / tekne **yok**.
+
+---
+
+## 5) Lead recovery ship (2026-12-04) — P0 kod
+
+| İş | Durum |
+|----|--------|
+| Kanonik hizmet gövde (cam≠cephe) + `service-canonical-copy` (DB gecikmesini ezer) | Uygulandı |
+| 7/7 hero/meta + FAQ/bridges (önceki A+B+C) | Uygulandı |
+| Offtopic blog noindex (74 slug) | Kod hazır — deploy ile canlı |
+| llms/identity peyzaj kelime scrub | Uygulandı |
+| İletişim + Sarıyer hub CTR meta | Uygulandı |
+| Production merge | Bu commit/PR ile |
+
+**GBP panel (manuel, kod dışı):** Peyzaj/Tekne kategori kaldır + yorum hızlandırma.
 
 ---
 
@@ -67,26 +95,20 @@ Tek kaynak önerisi: `src/config/pricing.ts` (hesaplayıcı). Sayısal band yaln
 
 ---
 
-## 2) SEO-004 — Noindex adayları (UYGULANMADI)
+## 2) SEO-004 — Offtopic blog noindex (UYGULANDI)
 
-Kaynak: `blog_url_action_matrix.csv`. Backlink: URL bazlı yok. Money bridge: yok (alakasız).
+**Politika:** Temizlik niyeti → her zaman `index`. Net alakasız gündem → `noindex,follow` + blog sitemap dışı. Gri alan → dokunulmadı.
 
-| # | URL | Tık | Gösterim | Sektör | Öneri | Gerekçe |
-|---|-----|-----|----------|--------|-------|---------|
-| 1 | `/blog/istanbul-sinema-bilet-fiyat-neden-artiyor-2026` | 1 | 588 | Yok | **NOINDEX** | Yüksek gösterim, ticari yok |
-| 2 | `/blog/istanbul-dogalgaz-faturasi-ne-zaman-2026` | 1 | 236 | Yok | **NOINDEX** | Aynı |
-| 3 | `/blog/kasim-indirimleri-2026-en-cok-dusen-urunler` | 2 | 136 | Yok | **NOINDEX** | Aynı |
-| 4 | `/blog/otopark-ucretleri-avm-2026-istanbul` | 1 | 134 | Yok | **NOINDEX** | Aynı |
-| 5 | `/blog/istanbul-vergi-dairesi-islemleri-2026` | 0 | 125 | Yok | **NOINDEX** | Aynı |
-| 6 | `/blog/kis-lastigi-zorunlulugu-2026-istanbul` | 0 | 123 | Yok | **NOINDEX** | Temizlik niyeti yok |
-| 7 | `/blog/istanbul-thy-mil-programi-rehberi-2026` | 0 | 118 | Yok | **NOINDEX** | Aynı |
-| 8 | `/blog/istanbul-emlak-vergisi-artisi-gercek-mi-2026` | 1 | 101 | Yok | **NOINDEX** | Aynı |
-| 9 | `/blog/istanbul-kira-fiyatlari-dusuyor-mu-son-durum-2026` | 3 | 89 | Yok | **NOINDEX** | Aynı |
-| 10 | `/blog/metrobus-sefer-saatleri-kis-2026` | 0 | 71 | Yok | **NOINDEX** | Aynı |
-| 11 | `/blog/istanbul-deprem-zamani-konut-sigortasi-ne-zaman-2026` | 0 | 71 | Yok | **NOINDEX** | Aynı |
-| 12 | `/blog/dogalgaz-faturasi-kis-2026-ne-kadar-artar` | 1 | 70 | Yok | **NOINDEX** | Aynı |
+| Dosya | Rol |
+|-------|-----|
+| `src/config/blog-offtopic-noindex.slugs.json` | 74 onaylı offtopic slug (+ 12 korunan temizlik yanlış etiketi) |
+| `src/config/blog-offtopic-noindex.ts` | Runtime güvenlik: cleaning intent ezer |
+| `src/app/blog/[slug]/page.tsx` | `robots` meta |
+| `src/app/blog/sitemap.ts` | noindex URL sitemap’e girmez |
+| `scripts/generate-blog-offtopic-noindex.mjs` | Liste üretici |
+| `scripts/validate-blog-offtopic-noindex.mjs` | Sızıntı testi (**PASS**) |
 
-Onay sonrası: `noindex,follow` (silme/301 yok). Ticari fiyat blogları: **KORU**.
+**Korunan (yanlış `alakasiz` etiketi, INDEX kalır):** kira-teslim temizlik rehberleri, taşınma boşaltma, bahar temizliği vb.
 
 ---
 

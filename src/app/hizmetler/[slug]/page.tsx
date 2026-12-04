@@ -45,6 +45,7 @@ import { serviceFaqFromFeatures, serviceKeywordsFromTitleAndSlug } from '@/lib/s
 import { clampMetaDescription, clampMetaTitle, stripMetaEmoji } from '@/lib/meta-clamp';
 import { formatGoogleTrustLine } from '@/config/trust-signals';
 import { isStockImageUrl, pickServiceImage } from '@/lib/service-images';
+import { getCanonicalServiceCopy } from '@/lib/service-canonical-copy';
 
 // ============================================
 // TYPES
@@ -100,20 +101,23 @@ const DEFAULT_CONTENT_PACK: ServiceContentPack = {
 const SERVICE_CONTENT_PACKS: Record<string, ServiceContentPack> = {
   'ev-temizligi': {
     idealFor: [
-      'Yoğun iş temposunda düzenli temizlik takvimi oluşturmak isteyen hanelerde',
+      'Zekeriyaköy–Sarıyer hattında villa, müstakil veya site dairesi düzenli bakımında',
       'Taşınma öncesi/sonrası, misafir öncesi veya mevsim geçişi genel temizlikte',
-      'Mutfak-banyo odaklı hijyen kontrolü gereken aile kullanımında',
+      'Mutfak–banyo odaklı hijyen ve seçilen yaşam alanlarında detay isteyen hanelerde',
+      'Tek seferlik derin temizlik veya haftalık/aylık paket planı kurmak isteyenlerde',
     ],
     process: [
-      'Öncelik alanları (mutfak, banyo, yaşam alanı) belirlenir.',
-      'Toz alma, yüzey temizliği ve zemin uygulaması sıralı yürütülür.',
-      'Nihai kontrol ve kullanıcı notları ile süreç kapatılır.',
+      'Keşif veya brieften öncelik alanları (mutfak, banyo, yaşam alanı) belirlenir.',
+      'Toz alma, yüzey, ıslak hacim ve zemin uygulaması sıralı yürütülür.',
+      'İsteğe bağlı cam veya koltuk/halı ayrı hizmet olarak planlanabilir.',
+      'Nihai kontrol ve kullanıcı notları ile süreç kapatılır; kesin bedel keşif sonrası yazılır.',
     ],
     equipment: ['Mikrofiber toz alma seti', 'Yüzey uyumlu pH dengeli ürünler', 'Derz ve köşe detay ekipmanları'],
     standards: [
       'Temas yoğun yüzeyler için artırılmış hijyen protokolü',
       'Kullanıcı hassasiyetine göre ürün seçimi (çocuk/evcil hayvan vb.)',
       'Tekrarlı randevuda aynı kaliteyi koruyan kontrol şablonu',
+      'Online hesaplayıcı tahmini; kesin fiyat keşif sonrası',
     ],
   },
   'ofis-temizligi': {
@@ -171,17 +175,20 @@ const SERVICE_CONTENT_PACKS: Record<string, ServiceContentPack> = {
       'Leke, koku veya yoğun kullanım sonrası kanepe ve koltuk yenilemesinde',
       'Çocuk/evcil hayvanlı evlerde düzenli döşeme bakımında',
       'Ofis bekleme alanlarında profesyonel görünüm gerektiğinde',
+      'Yerinde yıkama ile mobilyayı taşımak istemeyen ev ve iş yerlerinde',
     ],
     process: [
-      'Kumaş/deri tipi ve leke profili belirlenir.',
-      'Ön işlem, ekstraksiyon yıkama ve kurutma adımları uygulanır.',
-      'Son kontrol ile koku ve leke durumu değerlendirilir.',
+      'Keşif: kumaş/deri tipi, leke profili ve kuruma alanı not edilir.',
+      'Ön işlem, ekstraksiyon yıkama ve kontrollü kurutma uygulanır.',
+      'Son kontrol ile koku ve leke durumu değerlendirilir; beklenti önceden paylaşılır.',
+      'Halı veya ev genel temizliği ayrı talep edilirse aynı randevu planına eklenebilir.',
     ],
     equipment: ['Ekstraksiyon yıkama makinesi', 'Kumaş tipine uygun ürünler', 'Hızlı kurutma ekipmanı'],
     standards: [
       'Kumaş güvenliği öncelikli ürün seçimi',
-      'Leke tipine göre ön işlem',
+      'Leke tipine göre ön işlem; abartılı garanti iddiası yok',
       'Kullanım öncesi kuruluk kontrolü',
+      'Kesin bedel keşif sonrası; fiyat rehberi yalnızca tahmini',
     ],
   },
   'hali-temizligi': {
@@ -189,17 +196,20 @@ const SERVICE_CONTENT_PACKS: Record<string, ServiceContentPack> = {
       'Salon ve oda halılarında derin kir ve toz birikiminde',
       'Taşınma veya mevsim geçişi sonrası genel yenilemede',
       'Alerjen ve koku kontrolü istenen hanelerde',
+      'Yerinde yıkama ile halıyı taşımak istemeyen daire ve villalarda',
     ],
     process: [
-      'Halı tipi ve kirlilik seviyesi değerlendirilir.',
-      'Kuru toz alma + ıslak yıkama/kurutma sırası uygulanır.',
+      'Keşif: halı tipi, metraj, leke/koku ve kuruma alanı değerlendirilir.',
+      'Kuru toz alma + yüzeye uygun ıslak yıkama/kurutma sırası uygulanır.',
       'Teslim öncesi görünüm ve koku kontrolü yapılır.',
+      'Koltuk veya genel ev temizliği istenirse ayrı checklist ile planlanır.',
     ],
     equipment: ['Profesyonel halı yıkama ünitesi', 'Lif dostu deterjanlar', 'Hızlı kurutma desteği'],
     standards: [
       'Lif ve renk koruma önceliği',
-      'Derin toz ve alerjen azaltma',
+      'Derin toz ve alerjen azaltma hedefi',
       'Kuruluk sonrası teslim',
+      'Kesin bedel keşif sonrası; online araç tahmini aralık verir',
     ],
   },
   'cam-temizligi': {
@@ -349,9 +359,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
  * @param service Service data from Prisma
  * @returns JSON-LD object
  */
-function generateServiceSchema(service: ServiceData) {
+function generateServiceSchema(
+  service: ServiceData,
+  copy?: { description?: string | null; shortDesc?: string }
+) {
   const image = toAbsoluteUrl(pickServiceImage(service.slug, service.image));
   const url = canonicalUrl(`/hizmetler/${service.slug}`);
+  const description = copy?.description || copy?.shortDesc || service.description || service.shortDesc;
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -369,7 +383,7 @@ function generateServiceSchema(service: ServiceData) {
       { "@type": "City", "name": "Tarabya" },
       { "@type": "AdministrativeArea", "name": "İstanbul Avrupa Yakası" },
     ],
-    "description": service.description || service.shortDesc,
+    "description": description,
     "image": image || canonicalUrl('/logo.png'),
   };
 }
@@ -399,18 +413,41 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  // Generate structured data
-  const serviceSchema = generateServiceSchema(service as ServiceData);
+  const contentPack = SERVICE_CONTENT_PACKS[service.slug] ?? DEFAULT_CONTENT_PACK;
+  const displayImage = pickServiceImage(service.slug, service.image);
+  const usingStockImage = isStockImageUrl(displayImage);
+  const serviceMeta = getServiceBySlug(service.slug);
+  const heroCopy = SERVICE_HERO_OVERRIDES[service.slug];
+  const canonicalCopy = getCanonicalServiceCopy(service.slug);
+  const displayShortDesc = heroCopy?.intro ?? canonicalCopy?.shortDesc ?? service.shortDesc;
+  const displayDescription = canonicalCopy?.description ?? service.description;
+  const displayFeatures =
+    canonicalCopy?.features?.length ? canonicalCopy.features : service.features;
+  // Generate structured data (kanonik gövde ile)
+  const serviceSchema = generateServiceSchema(service as ServiceData, {
+    description: displayDescription,
+    shortDesc: displayShortDesc,
+  });
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: 'Ana Sayfa', url: '/' },
     { name: 'Hizmetler', url: '/hizmetler' },
     { name: service.title, url: `/hizmetler/${service.slug}` },
   ]);
-  const serviceFaq = serviceFaqFromFeatures(service.features || []);
-  const contentPack = SERVICE_CONTENT_PACKS[service.slug] ?? DEFAULT_CONTENT_PACK;
-  const displayImage = pickServiceImage(service.slug, service.image);
-  const usingStockImage = isStockImageUrl(displayImage);
-  const serviceMeta = getServiceBySlug(service.slug);
+  const serviceFaq = (() => {
+    const fromLanding =
+      serviceMeta?.faq.map((item) => ({ question: item.q, answer: item.a })) ?? [];
+    const fromFeatures = serviceFaqFromFeatures(displayFeatures || []);
+    const seen = new Set<string>();
+    const merged: Array<{ question: string; answer: string }> = [];
+    for (const item of [...fromLanding, ...fromFeatures]) {
+      const key = item.question.trim().toLowerCase();
+      if (!key || seen.has(key)) continue;
+      seen.add(key);
+      merged.push(item);
+      if (merged.length >= 5) break;
+    }
+    return merged;
+  })();
   const relatedBlogs = serviceMeta
     ? await prisma.blogPost.findMany({
         where: {
@@ -526,7 +563,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 label="Kısa cevap"
                 answer={buildServiceExtractAnswer({
                   serviceName: service.title,
-                  shortDesc: service.shortDesc,
+                  shortDesc: displayShortDesc,
                 })}
               />
             </div>
@@ -579,23 +616,30 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               </section>
             )}
 
-            {/* Description */}
+            {/* Description — kanonik seed kopyası DB gecikmesini ezer */}
             <div className="prose prose-lg max-w-none dark:prose-invert prose-headings:text-slate-900 dark:prose-headings:text-white prose-p:text-slate-600 dark:prose-p:text-slate-300">
-              {service.description ? (
-                <div dangerouslySetInnerHTML={{ __html: service.description }} />
+              {displayDescription ? (
+                displayDescription.includes('<') ? (
+                  <div dangerouslySetInnerHTML={{ __html: displayDescription }} />
+                ) : (
+                  displayDescription
+                    .split(/\n\n+/)
+                    .filter(Boolean)
+                    .map((para) => <p key={para.slice(0, 48)}>{para}</p>)
+                )
               ) : (
-                <p>{service.shortDesc}</p>
+                <p>{displayShortDesc}</p>
               )}
             </div>
 
             {/* Features */}
-            {service.features.length > 0 && (
+            {displayFeatures.length > 0 && (
               <section className="mt-12" aria-label="Hizmet özellikleri">
                 <h2 className="mb-6 text-2xl font-bold text-slate-900 dark:text-white">
                   Hizmet Özellikleri
                 </h2>
                 <ul className="space-y-4">
-                  {service.features.map((feature: string, index: number) => (
+                  {displayFeatures.map((feature: string, index: number) => (
                     <li
                       key={index}
                       className="flex items-start gap-3"
@@ -612,13 +656,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
             <section className="mt-12 rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800/40">
               <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-                {service.slug === 'ofis-temizligi'
-                  ? 'Kurumsal ofis, plaza ve iş yeri temizliği kimler için?'
-                  : service.slug === 'cam-temizligi'
-                    ? 'Villa, ofis ve geniş cam yüzeylerde cam temizliği ne zaman gerekir?'
-                    : service.slug === 'dis-cephe-temizligi'
-                      ? 'Bina ve plaza dış cephe temizliği ne zaman tercih edilir?'
-                      : `İstanbul'da ${service.title} hangi durumlarda tercih edilir?`}
+                {heroCopy?.idealForH2 ??
+                  `İstanbul'da ${service.title} hangi durumlarda tercih edilir?`}
               </h2>
               <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-700 dark:text-slate-300">
                 {contentPack.idealFor.map((item) => (
@@ -629,13 +668,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
             <section className="mt-12 rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-800/40">
               <h2 className="text-2xl font-bold text-slate-900 dark:text-white">
-                {service.slug === 'ofis-temizligi'
-                  ? 'Ofis temizliği teklif ve uygulama süreci'
-                  : service.slug === 'cam-temizligi'
-                    ? 'Cam temizliği keşif ve uygulama süreci'
-                    : service.slug === 'dis-cephe-temizligi'
-                      ? 'Dış cephe temizliği keşif ve güvenlik süreci'
-                      : `${service.title} süreci nasıl ilerliyor?`}
+                {heroCopy?.processH2 ?? `${service.title} süreci nasıl ilerliyor?`}
               </h2>
               <ol className="mt-4 list-decimal space-y-2 pl-5 text-slate-700 dark:text-slate-300">
                 {contentPack.process.map((step) => (

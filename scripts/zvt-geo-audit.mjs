@@ -81,7 +81,13 @@ function checkLlms(text, label) {
   if (!/Ferahevler|Şen Aydın|Sen Aydin|Sarıyer|Sariyer/i.test(text)) {
     findings.push({ sev: 'Medium', code: 'llms_address', msg: `${label}: adres sinyali zayıf` });
   }
-  if (/peyzaj|landscape architect/i.test(text)) {
+  // Yalnızca olumlu iddia; "sunulmaz / yok" red cümleleri false-positive olmasın
+  if (
+    /peyzaj|landscape architect/i.test(text) &&
+    !/peyzaj[^\n.]{0,40}(yok|sunulmaz|sunulmuyor|vermiyoruz)|sunulmayan[^\n.]{0,40}peyzaj|(yok|sunulmaz).{0,20}peyzaj/i.test(
+      text
+    )
+  ) {
     findings.push({ sev: 'High', code: 'llms_peyzaj', msg: `${label}: peyzaj iddiası (yasak)` });
   }
   return findings;

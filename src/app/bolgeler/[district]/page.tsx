@@ -54,7 +54,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   );
   const pageTitle = clampMetaTitle(
     isSariyerHub
-      ? 'Sarıyer Temizlik Şirketi | Zekeriyaköy Villa & İnşaat'
+      ? 'Sarıyer Temizlik Şirketi | Ücretsiz Keşif'
       : `${districtData.name} Temizlik Hizmetleri | İstanbul`
   );
 

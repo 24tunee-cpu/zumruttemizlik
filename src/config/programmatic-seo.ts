@@ -300,51 +300,97 @@ export const SERVICE_LANDINGS: ServiceLanding[] = [
     slug: 'ev-temizligi',
     name: 'Ev Temizliği',
     shortPitch:
-      'Mutfak, banyo ve yaşam alanlarında derinlemesine hijyen; tek seferlik veya düzenli paketlerle güvenilir ev temizliği.',
-    intentKeywords: ['ev temizliği istanbul', 'profesyonel ev temizliği', 'daire temizliği', 'genel ev temizliği'],
+      'Sarıyer–Zekeriyaköy odaklı villa ve daire temizliği: mutfak, banyo, zemin; tek seferlik veya düzenli paket. Kapsam keşifte yazılır.',
+    intentKeywords: [
+      'ev temizliği istanbul',
+      'profesyonel ev temizliği',
+      'daire temizliği',
+      'villa temizliği sarıyer',
+      'genel ev temizliği',
+    ],
     blogTagHints: ['ev temizliği', 'temizlik', 'hijyen'],
     faq: [
       {
+        q: 'Ev temizliği kapsamına neler girer?',
+        a: 'Tipik plan: mutfak, banyo, yaşam alanı toz/yüzey/zemin. Cam, koltuk veya halı ayrı hizmet olabilir; keşifte checklist yazılır.',
+      },
+      {
         q: 'Ev temizliği ne kadar sürer?',
-        a: 'Metrekare, kirlilik ve talep edilen kapsama göre değişir; keşif sonrası net süre paylaşırız.',
+        a: 'Metrekare, kirlilik ve talep edilen kapsama göre değişir; keşif sonrası net süre paylaşılır.',
+      },
+      {
+        q: 'Düzenli (haftalık/aylık) paket var mı?',
+        a: 'Evet. Tek seferlik derin temizlik veya tekrarlı randevu planı kurulabilir; gün ve ekip keşifte netleşir.',
       },
       {
         q: 'Malzemeleri siz mi getiriyorsunuz?',
-        a: 'Evet, yüzeye uygun profesyonel ürün ve ekipmanlarla hizmet veriyoruz.',
+        a: 'Evet, yüzeye uygun profesyonel ürün ve ekipmanlarla çalışırız; hassasiyet (çocuk/evcil hayvan) not edilir.',
+      },
+      {
+        q: 'Fiyat nasıl öğrenilir?',
+        a: 'Online hesaplayıcı tahmini aralık verir; kesin bedel ücretsiz keşif sonrası yazılır.',
       },
     ],
   },
   {
     slug: 'koltuk-yikama',
     name: 'Koltuk Yıkama',
-    shortPitch: 'Yerinde koltuk yıkama ile kumaşa uygun uygulama yapar, kuruma süresini optimize ederiz.',
-    intentKeywords: ['yerinde koltuk yıkama', 'koltuk yıkama fiyatları', 'profesyonel koltuk temizliği'],
+    shortPitch:
+      'Yerinde koltuk ve kanepe yıkama: kumaşa uygun ürün, leke ön işlemi ve kontrollü kuruma. Kesin bedel keşif sonrası.',
+    intentKeywords: [
+      'yerinde koltuk yıkama',
+      'koltuk yıkama fiyatları',
+      'profesyonel koltuk temizliği',
+      'kanepe yıkama istanbul',
+    ],
     blogTagHints: ['koltuk', 'ev temizliği', 'hijyen'],
     faq: [
       {
-        q: 'Koltuk yıkama sonrası kuruma süresi ne kadar?',
-        a: 'Kumaş türüne ve hava şartına bağlı olarak ortalama 4-12 saat arasıdır.',
+        q: 'Koltuk yıkama yerinde mi yapılıyor?',
+        a: 'Evet. Mobilya taşınmadan yerinde ekstraksiyon yıkama planlanır; kuruma alanı keşifte not edilir.',
       },
       {
-        q: 'Leke çıkarma garantisi veriyor musunuz?',
-        a: 'Leke tipine göre başarı oranını önceden bildirir, maksimum sonucu hedefleriz.',
+        q: 'Koltuk yıkama sonrası kuruma süresi ne kadar?',
+        a: 'Kumaş türü ve hava şartına göre genelde birkaç saat ile bir gün arasıdır; kullanım öncesi kuruluk kontrolü yapılır.',
+      },
+      {
+        q: 'Her leke çıkar mı?',
+        a: 'Leke tipi ve kumaş yaşına göre sonuç değişir. Keşifte gerçekçi beklenti paylaşılır; abartılı garanti verilmez.',
+      },
+      {
+        q: 'Fiyat nasıl netleşir?',
+        a: 'Oturma grubu tipi ve leke profili keşifte değerlendirilir. Blog fiyat rehberi tahmini verir; kesin teklif keşif sonrası yazılır.',
       },
     ],
   },
   {
     slug: 'hali-temizligi',
     name: 'Halı Temizliği',
-    shortPitch: 'Halı tipine göre doğru ürün ve teknikle derinlemesine hijyen sağlarız.',
-    intentKeywords: ['halı temizliği istanbul', 'profesyonel halı yıkama', 'yerinde halı temizleme'],
+    shortPitch:
+      'Salon ve oda halılarında yerinde derin temizlik: lif tipine uygun yıkama ve kontrollü kuruma. Kesin bedel keşif sonrası.',
+    intentKeywords: [
+      'halı temizliği istanbul',
+      'profesyonel halı yıkama',
+      'yerinde halı temizleme',
+      'halı yıkama fiyatları',
+    ],
     blogTagHints: ['halı', 'ev temizliği', 'hijyen'],
     faq: [
       {
-        q: 'Her halı türü için aynı yöntem mi uygulanıyor?',
-        a: 'Hayır, halının dokusuna ve iplik yapısına göre yöntem seçiyoruz.',
+        q: 'Halı temizliği yerinde mi yapılıyor?',
+        a: 'Uygun halı türlerinde yerinde hizmet planlanır. Lif tipi ve kuruma alanı keşifte değerlendirilir.',
       },
       {
-        q: 'Evde halı temizliği hizmeti veriyor musunuz?',
-        a: 'Evet, uygun halı türlerinde yerinde hizmet planlanabilir.',
+        q: 'Her halı türü için aynı yöntem mi uygulanıyor?',
+        a: 'Hayır. Dokuma, iplik ve renk hassasiyetine göre ürün ve yöntem seçilir; hasar riski olan yüzeylerde alternatif önerilir.',
+      },
+      {
+        q: 'Kuruma ne kadar sürer?',
+        a: 'Halı kalınlığı ve ortam nemine göre değişir; kontrollü kurutma ile kullanım öncesi kuruluk kontrolü yapılır.',
+      },
+      {
+        q: 'Fiyat nasıl öğrenilir?',
+        a: 'Metraj ve kirlilik keşifte ölçülür. Online/blog aralıkları tahmini; kesin bedel keşif sonrası netleşir.',
       },
     ],
   },

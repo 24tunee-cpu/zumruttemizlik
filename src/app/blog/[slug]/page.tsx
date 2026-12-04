@@ -48,6 +48,7 @@ import {
   resolveBlogCanonicalUrl,
   isCannibalDuplicate,
 } from '@/config/seo-cannibalization';
+import { shouldNoindexOfftopicBlog } from '@/config/blog-offtopic-noindex';
 import { StickySeoCtaBar } from '@/components/site/StickySeoCtaBar';
 import { BlogMoneyBridge } from '@/components/site/BlogMoneyBridge';
 import { getBlogMoneyBridge } from '@/config/blog-money-bridges';
@@ -189,9 +190,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         description: metaDesc,
         images: ogImage ? [ogImage] : undefined,
       },
-      robots: isCannibalDuplicate(post.slug)
-        ? { index: false, follow: true }
-        : { index: true, follow: true },
+      robots:
+        isCannibalDuplicate(post.slug) ||
+        shouldNoindexOfftopicBlog(post.slug, {
+          title: post.title,
+          tags: post.tags,
+          category: post.category,
+        })
+          ? { index: false, follow: true }
+          : { index: true, follow: true },
     };
   } catch (error) {
     return {

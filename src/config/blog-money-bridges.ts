@@ -129,6 +129,34 @@ export const BLOG_MONEY_BRIDGES: Record<string, BlogMoneyBridge> = {
       { href: '/randevu', label: 'Ücretsiz keşif' },
     ],
   },
+  'koltuk-yikama-fiyatlari-2026-istanbul': {
+    eyebrow: 'Hizmet sayfası',
+    headline: 'Yerinde koltuk yıkama teklifi',
+    body: 'Fiyat rehberi tahmini aralık verir. Kumaşa uygun yerinde yıkama, kuruma ve ücretsiz keşif koltuk yıkama hizmet sayfasındadır.',
+    primary: {
+      href: '/hizmetler/koltuk-yikama',
+      label: 'Koltuk yıkama hizmeti',
+    },
+    secondary: [
+      { href: '/hizmetler/hali-temizligi', label: 'Halı temizliği' },
+      { href: '/fiyat-hesaplama?intent=koltuk-yikama', label: 'Fiyat hesapla' },
+      { href: '/randevu', label: 'Ücretsiz keşif' },
+    ],
+  },
+  'hali-temizligi-fiyatlari-2026-istanbul': {
+    eyebrow: 'Hizmet sayfası',
+    headline: 'Yerinde halı temizliği teklifi',
+    body: 'Metraj ve tahmini aralık rehberdedir. Lif tipine uygun yerinde yıkama ve keşif süreci hizmet sayfasındadır.',
+    primary: {
+      href: '/hizmetler/hali-temizligi',
+      label: 'Halı temizliği hizmeti',
+    },
+    secondary: [
+      { href: '/hizmetler/koltuk-yikama', label: 'Koltuk yıkama' },
+      { href: '/fiyat-hesaplama?intent=hali-temizligi', label: 'Fiyat hesapla' },
+      { href: '/randevu', label: 'Ücretsiz keşif' },
+    ],
+  },
 };
 
 export function getBlogMoneyBridge(slug: string): BlogMoneyBridge | null {

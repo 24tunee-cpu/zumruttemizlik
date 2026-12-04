@@ -16,7 +16,7 @@ export const PAIR_CTR_META: Record<string, MetaPair> = {
   'sariyer/dis-cephe-temizligi': {
     title: 'Sarıyer Dış Cephe Temizliği | Ücretsiz Keşif',
     description:
-      'Sarıyer dış cephe temizliği (cam & bina). Konumda öne çıkan hizmet — ücretsiz keşif, güvenli erişim. Zekeriyaköy–Boğaz hattı. Hemen ara.',
+      'Sarıyer bina/plaza dış cephe temizliği. Güvenli erişim, ücretsiz keşif. Cam paneller ayrı planlanır. Zekeriyaköy–Boğaz hattı — ara.',
   },
   'sariyer/cam-temizligi': {
     title: 'Sarıyer Cam Temizliği | Villa & Ofis',
@@ -61,16 +61,30 @@ export const NEIGHBORHOOD_CTR_H1: Record<string, string> = {
 export type ServiceHeroOverride = {
   h1: string;
   intro: string;
+  idealForH2?: string;
+  processH2?: string;
   blogHref?: string;
   blogLabel?: string;
   intentParam?: string;
 };
 
 export const SERVICE_HERO_OVERRIDES: Record<string, ServiceHeroOverride> = {
+  'ev-temizligi': {
+    h1: 'Ev Temizliği — Villa, Daire & Site',
+    intro:
+      'Sarıyer ve Zekeriyaköy odaklı detaylı ev temizliği: mutfak, banyo, zemin ve seçilen alanlar. Tek seferlik veya düzenli paket; kapsam keşifte yazılır.',
+    idealForH2: 'Villa, daire ve site evlerinde temizlik kimler için?',
+    processH2: 'Ev temizliği keşif ve uygulama süreci',
+    blogHref: '/blog/istanbul-temizlik-fiyatlari-online-hesaplama-2026',
+    blogLabel: 'Fiyat hesaplama rehberi',
+    intentParam: 'ev-temizligi',
+  },
   'insaat-sonrasi-temizlik': {
     h1: 'İnşaat Sonrası Temizlik — Tadilat & Teslim',
     intro:
       'İnce toz, tadilat sonrası ve sıfır daire teslim temizliği. Sarıyer–Zekeriyaköy odaklı ekip; kapsam keşifte netleşir.',
+    idealForH2: 'İnşaat ve tadilat sonrası temizlik ne zaman gerekir?',
+    processH2: 'İnşaat sonrası temizlik keşif ve teslim süreci',
     blogHref: '/blog/insaat-sonrasi-temizlik-fiyatlari-2026',
     blogLabel: '2026 fiyat rehberi',
     intentParam: 'insaat-sonrasi-temizlik',
@@ -79,6 +93,8 @@ export const SERVICE_HERO_OVERRIDES: Record<string, ServiceHeroOverride> = {
     h1: 'Ofis Temizliği — Plaza, İş Yeri & Kurumsal',
     intro:
       'Mesai dışı plaza ve iş yeri hijyeni: ortak alan, toplantı odası, mutfakette. Maslak–Sarıyer hattı; kapsam keşifte yazılır.',
+    idealForH2: 'Kurumsal ofis, plaza ve iş yeri temizliği kimler için?',
+    processH2: 'Ofis temizliği teklif ve uygulama süreci',
     blogHref: '/blog/ofis-temizligi-fiyatlari-2026-istanbul',
     blogLabel: 'Ofis fiyat rehberi',
     intentParam: 'ofis-temizligi',
@@ -87,6 +103,8 @@ export const SERVICE_HERO_OVERRIDES: Record<string, ServiceHeroOverride> = {
     h1: 'Cam Temizliği — Villa, Ofis & Geniş Cam Yüzey',
     intro:
       'İç/dış cam, villa cephe camı ve ofis vitrinleri. Erişim ve güvenlik keşifte planlanır; dış cephe bina yüzeyi ayrı hizmettir.',
+    idealForH2: 'Villa, ofis ve geniş cam yüzeylerde cam temizliği ne zaman gerekir?',
+    processH2: 'Cam temizliği keşif ve uygulama süreci',
     blogHref: '/blog/cam-temizligi-fiyatlari-2026-istanbul',
     blogLabel: 'Cam fiyat rehberi',
     intentParam: 'cam-temizligi',
@@ -95,43 +113,70 @@ export const SERVICE_HERO_OVERRIDES: Record<string, ServiceHeroOverride> = {
     h1: 'Dış Cephe Temizliği — Bina & Plaza',
     intro:
       'Bina cephesi ve yüksek erişimli dış yüzey temizliği. Cam silme ayrı planlanır; güvenli erişim ve keşif zorunludur.',
+    idealForH2: 'Bina ve plaza dış cephe temizliği ne zaman tercih edilir?',
+    processH2: 'Dış cephe temizliği keşif ve güvenlik süreci',
     blogHref: '/blog/dis-cephe-temizligi-fiyatlari-2026',
     blogLabel: 'Dış cephe fiyat rehberi',
     intentParam: 'dis-cephe-temizligi',
   },
+  'koltuk-yikama': {
+    h1: 'Koltuk Yıkama — Yerinde Kanepe & Döşeme',
+    intro:
+      'Yerinde koltuk ve kanepe yıkama: kumaş tipine uygun uygulama, leke ön işlemi ve kontrollü kuruma. Sarıyer hattı; kapsam keşifte netleşir.',
+    idealForH2: 'Yerinde koltuk yıkama kimler için uygundur?',
+    processH2: 'Koltuk yıkama keşif ve uygulama süreci',
+    blogHref: '/blog/koltuk-yikama-fiyatlari-2026-istanbul',
+    blogLabel: 'Koltuk fiyat rehberi',
+    intentParam: 'koltuk-yikama',
+  },
+  'hali-temizligi': {
+    h1: 'Halı Temizliği — Yerinde Derin Yıkama',
+    intro:
+      'Salon ve oda halılarında yerinde derin temizlik: lif tipine uygun ürün, toz alma ve kontrollü kuruma. Kesin bedel keşif sonrası yazılır.',
+    idealForH2: 'Halı temizliği hangi durumlarda tercih edilir?',
+    processH2: 'Halı temizliği keşif ve yıkama süreci',
+    blogHref: '/blog/hali-temizligi-fiyatlari-2026-istanbul',
+    blogLabel: 'Halı fiyat rehberi',
+    intentParam: 'hali-temizligi',
+  },
 };
 
-/** /hizmetler/{slug} meta */
+/** /hizmetler/{slug} meta — title ≤60, desc ≤158 hedefi */
 export const SERVICE_CTR_META: Record<string, MetaPair> = {
-  'dis-cephe-temizligi': {
-    title: 'Dış Cephe Temizliği İstanbul | Güvenli Erişim',
+  'ev-temizligi': {
+    title: 'Ev Temizliği İstanbul | Villa & Daire',
     description:
-      'İstanbul dış cephe temizliği: bina cephe, plaza cam hattı, güvenli erişim. Sarıyer–Maslak. Ücretsiz keşif — teklif için ara.',
+      'İstanbul ev temizliği: Zekeriyaköy–Sarıyer villa ve daire. Mutfak–banyo detay, ücretsiz keşif. Fiyat hesapla veya hemen ara.',
   },
   'insaat-sonrasi-temizlik': {
-    title: 'İnşaat Sonrası Temizlik İstanbul | Tadilat & Teslim',
+    title: 'İnşaat Sonrası Temizlik | Tadilat & Teslim',
     description:
-      'İnşaat ve tadilat sonrası temizlik: ince toz, sıfır daire teslim, villa. Sarıyer odaklı ekip. Ücretsiz keşif — kapsam ve teklif için ara.',
-  },
-  'cam-temizligi': {
-    title: 'Cam Temizliği İstanbul | Villa, Ofis & Geniş Cam',
-    description:
-      'İstanbul cam temizliği: villa camı, ofis/plaza cam, vitrin. İç/dış yüzey, ücretsiz keşif. Sarıyer hattı — hesapla veya ara.',
+      'İnşaat ve tadilat sonrası temizlik: ince toz, sıfır daire, villa teslim. Sarıyer ekibi. Ücretsiz keşif — kapsam için ara.',
   },
   'ofis-temizligi': {
     title: 'Ofis Temizliği İstanbul | Plaza & İş Yeri',
     description:
-      'İstanbul ofis ve iş yeri temizliği: plaza, mesai dışı, periyodik paket. Maslak–Sarıyer. Ücretsiz keşif — kurumsal teklif al.',
+      'İstanbul ofis ve iş yeri temizliği: plaza, mesai dışı, periyodik paket. Maslak–Sarıyer. Ücretsiz keşif — kurumsal teklif.',
   },
-  'ev-temizligi': {
-    title: 'Ev Temizliği İstanbul | Sarıyer & Zekeriyaköy',
+  'cam-temizligi': {
+    title: 'Cam Temizliği İstanbul | Villa & Ofis Cam',
     description:
-      'İstanbul ev temizliği: Sarıyer / Zekeriyaköy villa & daire. Ücretsiz keşif, şeffaf kapsam. Fiyat hesapla veya ara.',
+      'İstanbul cam temizliği: villa, kış bahçesi, ofis/vitrin. İç/dış yüzey, ücretsiz keşif. Sarıyer hattı — hesapla veya ara.',
+  },
+  'dis-cephe-temizligi': {
+    title: 'Dış Cephe Temizliği İstanbul | Bina & Plaza',
+    description:
+      'İstanbul dış cephe temizliği: bina ve plaza yüzeyi, güvenli erişim. Cam ayrı planlanır. Ücretsiz keşif — teklif için ara.',
   },
   'koltuk-yikama': {
-    title: 'Koltuk Yıkama İstanbul | Yerinde Kanepe Temizliği',
+    title: 'Koltuk Yıkama İstanbul | Yerinde Kanepe',
     description:
-      'İstanbul koltuk yıkama: yerinde kanepe/döşeme. Sarıyer hattı ekip, ücretsiz keşif. Hızlı randevu — ara veya fiyat hesapla.',
+      'İstanbul yerinde koltuk yıkama: kanepe ve döşeme. Kumaşa uygun uygulama, ücretsiz keşif. Sarıyer hattı — ara veya hesapla.',
+  },
+  'hali-temizligi': {
+    title: 'Halı Temizliği İstanbul | Yerinde Yıkama',
+    description:
+      'İstanbul yerinde halı temizliği: salon/oda halısı, lif dostu yıkama. Ücretsiz keşif. Sarıyer hattı — teklif için ara.',
   },
 };
 

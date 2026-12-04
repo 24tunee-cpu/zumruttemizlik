@@ -3,6 +3,7 @@ import { getSiteUrl } from '@/lib/seo';
 import { PRIORITY_BLOG_LINKS } from '@/lib/priority-seo-links';
 import { allBlogSiloPaths } from '@/config/blog-silo-clusters';
 import { BLOG_CANNIBAL_CANONICAL } from '@/config/seo-cannibalization';
+import { shouldNoindexOfftopicBlog } from '@/config/blog-offtopic-noindex';
 import { prisma } from '@/lib/prisma';
 import {
   revisionDate,
@@ -16,6 +17,10 @@ const PRIORITY_BLOG_SET = new Set(
 
 /** noindex cannibal kopyalar sitemap’e girmez (GSC sitemap↔robots çelişkisi) */
 const CANNIBAL_NOINDEX_SLUGS = new Set(Object.keys(BLOG_CANNIBAL_CANONICAL));
+
+function isBlogSitemapExcluded(slug: string): boolean {
+  return CANNIBAL_NOINDEX_SLUGS.has(slug) || shouldNoindexOfftopicBlog(slug);
+}
 
 /**
  * Blog odaklı sitemap — post lastmod = updatedAt (dürüst).
@@ -31,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         select: { slug: true, updatedAt: true, image: true },
         orderBy: [{ updatedAt: 'desc' }, { createdAt: 'desc' }],
       })
-    ).filter((post) => !CANNIBAL_NOINDEX_SLUGS.has(post.slug));
+    ).filter((post) => !isBlogSitemapExcluded(post.slug));
 
     const siloEntries: MetadataRoute.Sitemap = allBlogSiloPaths().map((path) =>
       withHonestLastmod(
@@ -64,7 +69,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
     return [
       ...siloEntries,
-      ...PRIORITY_BLOG_LINKS.map((item) => {
+      ...PRIORITY_BLOG_LINKS.filter((item) => {
+        const slug = item.href.replace('/blog/', '');
+        return !isBlogSitemapExcluded(slug);
+      }).map((item) => {
         const slug = item.href.replace('/blog/', '');
         return withHonestLastmod(
           {
@@ -79,7 +87,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   } catch {
     const fallbackBase = 'https://www.zumrutvaditemizlik.com';
     const siloRevision = revisionDate('blogSilo');
-    return PRIORITY_BLOG_LINKS.map((item) =>
+    return PRIORITY_BLOG_LINKS.filter((item) => {
+      const slug = item.href.replace('/blog/', '');
+      return !isBlogSitemapExcluded(slug);
+    }).map((item) =>
       withHonestLastmod(
         {
           url: `${fallbackBase}${item.href}`,
