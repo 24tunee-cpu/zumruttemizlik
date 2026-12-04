@@ -14,6 +14,7 @@ Anayasa: kök `AGENTS.md` (üstün). Skill pack: **2026-11-02 smart** (Google AI
 | `zvt-page-audit` | **Tek URL** derin SEO checklist |
 | `zvt-geo-audit` | **GEO/AEO** — AI crawler, llms/NAP, citability (sihir yok) |
 | `zvt-llms-hygiene` | **llms.txt / llms-full** bakımı — kök→public, yasak scrub, offtopic inventory filtresi |
+| `zvt-ai-recommend-gap` | **AI neden önermiyor** — off-site entity/mention/yorum vs on-site hijyen; garanti yok |
 | `zvt-gsc-ops` | GSC CSV/ekran: CTR, drop, cannibalization, rich-result, crawl |
 | `zvt-ga4-ops` | GA4 lead/key event, landing dönüşüm, GBP UTM |
 | `zvt-change-validate` | Deploy/GSC fix sonrası **doğrulama tarama** (recovery baseline) |
