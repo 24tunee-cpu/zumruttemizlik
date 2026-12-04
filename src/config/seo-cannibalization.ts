@@ -35,9 +35,8 @@ export function resolveBlogCanonicalPath(slug: string): string {
   for (const rule of DISTRICT_PRICE_TO_LANDING) {
     const m = slug.match(rule.slugPattern);
     if (m?.[1]) {
-      // Fiyat blogları bilgi amaçlı kalır; landing ile çakışmayı azaltmak için self-canonical.
-      // Yinelenen generic yazılar yukarıdaki explicit map ile birleştirilir.
-      return `/blog/${slug}`;
+      /** T7: ilçe fiyat blogu → pair landing kanonik (money URL) */
+      return rule.landingPath(m[1], '');
     }
   }
 
@@ -49,5 +48,6 @@ export function resolveBlogCanonicalUrl(slug: string): string {
 }
 
 export function isCannibalDuplicate(slug: string): boolean {
-  return slug in BLOG_CANNIBAL_CANONICAL;
+  if (slug in BLOG_CANNIBAL_CANONICAL) return true;
+  return DISTRICT_PRICE_TO_LANDING.some((rule) => rule.slugPattern.test(slug));
 }

@@ -48,12 +48,7 @@ export function ClickToCall({
   const { isMobile } = useMobileDetection();
   
   const handleClick = () => {
-    if (isMobile) {
-      window.location.href = `tel:${phone}`;
-    } else {
-      // Desktop'ta phone modal'ı göster
-      alert(`Aramak için: ${phone}`);
-    }
+    window.location.href = `tel:${phone}`;
   };
 
   const baseClasses = 'inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200';

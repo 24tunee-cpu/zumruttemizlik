@@ -21,6 +21,7 @@ import { PrismaAdapter } from '@auth/prisma-adapter';
 import CredentialsProvider from 'next-auth/providers/credentials';
 import bcrypt from 'bcryptjs';
 import { prisma } from './prisma';
+import { checkDistributedRateLimit } from '@/lib/rate-limit';
 
 // ============================================
 // TYPE DECLARATIONS (Module Augmentation)
@@ -95,11 +96,19 @@ async function verifyPassword(
  * @param success Başarılı mı
  * @param reason Başarısızsa neden
  */
+function redactEmail(email: string): string {
+  const e = email.trim().toLowerCase();
+  const at = e.indexOf('@');
+  if (at <= 1) return '***';
+  return `${e[0]}***${e.slice(at)}`;
+}
+
 function logAuthEvent(email: string, success: boolean, reason?: string): void {
+  const safe = redactEmail(email || 'unknown');
   if (success) {
-    console.log('Admin login successful', { email });
+    console.log('Admin login successful', { email: safe });
   } else {
-    console.warn('Admin login failed', { email, reason });
+    console.warn('Admin login failed', { email: safe, reason });
   }
 }
 
@@ -124,12 +133,12 @@ export const authOptions: NextAuthOptions = {
 
   session: {
     strategy: 'jwt',
-    maxAge: 30 * 24 * 60 * 60, // 30 gün
-    updateAge: 24 * 60 * 60, // 24 saatte bir token refresh
+    maxAge: 7 * 24 * 60 * 60, // 7 gün (S14)
+    updateAge: 12 * 60 * 60,
   },
 
   jwt: {
-    maxAge: 30 * 24 * 60 * 60, // 30 gün
+    maxAge: 7 * 24 * 60 * 60,
   },
 
   pages: {
@@ -188,10 +197,18 @@ export const authOptions: NextAuthOptions = {
         }
 
         const { email, password } = credentials;
+        const emailKey = email.toLowerCase().trim();
+
+        // Brute-force koruması (S1) — e-posta başına 15 dk / 8 deneme
+        const rl = await checkDistributedRateLimit(`admin-login:${emailKey}`, 8, 15 * 60 * 1000);
+        if (!rl.allowed) {
+          logAuthEvent(email, false, 'Rate limited');
+          return null;
+        }
 
         // Kullanıcıyı bul
         const user = await prisma.user.findUnique({
-          where: { email: email.toLowerCase().trim() },
+          where: { email: emailKey },
         });
 
         if (!user) {

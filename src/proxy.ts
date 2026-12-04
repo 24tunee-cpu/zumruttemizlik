@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { resolveLegacyRedirect } from '@/lib/legacy-url-redirects';
+import { resolveSafeRedirectTarget } from '@/lib/safe-redirect';
 
 /**
  * Edge proxy — Prisma Edge'de yok; DB redirect kuralları Node API üzerinden çözülür.
@@ -105,10 +106,11 @@ export async function proxy(request: NextRequest) {
   try {
     const url = new URL('/api/redirects/resolve', request.nextUrl.origin);
     url.searchParams.set('path', pathname);
+    const cronSecret = process.env.CRON_SECRET?.trim();
     const res = await fetch(url.toString(), {
       headers: {
         'x-middleware-fetch': '1',
-        'x-internal-redirect': process.env.CRON_SECRET?.trim() || '1',
+        ...(cronSecret ? { 'x-internal-redirect': cronSecret } : {}),
       },
       next: { revalidate: 1800 },
     });
@@ -117,9 +119,8 @@ export async function proxy(request: NextRequest) {
     if (!data.redirect || typeof data.redirect !== 'string') {
       return NextResponse.next();
     }
-    const target = data.redirect.startsWith('http')
-      ? data.redirect
-      : new URL(data.redirect, request.nextUrl.origin).toString();
+    const target = resolveSafeRedirectTarget(data.redirect, request.nextUrl.origin);
+    if (!target) return NextResponse.next();
     return NextResponse.redirect(target, data.permanent ? 308 : 307);
   } catch {
     return NextResponse.next();

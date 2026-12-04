@@ -34,6 +34,7 @@ import { upsertCanonicalBlogPosts } from '@/lib/seed-blog';
 import { upsertCanonicalTeamMembers } from '@/lib/seed-team';
 import { upsertCanonicalFaqs } from '@/lib/seed-faq';
 import { checkRateLimit } from '@/lib/security';
+import { safeEqualString } from '@/lib/cron-auth';
 import bcrypt from 'bcryptjs';
 
 // ============================================
@@ -123,7 +124,8 @@ async function runSeed(request: NextRequest) {
     );
   }
   const auth = request.headers.get('authorization');
-  if (auth !== `Bearer ${setupSecret}`) {
+  const bearer = auth?.replace(/^Bearer\s+/i, '').trim() || '';
+  if (!safeEqualString(bearer, setupSecret)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401, headers });
   }
 

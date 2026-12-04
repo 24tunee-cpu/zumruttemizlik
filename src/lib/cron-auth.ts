@@ -10,7 +10,7 @@ export type CronAuthResult =
   | { ok: true; via: 'bearer' | 'vercel-cron' }
   | { ok: false; reason: 'no-secret' | 'unauthorized' };
 
-function safeEqualString(a: string, b: string): boolean {
+export function safeEqualString(a: string, b: string): boolean {
   try {
     const ba = Buffer.from(a, 'utf8');
     const bb = Buffer.from(b, 'utf8');

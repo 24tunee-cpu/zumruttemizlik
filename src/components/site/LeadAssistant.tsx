@@ -569,7 +569,7 @@ export function LeadAssistant() {
   );
 
   const fieldClass =
-    'w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-white';
+    'w-full min-h-11 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-base text-slate-900 focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 dark:border-slate-600 dark:bg-slate-800 dark:text-white';
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[96]">
@@ -599,7 +599,7 @@ export function LeadAssistant() {
       >
         <div
           className={`pointer-events-none flex w-full flex-col items-stretch gap-3 sm:max-w-[22rem] sm:items-end ${
-            open ? '' : 'mb-[4.75rem] lg:mb-0'
+            open ? '' : 'lg:mb-0'
           }`}
         >
           <AnimatePresence mode="sync">
@@ -1007,7 +1007,7 @@ export function LeadAssistant() {
           </AnimatePresence>
 
           {!open && (
-            <div className="pointer-events-auto relative ml-auto flex flex-col items-end gap-2">
+            <div className="pointer-events-auto relative ml-auto hidden flex-col items-end gap-2 lg:flex">
               <AnimatePresence>
                 {showNudge && (
                   <motion.button
@@ -1033,7 +1033,7 @@ export function LeadAssistant() {
                 aria-expanded={open}
                 aria-controls={panelId}
                 aria-haspopup="dialog"
-                className="relative flex h-14 items-center gap-2 rounded-full bg-emerald-700 px-4 text-sm font-semibold text-white shadow-lg shadow-emerald-900/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 dark:bg-emerald-600 sm:h-[3.25rem]"
+                className="relative flex h-14 min-h-11 items-center gap-2 rounded-full bg-emerald-700 px-4 text-sm font-semibold text-white shadow-lg shadow-emerald-900/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 dark:bg-emerald-600 sm:h-[3.25rem]"
                 whileHover={reduceMotion ? undefined : { scale: 1.03 }}
                 whileTap={reduceMotion ? undefined : { scale: 0.96 }}
                 initial={reduceMotion ? false : { scale: 0.9, opacity: 0 }}

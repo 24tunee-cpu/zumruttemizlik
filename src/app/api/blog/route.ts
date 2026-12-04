@@ -27,6 +27,8 @@ import { prisma } from '@/lib/prisma';
 import { resolveBlogMetaDesc, resolveBlogMetaTitle } from '@/lib/blog-meta';
 import { requireAdminAuth, sanitizeInput, sanitizeStringList } from '@/lib/security';
 import { getNextAuthJwtSecret } from '@/lib/auth-secret';
+import { sanitizeRichHtml } from '@/lib/sanitize-html';
+import { checkDistributedRateLimit } from '@/lib/rate-limit';
 
 // ============================================
 // CONFIGURATION
@@ -145,12 +147,14 @@ export async function OPTIONS() {
  * @returns Blog posts JSON array
  */
 export async function GET(request: NextRequest) {
-  const headers = { ...CORS_HEADERS };
+  const headers = {
+    ...CORS_HEADERS,
+    'Access-Control-Allow-Origin': process.env.NEXTAUTH_URL?.replace(/\/$/, '') || 'https://www.zumrutvaditemizlik.com',
+  };
   const ip = getClientIp(request);
 
-  // Rate limiting for public endpoint
-  if (checkRateLimit(ip, MAX_REQUESTS_GET)) {
-    console.warn('Rate limit exceeded on GET blog', { ip });
+  const rl = await checkDistributedRateLimit(`blog-get:${ip}`, MAX_REQUESTS_GET, RATE_LIMIT_WINDOW);
+  if (!rl.allowed) {
     return NextResponse.json(
       { error: 'Çok fazla istek. Lütfen 1 dakika bekleyin.' },
       { status: 429, headers }
@@ -162,10 +166,11 @@ export async function GET(request: NextRequest) {
     const publishedParam = searchParams.get('published');
     const category = searchParams.get('category');
     const limit = searchParams.get('limit');
+    const includeContent = searchParams.get('fields') === 'full';
 
     const secret = getNextAuthJwtSecret();
     const token = await getToken({ req: request, secret });
-    const isAdmin = token?.role === 'ADMIN';
+    const isAdmin = token?.role === 'ADMIN' || token?.role === 'EDITOR';
 
     const where: Record<string, unknown> = {};
     if (!isAdmin) {
@@ -176,18 +181,19 @@ export async function GET(request: NextRequest) {
     }
     if (category) where.category = category;
 
-    console.log('Fetching blog posts', { ip, isAdmin, filters: { publishedParam, category, limit } });
+    /** PERF-01: public listede content gövdesi yok; admin panel tam alan alır */
+    const wantContent = Boolean(isAdmin || includeContent);
 
     const posts = await prisma.blogPost.findMany({
       where,
       orderBy: [{ createdAt: 'desc' }],
-      take: limit ? parseInt(limit, 10) : undefined,
+      take: limit ? parseInt(limit, 10) : isAdmin ? undefined : 24,
       select: {
         id: true,
         title: true,
         slug: true,
         excerpt: true,
-        content: true,
+        content: wantContent,
         image: true,
         category: true,
         tags: true,
@@ -201,12 +207,10 @@ export async function GET(request: NextRequest) {
       },
     });
 
-    console.log(`Retrieved ${posts.length} blog posts`);
-
     return NextResponse.json(posts, { headers });
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-    console.error('Failed to fetch blog posts', { error: errorMessage, ip });
+    console.error('Failed to fetch blog posts', { error: errorMessage });
     return NextResponse.json(
       { error: 'Blog yazıları yüklenemedi' },
       { status: 500, headers }
@@ -311,7 +315,7 @@ export async function POST(request: NextRequest) {
         title,
         slug: sanitizeInput(data.slug.toLowerCase().trim()),
         excerpt,
-        content: typeof data.content === 'string' ? data.content : '',
+        content: typeof data.content === 'string' ? sanitizeRichHtml(data.content) : '',
         image: data.image && typeof data.image === 'string' ? data.image : null,
         category: data.category && typeof data.category === 'string'
           ? sanitizeInput(data.category).slice(0, MAX_LENGTHS.category)
@@ -457,7 +461,7 @@ export async function PUT(request: NextRequest) {
     }
 
     if (data.content !== undefined) {
-      updateData.content = typeof data.content === 'string' ? data.content : '';
+      updateData.content = typeof data.content === 'string' ? sanitizeRichHtml(data.content) : '';
     }
 
     if (data.image !== undefined) {

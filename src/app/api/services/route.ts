@@ -35,6 +35,8 @@ import {
   addSecurityHeaders,
 } from '@/lib/security';
 import { getNextAuthJwtSecret } from '@/lib/auth-secret';
+import { serviceSchema } from '@/lib/schemas';
+import { sanitizeRichHtml } from '@/lib/sanitize-html';
 
 
 // ============================================
@@ -89,7 +91,7 @@ const getHandler = async (req: NextRequest) => {
         title: true,
         slug: true,
         shortDesc: true,
-        description: true,
+        description: isAdmin,
         image: true,
         icon: true,
         features: true,
@@ -104,7 +106,6 @@ const getHandler = async (req: NextRequest) => {
     const services = isAdmin
       ? servicesRaw
       : servicesRaw.map((service) => ({ ...service, priceRange: null }));
-    console.log('Returning services list', { count: services.length });
 
     const response = NextResponse.json(services, { headers: CORS_HEADERS });
     return addSecurityHeaders(response);
@@ -148,29 +149,18 @@ const postHandler = async (req: NextRequest) => {
 
   try {
     const data = await req.json();
-    console.log('Received service data', { title: data.title });
-
-    // Validation
-    if (!data.title || typeof data.title !== 'string' || data.title.trim().length === 0) {
-      return NextResponse.json({ error: 'Başlık zorunludur' }, { status: 400, headers: CORS_HEADERS });
+    const parsed = serviceSchema.safeParse(data);
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: 'Geçersiz hizmet verisi', details: parsed.error.flatten() },
+        { status: 400, headers: CORS_HEADERS }
+      );
     }
-
-    if (data.title.length > 200) {
-      return NextResponse.json({ error: 'Başlık en fazla 200 karakter olabilir' }, { status: 400, headers: CORS_HEADERS });
-    }
-
-    if (!data.slug || typeof data.slug !== 'string' || data.slug.trim().length === 0) {
-      return NextResponse.json({ error: 'Slug zorunludur' }, { status: 400, headers: CORS_HEADERS });
-    }
-
-    // Validate slug format (alphanumeric, hyphens only)
-    if (!/^[a-z0-9-]+$/.test(data.slug)) {
-      return NextResponse.json({ error: 'Slug sadece küçük harf, rakam ve tire içerebilir' }, { status: 400, headers: CORS_HEADERS });
-    }
+    const v = parsed.data;
 
     // Check if slug exists
     const existingService = await prisma.service.findUnique({
-      where: { slug: data.slug },
+      where: { slug: v.slug },
     });
     if (existingService) {
       return NextResponse.json({ error: 'Bu slug zaten kullanılıyor' }, { status: 400, headers: CORS_HEADERS });
@@ -178,22 +168,21 @@ const postHandler = async (req: NextRequest) => {
 
     const service = await prisma.service.create({
       data: {
-        title: sanitizeInput(data.title),
-        slug: sanitizeInput(data.slug),
-        shortDesc: data.shortDesc && typeof data.shortDesc === 'string' ? sanitizeInput(data.shortDesc) : '',
-        description: data.description && typeof data.description === 'string' ? sanitizeInput(data.description) : '',
-        image: data.image && typeof data.image === 'string' ? data.image : null,
-        icon: data.icon && typeof data.icon === 'string' ? data.icon : 'Sparkles',
-        features: sanitizeStringList(data.features, { maxItems: 24, maxLength: 120 }),
-        priceRange: data.priceRange && typeof data.priceRange === 'string' ? data.priceRange : null,
-        order: typeof data.order === 'number' ? data.order : 0,
-        isActive: typeof data.isActive === 'boolean' ? data.isActive : true,
-        metaTitle: data.metaTitle && typeof data.metaTitle === 'string' ? data.metaTitle : null,
-        metaDesc: data.metaDesc && typeof data.metaDesc === 'string' ? data.metaDesc : null,
+        title: sanitizeInput(v.title),
+        slug: sanitizeInput(v.slug),
+        shortDesc: sanitizeInput(v.shortDesc),
+        description: sanitizeRichHtml(v.description),
+        image: v.image || null,
+        icon: v.icon || 'Sparkles',
+        features: sanitizeStringList(v.features, { maxItems: 24, maxLength: 120 }),
+        priceRange: v.priceRange || null,
+        order: v.order ?? 0,
+        isActive: v.isActive ?? true,
+        metaTitle: v.metaTitle || null,
+        metaDesc: v.metaDesc || null,
       },
     });
 
-    console.log('Service created successfully', { id: service.id, title: service.title });
     const response = NextResponse.json(service, { status: 201, headers: CORS_HEADERS });
     return addSecurityHeaders(response);
   } catch (error) {

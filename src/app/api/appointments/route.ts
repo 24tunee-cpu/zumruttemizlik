@@ -1,31 +1,36 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { sanitizeInput, isValidEmail, isValidPhone } from '@/lib/security';
+import { sanitizeInput, isValidEmail, isValidPhone, getClientIp } from '@/lib/security';
+import { checkDistributedRateLimit } from '@/lib/rate-limit';
 
-const rateLimitMap = new Map<string, number[]>();
 const WINDOW = 10 * 60 * 1000;
 const MAX = 5;
 
-function rl(ip: string): boolean {
-  const now = Date.now();
-  const t = rateLimitMap.get(ip) || [];
-  const v = t.filter((x) => now - x < WINDOW);
-  if (v.length >= MAX) return true;
-  v.push(now);
-  rateLimitMap.set(ip, v);
-  return false;
-}
-
-function ip(req: NextRequest): string {
-  return req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || req.headers.get('x-real-ip') || 'unknown';
-}
-
 const SLOTS = new Set(['morning', 'afternoon', 'evening', 'flexible']);
 
+function corsHeaders(request: NextRequest) {
+  const origin = request.headers.get('origin');
+  const allowed =
+    origin &&
+    (origin.includes('zumrutvaditemizlik.com') ||
+      origin.includes('localhost') ||
+      origin.includes('127.0.0.1'));
+  return {
+    'Access-Control-Allow-Origin': allowed && origin ? origin : 'https://www.zumrutvaditemizlik.com',
+    'Access-Control-Allow-Methods': 'POST, OPTIONS',
+    'Access-Control-Allow-Headers': 'Content-Type',
+  };
+}
+
+export async function OPTIONS(request: NextRequest) {
+  return NextResponse.json({}, { headers: corsHeaders(request) });
+}
+
 export async function POST(request: NextRequest) {
-  const headers = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS' };
-  const clientIp = ip(request);
-  if (rl(clientIp)) {
+  const headers = corsHeaders(request);
+  const clientIp = getClientIp(request);
+  const rl = await checkDistributedRateLimit(`appointments:${clientIp}`, MAX, WINDOW);
+  if (!rl.allowed) {
     return NextResponse.json({ error: 'Çok fazla istek. Lütfen daha sonra deneyin.' }, { status: 429, headers });
   }
 
@@ -78,20 +83,12 @@ export async function POST(request: NextRequest) {
         address,
         serviceHint,
         notes,
-        status: 'pending',
       },
+      select: { id: true },
     });
 
-    return NextResponse.json(
-      {
-        success: true,
-        message: 'Talebiniz alındı. Ekibimiz en kısa sürede size dönüş yapacak.',
-        id: row.id,
-      },
-      { status: 201, headers }
-    );
-  } catch (e) {
-    console.error('appointment POST', e);
-    return NextResponse.json({ error: 'Kayıt oluşturulamadı' }, { status: 500, headers });
+    return NextResponse.json({ ok: true, id: row.id }, { status: 201, headers });
+  } catch {
+    return NextResponse.json({ error: 'Kayıt başarısız' }, { status: 500, headers });
   }
 }

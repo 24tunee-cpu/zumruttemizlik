@@ -6,7 +6,7 @@
  * @architecture
  * - Server Component (Server-Side Rendering)
  * - Schema.org structured data (LocalBusiness, FAQ, WebSite)
- * - Next.js Font Optimization (Google Fonts)
+ * - System font stack (`--font-sans`) — next/font yok (FOUT/LCP dengesi)
  * - ThemeProvider ile dark/light mode desteği
  * - Admin panel ile site ayarları senkronizasyonu
  */

@@ -22,6 +22,10 @@ const SERVICE_HINTS = [
   'Halı temizliği',
 ];
 
+/** iOS zoom önleme (≥16px) + WCAG min tap */
+const FIELD_CLASS =
+  'w-full min-h-11 rounded-lg border border-slate-600 bg-slate-900 px-3 py-2.5 text-base text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none';
+
 export function AppointmentRequestForm({ embedded = false }: { embedded?: boolean }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -152,7 +156,7 @@ export function AppointmentRequestForm({ embedded = false }: { embedded?: boolea
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+            className={FIELD_CLASS}
           />
         </label>
         <label className="text-sm">
@@ -162,7 +166,7 @@ export function AppointmentRequestForm({ embedded = false }: { embedded?: boolea
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+            className={FIELD_CLASS}
           />
         </label>
       </div>
@@ -171,7 +175,7 @@ export function AppointmentRequestForm({ embedded = false }: { embedded?: boolea
         <input
           value={phone}
           onChange={(e) => setPhone(e.target.value)}
-          className="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+          className={FIELD_CLASS}
         />
       </label>
       <div className="grid gap-3 sm:grid-cols-2">
@@ -183,7 +187,7 @@ export function AppointmentRequestForm({ embedded = false }: { embedded?: boolea
             value={preferredDate}
             onChange={(e) => setPreferredDate(e.target.value)}
             min={minDate}
-            className="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-white focus:border-emerald-500 focus:outline-none"
+            className={FIELD_CLASS}
           />
         </label>
         <label className="text-sm">
@@ -191,7 +195,7 @@ export function AppointmentRequestForm({ embedded = false }: { embedded?: boolea
           <select
             value={timeSlot}
             onChange={(e) => setTimeSlot(e.target.value)}
-            className="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-white focus:border-emerald-500 focus:outline-none"
+            className={FIELD_CLASS}
           >
             {SLOTS.map((s) => (
               <option key={s.value} value={s.value}>
@@ -207,7 +211,7 @@ export function AppointmentRequestForm({ embedded = false }: { embedded?: boolea
           value={district}
           onChange={(e) => setDistrict(e.target.value)}
           placeholder="Örn. Sarıyer, Zekeriyaköy"
-          className="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+          className={FIELD_CLASS}
         />
       </label>
       <label className="block text-sm">
@@ -216,7 +220,7 @@ export function AppointmentRequestForm({ embedded = false }: { embedded?: boolea
           value={address}
           onChange={(e) => setAddress(e.target.value)}
           rows={2}
-          className="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+          className={FIELD_CLASS}
         />
       </label>
       <label className="block text-sm">
@@ -226,7 +230,7 @@ export function AppointmentRequestForm({ embedded = false }: { embedded?: boolea
           value={serviceHint}
           onChange={(e) => setServiceHint(e.target.value)}
           placeholder="Örn. Ofis temizliği"
-          className="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+          className={FIELD_CLASS}
         />
         <datalist id="appointment-service-hints">
           {SERVICE_HINTS.map((hint) => (
@@ -240,14 +244,14 @@ export function AppointmentRequestForm({ embedded = false }: { embedded?: boolea
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
           rows={3}
-          className="w-full rounded-lg border border-slate-600 bg-slate-900 px-3 py-2 text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+          className={FIELD_CLASS}
         />
       </label>
       <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
       <button
         type="submit"
         disabled={loading}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 py-3 font-semibold text-white shadow-lg shadow-emerald-500/20 transition-colors hover:bg-emerald-600 disabled:opacity-60"
+        className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 py-3 text-base font-semibold text-white shadow-lg shadow-emerald-500/20 transition-colors hover:bg-emerald-600 disabled:opacity-60"
       >
         {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Send className="h-5 w-5" />}
         Gönder

@@ -1,9 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { getClientIp } from '@/lib/security';
+import { checkDistributedRateLimit } from '@/lib/rate-limit';
 
 export const dynamic = 'force-dynamic';
 
 export async function GET(request: NextRequest) {
+  const ip = getClientIp(request);
+  const rl = await checkDistributedRateLimit(`search:${ip}`, 40, 60_000);
+  if (!rl.allowed) {
+    return NextResponse.json({ error: 'Too many requests' }, { status: 429 });
+  }
+
   const q = request.nextUrl.searchParams.get('q')?.trim() || '';
   if (q.length < 2) {
     return NextResponse.json({ blog: [], faq: [], services: [] });
@@ -28,7 +36,7 @@ export async function GET(request: NextRequest) {
       select: { id: true, question: true, category: true },
     }),
     prisma.service.findMany({
-      where: { isActive: true, OR: [{ title: contains }, { shortDesc: contains }, { description: contains }] },
+      where: { isActive: true, OR: [{ title: contains }, { shortDesc: contains }] },
       take: 12,
       orderBy: { order: 'asc' },
       select: { id: true, title: true, slug: true, shortDesc: true },

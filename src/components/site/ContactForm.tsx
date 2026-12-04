@@ -725,7 +725,7 @@ export function ContactForm({ variant = 'light', layout = 'default' }: ContactFo
                           value={formData.service}
                           onChange={(e) => handleFieldChange('service', e.target.value)}
                           className={cn(
-                            'form-field-focus w-full min-h-[44px] rounded-xl border-2 px-4 py-3 focus:border-emerald-500 outline-none transition-colors',
+                            'form-field-focus w-full min-h-11 rounded-xl border-2 px-4 py-3 text-base focus:border-emerald-500 outline-none transition-colors',
                             isDark
                               ? 'border-slate-600 bg-slate-800 text-white'
                               : 'border-slate-200 bg-white text-slate-900',
@@ -755,7 +755,7 @@ export function ContactForm({ variant = 'light', layout = 'default' }: ContactFo
                         autoComplete="off"
                         enterKeyHint="send"
                         className={cn(
-                          'form-field-focus w-full rounded-xl border-2 px-4 py-3 outline-none resize-none',
+                          'form-field-focus w-full min-h-28 rounded-xl border-2 px-4 py-3 text-base outline-none resize-none',
                           errors.message
                             ? isDark
                               ? 'border-red-500/60 focus:border-red-400 bg-red-950/30 text-white'

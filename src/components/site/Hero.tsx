@@ -19,7 +19,11 @@ import {
   HeroCalculatorSection,
   HeroScrollIndicator,
 } from '@/components/site/HeroClientParts';
-import { HeroLocalizedPlace } from '@/components/site/HeroLocalizedPlace';
+import {
+  HeroLocalizedBadge,
+  HeroPlaceLabel,
+  HeroPlaceProvider,
+} from '@/components/site/HeroLocalizedPlace';
 import { SITE_CONTACT, toTelHref } from '@/config/site-contact';
 import {
   VERIFIED_TRUST,
@@ -44,14 +48,38 @@ export function Hero() {
   return (
     <section className="relative min-h-[100dvh] min-h-screen overflow-hidden bg-slate-900">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-emerald-900/40 via-slate-900 to-slate-950" />
-      <div className="absolute inset-0 bg-[url('/pattern.svg')] opacity-5" aria-hidden="true" />
+      {/* CSS grid — ekstra pattern.svg isteği yok (LCP) */}
+      <div
+        className="absolute inset-0 opacity-[0.07]"
+        style={{
+          backgroundImage:
+            'linear-gradient(rgba(255,255,255,0.09) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.09) 1px, transparent 1px)',
+          backgroundSize: '12px 12px',
+        }}
+        aria-hidden="true"
+      />
 
       <HeroDecorations />
 
       <div className="relative mx-auto max-w-7xl px-4 pt-24 pb-20 sm:px-6 sm:pt-28 md:pt-28 md:pb-24 lg:px-8 lg:pt-32 lg:pb-28">
         <div className="grid items-center gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-10">
           <div>
-            <HeroLocalizedPlace />
+            {/* H1 sunucu HTML + anında görünür (LCP); konum etiketi client adacık */}
+            <HeroPlaceProvider>
+              <HeroLocalizedBadge />
+              <h1 className="mt-6 text-balance text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
+                <span className="block text-[0.72em] font-semibold tracking-tight text-emerald-300/95 sm:text-[0.78em]">
+                  {SITE_CONTACT.companyName}
+                </span>
+                <span className="mt-1 block">
+                  <HeroPlaceLabel />{' '}
+                  <span className="bg-gradient-to-r from-emerald-400 to-emerald-500 bg-clip-text text-transparent">
+                    temizlik
+                  </span>{' '}
+                  şirketi
+                </span>
+              </h1>
+            </HeroPlaceProvider>
 
             <p className="hero-enter hero-enter-delay-2 mt-6 max-w-xl text-base text-slate-300 sm:text-lg">
               Villa, ev, ofis ve inşaat sonrası temizlik. Ücretsiz keşif, net kapsam,

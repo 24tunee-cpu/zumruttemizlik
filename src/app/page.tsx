@@ -19,6 +19,7 @@ import { clampMetaDescription, clampMetaTitle } from '@/lib/meta-clamp';
 import { fetchPublicTestimonialsForSeo } from '@/lib/testimonials-seo';
 import { formatGoogleTrustLine } from '@/config/trust-signals';
 import { SITE_CONTACT } from '@/config/site-contact';
+import { prisma } from '@/lib/prisma';
 
 const getHomeTestimonials = cache(fetchPublicTestimonialsForSeo);
 
@@ -159,7 +160,25 @@ function SectionLoading({ height = 'h-96' }: { height?: string }) {
 export const revalidate = 86400;
 
 export default async function HomePage() {
-  const rows = await getHomeTestimonials();
+  const [rows, homeBlogRaw] = await Promise.all([
+    getHomeTestimonials(),
+    prisma.blogPost.findMany({
+      where: { published: true },
+      orderBy: { createdAt: 'desc' },
+      take: 6,
+      select: {
+        id: true,
+        title: true,
+        slug: true,
+        excerpt: true,
+        image: true,
+        author: true,
+        createdAt: true,
+        category: true,
+        tags: true,
+      },
+    }).catch(() => []),
+  ]);
   const initialTestimonials = rows.slice(0, 12).map((t) => ({
     id: t.id,
     name: t.name,
@@ -169,6 +188,17 @@ export default async function HomePage() {
     avatar: t.avatar ?? undefined,
     service: t.service ?? undefined,
     isActive: true as const,
+  }));
+  const initialBlogPosts = homeBlogRaw.map((p) => ({
+    id: p.id,
+    title: p.title,
+    slug: p.slug,
+    excerpt: (p.excerpt || '').slice(0, 180),
+    coverImage: p.image || undefined,
+    publishedAt: p.createdAt.toISOString(),
+    author: p.author,
+    category: p.category,
+    tags: p.tags,
   }));
 
   return (
@@ -295,7 +325,10 @@ export default async function HomePage() {
           </div>
         </div>
 
-        <DeferredHomeSections initialTestimonials={initialTestimonials} />
+        <DeferredHomeSections
+          initialTestimonials={initialTestimonials}
+          initialBlogPosts={initialBlogPosts}
+        />
         <StickySeoCtaBar contextLabel="Ana sayfa" sourcePrefix="home-sticky" />
       </SiteLayout>
     </>

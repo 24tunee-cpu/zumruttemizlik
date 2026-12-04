@@ -60,7 +60,7 @@ export default function SiteLayout({ children }: SiteLayoutProps) {
       {/* Main Content */}
       <main
         id="main-content"
-        className="flex min-h-0 min-w-0 flex-1 flex-col pb-20 lg:pb-0"
+        className="flex min-h-0 min-w-0 flex-1 flex-col pb-[calc(6.25rem+env(safe-area-inset-bottom,0px))] lg:pb-0"
         role="main"
         aria-label="Sayfa içeriği"
       >

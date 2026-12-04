@@ -10,18 +10,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const base = getSiteUrl();
   const lastModified = revisionDate('cozumler');
 
-  return allCozumlerSitemapPaths().map((path) => {
-    const isHub = path === '/cozumler';
-    const isIntentOnly = path.split('/').length === 3;
-    const priority = isHub ? 0.94 : isIntentOnly ? 0.93 : 0.91;
+  /** T6: niyet×ilçe noindex — sitemap’te yalnızca hub + niyet hub */
+  return allCozumlerSitemapPaths()
+    .filter((path) => path === '/cozumler' || path.split('/').filter(Boolean).length === 2)
+    .map((path) => {
+      const isHub = path === '/cozumler';
+      const priority = isHub ? 0.94 : 0.93;
 
-    return withHonestLastmod(
-      {
-        url: path === '/cozumler' ? `${base}/cozumler` : `${base}${path}`,
-        changeFrequency: 'weekly' as const,
-        priority,
-      },
-      lastModified
-    );
-  });
+      return withHonestLastmod(
+        {
+          url: path === '/cozumler' ? `${base}/cozumler` : `${base}${path}`,
+          changeFrequency: 'weekly' as const,
+          priority,
+        },
+        lastModified
+      );
+    });
 }

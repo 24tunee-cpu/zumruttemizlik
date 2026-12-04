@@ -218,14 +218,7 @@ export async function buildRootSchemaGraphJson(): Promise<string> {
     publisher: {
       '@id': `${base}/#organization`,
     },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${base}/ara?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
+    // T10: /ara noindex — SearchAction kaldırıldı (geçersiz sitelinks search hedefi)
   };
 
   return serializeSchemaGraph([organization, localBusiness, webSite]);

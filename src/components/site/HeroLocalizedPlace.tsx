@@ -1,9 +1,21 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+/**
+ * Hero konum kişiselleştirmesi — badge + yer etiketi.
+ * H1 sunucuda (Hero.tsx) kalır; burada yalnızca güncellenen adacıklar var (LCP).
+ */
+
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
 import { MapPin, Sparkles } from 'lucide-react';
 import { HERO_GEO_SSR_DEFAULT } from '@/config/istanbul-geo-points';
-import { SITE_CONTACT } from '@/config/site-contact';
 import {
   fallbackHeroPlace,
   resolveVisitorArea,
@@ -11,7 +23,7 @@ import {
 } from '@/lib/resolve-visitor-area';
 
 const CACHE_KEY = 'zvt-hero-place-v1';
-const CACHE_TTL_MS = 12 * 60 * 60 * 1000; // 12 saat
+const CACHE_TTL_MS = 12 * 60 * 60 * 1000;
 const GEO_TIMEOUT_MS = 4500;
 /** LCP sonrası — mobil ana iş parçacığını meşgul etmesin */
 const GEO_START_DELAY_MS = 1800;
@@ -20,6 +32,13 @@ type CachePayload = {
   exp: number;
   place: ResolvedHeroPlace;
 };
+
+type HeroPlaceContextValue = {
+  place: ResolvedHeroPlace;
+  resolved: boolean;
+};
+
+const HeroPlaceContext = createContext<HeroPlaceContextValue | null>(null);
 
 function readCache(): ResolvedHeroPlace | null {
   try {
@@ -59,44 +78,54 @@ function getPosition(): Promise<GeolocationPosition> {
   });
 }
 
-/**
- * Hero badge + H1 konum satırı — SSR SEO metni hemen görünür;
- * konum izni varsa ilçe/semt, yoksa / timeout’ta İstanbul geneli.
- */
-export function HeroLocalizedPlace() {
+function useHeroPlace(): HeroPlaceContextValue {
+  const ctx = useContext(HeroPlaceContext);
+  if (!ctx) {
+    return {
+      place: { ...HERO_GEO_SSR_DEFAULT, source: 'fallback' },
+      resolved: false,
+    };
+  }
+  return ctx;
+}
+
+export function HeroPlaceProvider({ children }: { children: ReactNode }) {
   const [place, setPlace] = useState<ResolvedHeroPlace>({
     ...HERO_GEO_SSR_DEFAULT,
     source: 'fallback',
   });
   const [resolved, setResolved] = useState(false);
 
+  const apply = useCallback((next: ResolvedHeroPlace) => {
+    setPlace(next);
+    setResolved(true);
+    if (next.source === 'geo' || next.source === 'fallback') {
+      writeCache(next);
+    }
+  }, []);
+
   useEffect(() => {
     let cancelled = false;
 
-    const apply = (next: ResolvedHeroPlace) => {
+    const safeApply = (next: ResolvedHeroPlace) => {
       if (cancelled) return;
-      setPlace(next);
-      setResolved(true);
-      if (next.source === 'geo' || next.source === 'fallback') {
-        writeCache(next);
-      }
+      apply(next);
     };
 
     const cached = readCache();
     if (cached) {
-      apply(cached);
+      safeApply(cached);
       return;
     }
 
     const run = async () => {
-      // İzin önceden reddedildiyse popup açmadan fallback
       try {
         if (navigator.permissions?.query) {
           const status = await navigator.permissions.query({
             name: 'geolocation' as PermissionName,
           });
           if (status.state === 'denied') {
-            apply(fallbackHeroPlace());
+            safeApply(fallbackHeroPlace());
             return;
           }
         }
@@ -106,10 +135,9 @@ export function HeroLocalizedPlace() {
 
       try {
         const pos = await getPosition();
-        const next = resolveVisitorArea(pos.coords.latitude, pos.coords.longitude);
-        apply(next);
+        safeApply(resolveVisitorArea(pos.coords.latitude, pos.coords.longitude));
       } catch {
-        apply(fallbackHeroPlace());
+        safeApply(fallbackHeroPlace());
       }
     };
 
@@ -118,7 +146,6 @@ export function HeroLocalizedPlace() {
       void run();
     };
 
-    // Idle veya kısa gecikme — mobil LCP/INP dostu
     let idleId: number | undefined;
     const timeoutId = window.setTimeout(start, GEO_START_DELAY_MS);
     if (typeof window.requestIdleCallback === 'function') {
@@ -133,37 +160,42 @@ export function HeroLocalizedPlace() {
       }
       window.clearTimeout(timeoutId);
     };
-  }, []);
+  }, [apply]);
+
+  const value = useMemo(() => ({ place, resolved }), [place, resolved]);
+
+  return <HeroPlaceContext.Provider value={value}>{children}</HeroPlaceContext.Provider>;
+}
+
+/** Konum badge — H1 dışında */
+export function HeroLocalizedBadge() {
+  const { place, resolved } = useHeroPlace();
 
   return (
-    <>
-      <div className="hero-enter inline-flex max-w-full items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-emerald-400 backdrop-blur-sm sm:px-4 sm:py-2">
-        {resolved && place.source !== 'fallback' ? (
-          <MapPin size={16} className="shrink-0" aria-hidden="true" />
-        ) : (
-          <Sparkles
-            size={16}
-            className="shrink-0 max-md:animate-none md:animate-spin md:[animation-duration:3s]"
-            aria-hidden="true"
-          />
-        )}
-        <span className="truncate text-xs font-medium sm:text-sm">{place.badge}</span>
-      </div>
-
-      <h1 className="hero-enter hero-enter-delay-1 mt-6 text-balance text-3xl font-bold leading-tight text-white sm:text-4xl md:text-5xl lg:text-6xl">
-        <span className="block text-[0.72em] font-semibold tracking-tight text-emerald-300/95 sm:text-[0.78em]">
-          {SITE_CONTACT.companyName}
-        </span>
-        <span className="mt-1 block transition-opacity duration-300">
-          <span>{place.label}</span>{' '}
-          <span className="bg-gradient-to-r from-emerald-400 to-emerald-500 bg-clip-text text-transparent">
-            temizlik
-          </span>{' '}
-          şirketi
-        </span>
-      </h1>
-    </>
+    <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-3 py-1.5 text-emerald-400 backdrop-blur-sm sm:px-4 sm:py-2">
+      {resolved && place.source !== 'fallback' ? (
+        <MapPin size={16} className="shrink-0" aria-hidden="true" />
+      ) : (
+        <Sparkles
+          size={16}
+          className="shrink-0 max-md:animate-none md:animate-spin md:[animation-duration:3s]"
+          aria-hidden="true"
+        />
+      )}
+      <span className="truncate text-xs font-medium sm:text-sm">{place.badge}</span>
+    </div>
   );
+}
+
+/** H1 içindeki yer adı — SSR varsayılanı ile hydrate */
+export function HeroPlaceLabel() {
+  const { place } = useHeroPlace();
+  return <span className="transition-opacity duration-300">{place.label}</span>;
+}
+
+/** Geriye uyumluluk — badge + (eski) birleşik kullanım yok; Hero sunucu H1 kullanır */
+export function HeroLocalizedPlace() {
+  return <HeroLocalizedBadge />;
 }
 
 export default HeroLocalizedPlace;

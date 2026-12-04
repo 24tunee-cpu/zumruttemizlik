@@ -47,6 +47,7 @@ import { clampMetaDescription, clampMetaTitle, stripMetaEmoji } from '@/lib/meta
 import { formatGoogleTrustLine } from '@/config/trust-signals';
 import { isStockImageUrl, pickServiceImage } from '@/lib/service-images';
 import { getCanonicalServiceCopy } from '@/lib/service-canonical-copy';
+import { sanitizeRichHtml } from '@/lib/sanitize-html';
 
 // ============================================
 // TYPES
@@ -632,7 +633,11 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <div className="prose prose-lg max-w-none dark:prose-invert prose-headings:text-slate-900 dark:prose-headings:text-white prose-p:text-slate-600 dark:prose-p:text-slate-300">
               {displayDescription ? (
                 displayDescription.includes('<') ? (
-                  <div dangerouslySetInnerHTML={{ __html: displayDescription }} />
+                  <div
+                    dangerouslySetInnerHTML={{
+                      __html: sanitizeRichHtml(displayDescription),
+                    }}
+                  />
                 ) : (
                   displayDescription
                     .split(/\n\n+/)

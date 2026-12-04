@@ -79,15 +79,31 @@ interface BlogSectionProps {
   initialPosts?: BlogPost[];
   /** Server tarafında hesaplanan geçerli sayfa (paginate için) */
   currentPage?: number;
+  /**
+   * true: initialPosts yalnızca bu sayfanın kartları — HTML’e tüm arşiv gömülmez.
+   * totalCount ile sayfalama üretilir.
+   */
+  serverPaginated?: boolean;
+  /** serverPaginated iken toplam yayın sayısı */
+  totalCount?: number;
+  /** Sayfalama linklerinde korunacak filtreler */
+  listQuery?: { tag?: string; q?: string };
   /** Ana sayfa: ilk yazı büyük kart, fiyat yazıları öncelikli */
   featuredLayout?: boolean;
   /** Tam sayfa hero varken sade başlık (badge gizle) */
   compactHeader?: boolean;
 }
 
-function blogListingPath(page: number): string {
-  if (page <= 1) return '/blog';
-  return `/blog?page=${page}`;
+function blogListingPath(
+  page: number,
+  listQuery?: { tag?: string; q?: string }
+): string {
+  const params = new URLSearchParams();
+  if (page > 1) params.set('page', String(page));
+  if (listQuery?.tag) params.set('tag', listQuery.tag);
+  if (listQuery?.q) params.set('q', listQuery.q);
+  const qs = params.toString();
+  return qs ? `/blog?${qs}` : '/blog';
 }
 
 /** BlogCard component props */
@@ -95,6 +111,8 @@ interface BlogCardProps {
   post: BlogPost;
   index: number;
   featured?: boolean;
+  /** İlk kart LCP adayı — yalnızca hub’da index 0 */
+  imagePriority?: boolean;
 }
 
 // ============================================
@@ -137,7 +155,7 @@ function BlogCardSkeleton({ index }: { index: number }) {
  * Blog Card Component
  * Individual blog post card with animations.
  */
-function BlogCard({ post, index, featured }: BlogCardProps) {
+function BlogCard({ post, index, featured, imagePriority = false }: BlogCardProps) {
   const shouldReduceMotion = useReducedMotion();
   const showPricingBadge = isPricingPost(post.slug);
 
@@ -167,6 +185,7 @@ function BlogCard({ post, index, featured }: BlogCardProps) {
                 src={post.coverImage}
                 alt={post.title}
                 fill
+                priority={imagePriority}
                 className="object-cover transition-transform duration-500 group-hover:scale-110"
                 sizes={featured ? '(max-width: 768px) 100vw, 66vw' : '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'}
               />
@@ -234,6 +253,9 @@ export function BlogSection({
   pageSize: pageSizeProp = 9,
   initialPosts,
   currentPage: currentPageProp,
+  serverPaginated = false,
+  totalCount,
+  listQuery,
   featuredLayout = false,
   compactHeader = false,
 }: BlogSectionProps) {
@@ -244,13 +266,19 @@ export function BlogSection({
   const shouldReduceMotion = useReducedMotion();
   const showViewAllLink = pathname !== '/blog';
 
-  const sortedPosts = useMemo(() => sortPostsByPriority(allPosts), [allPosts]);
+  const sortedPosts = useMemo(
+    () => (serverPaginated ? allPosts : sortPostsByPriority(allPosts)),
+    [allPosts, serverPaginated]
+  );
 
   const perPage = paginate ? pageSizeProp : limit;
   const totalPages = useMemo(() => {
     if (!paginate) return 1;
+    if (serverPaginated && typeof totalCount === 'number') {
+      return Math.max(1, Math.ceil(totalCount / perPage));
+    }
     return Math.max(1, Math.ceil(sortedPosts.length / perPage));
-  }, [sortedPosts.length, paginate, perPage]);
+  }, [sortedPosts.length, paginate, perPage, serverPaginated, totalCount]);
 
   const currentPage = useMemo(() => {
     if (!paginate) return 1;
@@ -259,11 +287,36 @@ export function BlogSection({
   }, [paginate, currentPageProp, totalPages]);
 
   const posts = useMemo(() => {
+    if (paginate && serverPaginated) {
+      return sortedPosts;
+    }
     if (paginate) {
       return sortedPosts.slice((currentPage - 1) * perPage, currentPage * perPage);
     }
     return sortedPosts.slice(0, limit);
-  }, [sortedPosts, paginate, currentPage, perPage, limit]);
+  }, [sortedPosts, paginate, serverPaginated, currentPage, perPage, limit]);
+
+  const totalLabelCount =
+    serverPaginated && typeof totalCount === 'number' ? totalCount : sortedPosts.length;
+
+  /** Çok sayfada tüm numaraları basma — mobil HTML + tap gürültüsü */
+  const pageNumbers = useMemo(() => {
+    if (totalPages <= 7) {
+      return Array.from({ length: totalPages }, (_, i) => i + 1);
+    }
+    const set = new Set<number>([1, totalPages, currentPage, currentPage - 1, currentPage + 1]);
+    if (currentPage <= 3) {
+      set.add(2);
+      set.add(3);
+      set.add(4);
+    }
+    if (currentPage >= totalPages - 2) {
+      set.add(totalPages - 1);
+      set.add(totalPages - 2);
+      set.add(totalPages - 3);
+    }
+    return [...set].filter((n) => n >= 1 && n <= totalPages).sort((a, b) => a - b);
+  }, [totalPages, currentPage]);
 
   useEffect(() => {
     if (!initialPosts) return;
@@ -336,7 +389,7 @@ export function BlogSection({
   // ============================================
   // EMPTY STATE (no posts at all)
   // ============================================
-  if (sortedPosts.length === 0) {
+  if (posts.length === 0 && totalLabelCount === 0) {
     return (
       <section
         className="relative flex-1 bg-slate-900 py-24"
@@ -419,6 +472,7 @@ export function BlogSection({
               post={post}
               index={index}
               featured={featuredLayout && index === 0}
+              imagePriority={index === 0}
             />
           ))}
         </div>
@@ -431,53 +485,63 @@ export function BlogSection({
             <div className="flex flex-wrap items-center justify-center gap-2">
               {currentPage > 1 ? (
                 <Link
-                  href={blogListingPath(currentPage - 1)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-emerald-500/50 hover:bg-slate-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  href={blogListingPath(currentPage - 1, listQuery)}
+                  className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-emerald-500/50 hover:bg-slate-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 >
                   <ChevronLeft className="h-4 w-4 shrink-0" aria-hidden />
                   Önceki
                 </Link>
               ) : (
-                <span className="inline-flex items-center gap-1 rounded-lg border border-slate-800 px-3 py-2 text-sm text-slate-600 select-none">
+                <span className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-slate-800 px-3 py-2 text-sm text-slate-600 select-none">
                   <ChevronLeft className="h-4 w-4" aria-hidden />
                   Önceki
                 </span>
               )}
 
               <div className="flex flex-wrap justify-center gap-1.5 px-2">
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => (
-                  <Link
-                    key={n}
-                    href={blogListingPath(n)}
-                    className={
-                      n === currentPage
-                        ? 'flex h-10 min-w-10 items-center justify-center rounded-lg bg-emerald-500 px-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25'
-                        : 'flex h-10 min-w-10 items-center justify-center rounded-lg border border-slate-600 bg-slate-800 px-3 text-sm font-medium text-slate-200 transition-colors hover:border-emerald-500/40 hover:bg-slate-700'
-                    }
-                    aria-current={n === currentPage ? 'page' : undefined}
-                  >
-                    {n}
-                  </Link>
-                ))}
+                {pageNumbers.map((n, idx) => {
+                  const prev = pageNumbers[idx - 1];
+                  const showEllipsis = prev !== undefined && n - prev > 1;
+                  return (
+                    <span key={n} className="contents">
+                      {showEllipsis ? (
+                        <span className="flex h-11 min-w-8 items-center justify-center text-slate-500" aria-hidden>
+                          …
+                        </span>
+                      ) : null}
+                      <Link
+                        href={blogListingPath(n, listQuery)}
+                        className={
+                          n === currentPage
+                            ? 'flex h-11 min-w-11 items-center justify-center rounded-lg bg-emerald-500 px-3 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25'
+                            : 'flex h-11 min-w-11 items-center justify-center rounded-lg border border-slate-600 bg-slate-800 px-3 text-sm font-medium text-slate-200 transition-colors hover:border-emerald-500/40 hover:bg-slate-700'
+                        }
+                        aria-current={n === currentPage ? 'page' : undefined}
+                      >
+                        {n}
+                      </Link>
+                    </span>
+                  );
+                })}
               </div>
 
               {currentPage < totalPages ? (
                 <Link
-                  href={blogListingPath(currentPage + 1)}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-emerald-500/50 hover:bg-slate-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  href={blogListingPath(currentPage + 1, listQuery)}
+                  className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-slate-600 bg-slate-800 px-3 py-2 text-sm font-medium text-slate-200 transition-colors hover:border-emerald-500/50 hover:bg-slate-700 hover:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 >
                   Sonraki
                   <ChevronRight className="h-4 w-4 shrink-0" aria-hidden />
                 </Link>
               ) : (
-                <span className="inline-flex items-center gap-1 rounded-lg border border-slate-800 px-3 py-2 text-sm text-slate-600 select-none">
+                <span className="inline-flex min-h-11 items-center gap-1 rounded-lg border border-slate-800 px-3 py-2 text-sm text-slate-600 select-none">
                   Sonraki
                   <ChevronRight className="h-4 w-4" aria-hidden />
                 </span>
               )}
             </div>
             <p className="text-center text-sm text-slate-400">
-              Sayfa {currentPage} / {totalPages} · Toplam {sortedPosts.length} yazı
+              Sayfa {currentPage} / {totalPages} · Toplam {totalLabelCount} yazı
             </p>
           </nav>
         )}

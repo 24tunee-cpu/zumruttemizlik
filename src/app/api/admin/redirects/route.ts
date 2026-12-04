@@ -1,10 +1,12 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
-import { requireAdminAuth, requireAdminOnly, sanitizeInput } from '@/lib/security';
+import { requireAdminAuth, requireAdminOnly } from '@/lib/security';
 import { writeAuditLog } from '@/lib/audit-log';
 import { invalidateRedirectCache } from '@/lib/redirect-resolve-cache';
 import { getToken } from 'next-auth/jwt';
 import { getNextAuthJwtSecret } from '@/lib/auth-secret';
+import { sanitizeRedirectToPath } from '@/lib/safe-redirect';
+import { isTrustedMutationOrigin } from '@/lib/csrf-origin';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,6 +28,9 @@ export async function GET(request: NextRequest) {
 export async function POST(request: NextRequest) {
   const err = await requireAdminOnly(request);
   if (err) return err;
+  if (!isTrustedMutationOrigin(request)) {
+    return NextResponse.json({ error: 'Origin reddedildi' }, { status: 403 });
+  }
   try {
     const body = (await request.json()) as {
       fromPath?: string;
@@ -38,7 +43,13 @@ export async function POST(request: NextRequest) {
     if (fromPath.length < 2 || toPathRaw.length < 1) {
       return NextResponse.json({ error: 'fromPath ve toPath gerekli' }, { status: 400 });
     }
-    const toPath = toPathRaw.startsWith('http') ? sanitizeInput(toPathRaw).slice(0, 2000) : normalizePath(toPathRaw);
+    const toPath = sanitizeRedirectToPath(toPathRaw);
+    if (!toPath) {
+      return NextResponse.json(
+        { error: 'toPath geçersiz — yalnızca site içi path veya allowlist host' },
+        { status: 400 }
+      );
+    }
     const row = await prisma.redirectRule.create({
       data: {
         fromPath,

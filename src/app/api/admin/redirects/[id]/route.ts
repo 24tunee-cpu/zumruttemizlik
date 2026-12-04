@@ -6,6 +6,7 @@ import { writeAuditLog } from '@/lib/audit-log';
 import { invalidateRedirectCache } from '@/lib/redirect-resolve-cache';
 import { getToken } from 'next-auth/jwt';
 import { getNextAuthJwtSecret } from '@/lib/auth-secret';
+import { sanitizeRedirectToPath } from '@/lib/safe-redirect';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,8 +32,14 @@ export async function PUT(request: NextRequest, { params }: Params) {
     const data: Prisma.RedirectRuleUpdateInput = {};
     if (body.fromPath !== undefined) data.fromPath = normalizePath(String(body.fromPath));
     if (body.toPath !== undefined) {
-      const raw = String(body.toPath).trim();
-      data.toPath = raw.startsWith('http') ? raw.slice(0, 2000) : normalizePath(raw);
+      const cleaned = sanitizeRedirectToPath(String(body.toPath));
+      if (!cleaned) {
+        return NextResponse.json(
+          { error: 'toPath geçersiz — yalnızca site içi path veya allowlist host' },
+          { status: 400 }
+        );
+      }
+      data.toPath = cleaned;
     }
     if (body.permanent !== undefined) data.permanent = Boolean(body.permanent);
     if (body.active !== undefined) data.active = Boolean(body.active);

@@ -312,7 +312,7 @@ export function HeroPriceCalculator({
                   min={1}
                   value={area}
                   onChange={(e) => setArea(Number(e.target.value))}
-                  className="w-14 bg-transparent text-right text-sm font-semibold text-white outline-none"
+                  className="w-14 min-h-11 bg-transparent text-right text-base font-semibold text-white outline-none"
                 />
                 <span className="text-xs text-slate-400">m²</span>
               </div>

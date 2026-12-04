@@ -189,7 +189,7 @@ export async function POST(request: NextRequest) {
 
     // Honeypot spam protection
     if (data.website || data.honeypot) {
-      console.warn('Honeypot triggered - potential spam bot', { ip, email: data.email });
+      console.warn('Honeypot triggered - potential spam bot', { ip });
       return NextResponse.json(
         { error: 'Spam tespit edildi' },
         { status: 400, headers }
@@ -274,7 +274,7 @@ export async function POST(request: NextRequest) {
       message: sanitizeInput(data.message),
     };
 
-    console.log('Creating new contact request', { email: sanitizedData.email, ip });
+    console.log('Creating new contact request', { ip });
 
     const newContact = await prisma.contactRequest.create({
       data: {
@@ -283,7 +283,7 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    console.log('Contact request created successfully', { id: newContact.id, email: sanitizedData.email });
+    console.log('Contact request created successfully', { id: newContact.id });
 
     return NextResponse.json(
       {

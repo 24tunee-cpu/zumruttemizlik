@@ -35,6 +35,17 @@ export function StickySeoCtaBar({
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  /** Mobilde CallBar ile çift alt chrome olmasın — Sticky görünürken tek bar */
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!visible) {
+      root.classList.remove('sticky-seo-cta-open');
+      return;
+    }
+    root.classList.add('sticky-seo-cta-open');
+    return () => root.classList.remove('sticky-seo-cta-open');
+  }, [visible]);
+
   const waDigits = (settings.whatsapp?.trim() || SITE_CONTACT.whatsappDigits).replace(/\D/g, '');
   const phoneDisplay = settings.phone?.trim() || SITE_CONTACT.phoneDisplay;
   const callHref = toTelHref(settings.phone?.trim() || SITE_CONTACT.phoneE164);
@@ -55,13 +66,12 @@ export function StickySeoCtaBar({
   if (!visible) return null;
 
   const mapsEnabled = showMapsCta;
-  const colCount = mapsEnabled ? (reviewHref ? 5 : 4) : 3;
-  const gridClass =
-    colCount >= 5
+  /** Mobil: tek satır WA/Ara/Keşif; Harita/Yorum sm+ — çift satır chrome şişmesin */
+  const gridClass = mapsEnabled
+    ? reviewHref
       ? 'grid-cols-3 sm:grid-cols-5'
-      : colCount === 4
-        ? 'grid-cols-2 sm:grid-cols-4'
-        : 'grid-cols-3';
+      : 'grid-cols-3 sm:grid-cols-4'
+    : 'grid-cols-3';
 
   return (
     <div
@@ -78,7 +88,7 @@ export function StickySeoCtaBar({
           target="_blank"
           rel="nofollow noopener noreferrer"
           data-source={`${sourcePrefix}-whatsapp`}
-          className="flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-xl bg-emerald-700 px-2 py-2 text-center text-xs font-semibold text-white transition-colors hover:bg-emerald-800 sm:flex-row sm:gap-1.5 sm:text-sm"
+          className="flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl bg-emerald-700 px-2 py-2 text-center text-xs font-semibold text-white transition-colors hover:bg-emerald-800 sm:flex-row sm:gap-1.5 sm:text-sm"
         >
           <MessageCircle className="h-4 w-4 shrink-0" aria-hidden />
           <span>WhatsApp</span>
@@ -86,7 +96,7 @@ export function StickySeoCtaBar({
         <a
           href={callHref}
           data-source={`${sourcePrefix}-call`}
-          className="flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-xl bg-amber-600 px-2 py-2 text-center text-xs font-semibold text-white transition-colors hover:bg-amber-500 sm:flex-row sm:gap-1.5 sm:text-sm"
+          className="flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl bg-amber-600 px-2 py-2 text-center text-xs font-semibold text-white transition-colors hover:bg-amber-500 sm:flex-row sm:gap-1.5 sm:text-sm"
           aria-label={`Ara: ${phoneDisplay}`}
         >
           <Phone className="h-4 w-4 shrink-0" aria-hidden />
@@ -95,7 +105,7 @@ export function StickySeoCtaBar({
         <Link
           href="/randevu"
           data-source={`${sourcePrefix}-kesif`}
-          className="flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-xl border border-emerald-500/50 bg-emerald-500/15 px-2 py-2 text-center text-xs font-semibold text-emerald-100 transition-colors hover:bg-emerald-500/25 sm:flex-row sm:gap-1.5 sm:text-sm"
+          className="flex min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl border border-emerald-500/50 bg-emerald-500/15 px-2 py-2 text-center text-xs font-semibold text-emerald-100 transition-colors hover:bg-emerald-500/25 sm:flex-row sm:gap-1.5 sm:text-sm"
         >
           <Calendar className="h-4 w-4 shrink-0" aria-hidden />
           <span>Keşif</span>
@@ -106,7 +116,7 @@ export function StickySeoCtaBar({
             target="_blank"
             rel="noopener noreferrer"
             data-source={`${sourcePrefix}-maps`}
-            className="flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-xl border border-slate-500/50 bg-slate-800/80 px-2 py-2 text-center text-xs font-semibold text-slate-100 transition-colors hover:bg-slate-700 sm:flex-row sm:gap-1.5 sm:text-sm"
+            className="hidden min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl border border-slate-500/50 bg-slate-800/80 px-2 py-2 text-center text-xs font-semibold text-slate-100 transition-colors hover:bg-slate-700 sm:flex sm:flex-row sm:gap-1.5 sm:text-sm"
           >
             <MapPin className="h-4 w-4 shrink-0" aria-hidden />
             <span>Harita</span>
@@ -118,7 +128,7 @@ export function StickySeoCtaBar({
             target="_blank"
             rel="nofollow noopener noreferrer"
             data-source={`${sourcePrefix}-review`}
-            className="flex min-h-[44px] flex-col items-center justify-center gap-0.5 rounded-xl border border-amber-500/40 bg-amber-500/15 px-2 py-2 text-center text-xs font-semibold text-amber-100 transition-colors hover:bg-amber-500/25 sm:flex-row sm:gap-1.5 sm:text-sm"
+            className="hidden min-h-11 flex-col items-center justify-center gap-0.5 rounded-xl border border-amber-500/40 bg-amber-500/15 px-2 py-2 text-center text-xs font-semibold text-amber-100 transition-colors hover:bg-amber-500/25 sm:flex sm:flex-row sm:gap-1.5 sm:text-sm"
           >
             <Star className="h-4 w-4 shrink-0" aria-hidden />
             <span>Yorum</span>

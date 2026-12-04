@@ -445,14 +445,26 @@ html {
 
 @media (max-width: 767px) {
 
+  /* LCP: opacity:0 animasyonu ilk boyamada H1/CTA’yı geciktirmesin */
   .hero-enter,
   .hero-enter-fade {
-    animation-duration: 0.35s;
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 
   .hero-icon-nudge,
   .hero-scroll-dot {
     animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter,
+  .hero-enter-fade {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -468,6 +480,13 @@ html {
 .form-field-focus {
   scroll-margin-top: 6rem;
   scroll-margin-bottom: 8rem;
+}
+
+/* Public site form controls — iOS focus zoom (≥16px) + comfortable tap */
+main input:not([type='checkbox']):not([type='radio']):not([type='hidden']):not([type='range']):not([type='file']),
+main select,
+main textarea {
+  font-size: max(1rem, 16px);
 }
 
 @supports (padding: env(safe-area-inset-bottom)) {

@@ -44,6 +44,7 @@ import {
 import { extractFaqsFromBlogHtml } from '@/lib/geo-passage';
 import { injectFeaturedSnippetIfMissing } from '@/lib/blog-snippet-enrich';
 import { sanitizeCustomerFacingHtml } from '@/lib/sanitize-customer-copy';
+import { sanitizeRichHtml } from '@/lib/sanitize-html';
 import {
   resolveBlogCanonicalUrl,
   isCannibalDuplicate,
@@ -58,11 +59,8 @@ import {
   addInternalLinksToContent,
   generateTopicClusterBreadcrumb
 } from '@/lib/topic-cluster-links';
-import { enhanceContent, calculateContentUpgradeScore } from '@/lib/content-upgrade';
-import {
-  MobileQuickActions,
-  MobileContactCard
-} from '@/lib/mobile-optimizations';
+import { enhanceContent } from '@/lib/content-upgrade';
+import { MobileContactCard } from '@/lib/mobile-optimizations';
 /** ISR: 24 saat — bkz. src/lib/isr-config.ts ISR_BLOG_POST_SEC */
 export const revalidate = 86400;
 
@@ -179,7 +177,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
         modifiedTime: post.updatedAt.toISOString(),
         authors: [post.author],
         tags: post.tags,
-        url: canonicalUrl(`/blog/${post.slug}`),
+        url: resolveBlogCanonicalUrl(post.slug),
         images: ogImage
           ? [{ url: ogImage, width: 1200, height: 630, alt: post.title }]
           : undefined,
@@ -348,7 +346,6 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   // Content upgrade (production'da aktif)
   let enhancedPostContent = post.content;
-  let contentUpgradeInfo: any = null;
 
   if (useTopicCluster) {
     try {
@@ -368,18 +365,15 @@ export default async function BlogPostPage({ params }: PageProps) {
       );
 
       enhancedPostContent = enhanced.content;
-      contentUpgradeInfo = {
-        wordCount: enhanced.wordCount,
-        addedSections: enhanced.addedSections,
-        upgradeScore: enhanced.upgradeScore
-      };
     } catch (error) {
       console.warn('Content upgrade failed:', error);
     }
   }
 
-  enhancedPostContent = sanitizeCustomerFacingHtml(
-    injectFeaturedSnippetIfMissing(post.slug, post.title, enhancedPostContent)
+  enhancedPostContent = sanitizeRichHtml(
+    sanitizeCustomerFacingHtml(
+      injectFeaturedSnippetIfMissing(post.slug, post.title, enhancedPostContent)
+    )
   );
 
   // Update view counter (fire and forget)
@@ -468,6 +462,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                     alt={post.title}
                     width={1200}
                     height={630}
+                    sizes="(max-width: 768px) 100vw, 896px"
                     className="h-full w-full object-cover"
                     priority
                   />
@@ -479,12 +474,13 @@ export default async function BlogPostPage({ params }: PageProps) {
           {/* Article Content */}
           <main className="flex-1 bg-slate-900">
             <article className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
-              {moneyBridge ? <BlogMoneyBridge bridge={moneyBridge} /> : null}
               <div
                 className={`${styles.body} max-w-none text-lg`}
                 dangerouslySetInnerHTML={{
                   __html: useTopicCluster && topicClusterLinks.length > 0
-                    ? addInternalLinksToContent(enhancedPostContent, topicClusterLinks)
+                    ? sanitizeRichHtml(
+                        addInternalLinksToContent(enhancedPostContent, topicClusterLinks)
+                      )
                     : enhancedPostContent
                 }}
               />
@@ -558,18 +554,12 @@ export default async function BlogPostPage({ params }: PageProps) {
                   ))}
                 </div>
 
-                {/* Mobile Quick Actions - Mobil kullanıcılar için */}
-                <MobileQuickActions
-                  phone={SITE_CONTACT.phoneDisplay}
-                  whatsappPhone={SITE_CONTACT.phoneDisplay}
-                  className="mt-6"
-                />
               </section>
 
               {/* Topic Cluster Links - Production'da aktif */}
               {useTopicCluster && topicClusterLinks.length > 0 && (
                 <section className="mt-10 rounded-xl border border-emerald-700/30 bg-emerald-900/20 p-5">
-                  <h2 className="text-lg font-semibold text-white">🔗 İlgili İçerikler</h2>
+                  <h2 className="text-lg font-semibold text-white">İlgili içerikler</h2>
                   <p className="mt-2 text-sm text-slate-300">
                     Bu konuyla ilgili diğer hizmetlerimiz ve yazılarımız:
                   </p>
@@ -581,11 +571,11 @@ export default async function BlogPostPage({ params }: PageProps) {
                         className="rounded-lg border border-emerald-600/30 bg-emerald-950/40 p-3 hover:border-emerald-500/50 hover:bg-emerald-950/60 transition-colors"
                       >
                         <div className="flex items-start gap-2">
-                          <span className="text-emerald-400 text-sm">
-                            {link.type === 'blog' && '📝'}
-                            {link.type === 'service' && '🛠️'}
-                            {link.type === 'district' && '📍'}
-                            {link.type === 'utility' && '⚡'}
+                          <span className="mt-0.5 text-xs font-semibold uppercase tracking-wide text-emerald-400" aria-hidden>
+                            {link.type === 'blog' && 'Blog'}
+                            {link.type === 'service' && 'Hizmet'}
+                            {link.type === 'district' && 'Bölge'}
+                            {link.type === 'utility' && 'Araç'}
                           </span>
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-medium text-white truncate">

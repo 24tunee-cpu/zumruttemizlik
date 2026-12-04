@@ -22,7 +22,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = buildIntentDistrictPage(slug, district);
   if (!page) return { title: 'Sayfa Bulunamadı' };
 
-  const canonical = canonicalUrl(`/cozumler/${slug}/${district}`);
+  /** T6: money canonical = /bolgeler/{district}/{service} — cozumler×ilçe destek URL */
+  const moneyPath = `/bolgeler/${district}/${page.intent.serviceSlug}`;
+  const canonical = canonicalUrl(moneyPath);
   const title = clampMetaTitle(page.metaTitle);
   const description = clampMetaDescription(page.metaDescription);
 
@@ -31,6 +33,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description,
     keywords: page.keywords,
     alternates: { canonical },
+    robots: {
+      index: false,
+      follow: true,
+      googleBot: { index: false, follow: true },
+    },
     openGraph: {
       title,
       description,

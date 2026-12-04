@@ -275,35 +275,33 @@ export async function POST(request: NextRequest) {
     if (existingSubscriber) {
       // If subscriber exists but is inactive, reactivate them
       if (!existingSubscriber.isActive) {
-        const updated = await prisma.subscriber.update({
+        await prisma.subscriber.update({
           where: { email },
           data: { isActive: true },
         });
-        console.log('Reactivated existing subscriber', { email, ip });
+        console.log('Reactivated existing subscriber', { ip });
         return NextResponse.json(
           {
             success: true,
             message: 'Aboneliğiniz yeniden aktif edildi!',
-            subscriber: updated,
           },
           { status: 200, headers }
         );
       }
 
       // Already subscribed and active
-      console.log('Duplicate subscription attempt', { email, ip });
+      console.log('Duplicate subscription attempt', { ip });
       return NextResponse.json(
         {
           success: true,
           message: 'Bu e-posta adresi zaten abone!',
-          subscriber: existingSubscriber,
         },
         { status: 200, headers }
       );
     }
 
     // Create new subscriber
-    const subscriber = await prisma.subscriber.create({
+    await prisma.subscriber.create({
       data: {
         email,
         name,
@@ -311,13 +309,12 @@ export async function POST(request: NextRequest) {
       },
     });
 
-    console.log('New subscriber created successfully', { email, ip });
+    console.log('New subscriber created successfully', { ip });
 
     return NextResponse.json(
       {
         success: true,
         message: 'Bülten aboneliğiniz başarıyla oluşturuldu!',
-        subscriber,
       },
       { status: 201, headers }
     );

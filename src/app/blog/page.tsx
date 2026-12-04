@@ -19,7 +19,7 @@ import { prisma } from '@/lib/prisma';
 import Link from 'next/link';
 import SiteLayout from '../site/layout';
 import { BlogPost, BlogSection } from '@/components/site/BlogSection';
-import { BookOpen, ArrowRight, Search, Calculator, Sparkles } from 'lucide-react';
+import { ArrowRight, Search, Calculator, Sparkles } from 'lucide-react';
 import { PremiumPageHero } from '@/components/site/PremiumPageHero';
 import { SeoPriorityStrip } from '@/components/site/SeoPriorityStrip';
 import { BlogSiloNav } from '@/components/site/BlogSiloNav';
@@ -179,6 +179,8 @@ const blogBreadcrumbSchema = {
 // LOADING FALLBACK
 // ============================================
 
+const EXCERPT_MAX = 180;
+
 function mapPosts(rows: Array<{
   id: string;
   title: string;
@@ -187,20 +189,25 @@ function mapPosts(rows: Array<{
   image: string | null;
   author: string;
   createdAt: Date;
-  category: string;
-  tags: string[];
+  category?: string | null;
+  tags?: string[];
 }>): BlogPost[] {
-  return rows.map((p) => ({
-    id: p.id,
-    title: p.title,
-    slug: p.slug,
-    excerpt: p.excerpt,
-    coverImage: p.image || undefined,
-    publishedAt: p.createdAt.toISOString(),
-    author: p.author,
-    category: p.category,
-    tags: p.tags,
-  }));
+  return rows.map((p) => {
+    const raw = (p.excerpt || '').trim();
+    const excerpt =
+      raw.length > EXCERPT_MAX ? `${raw.slice(0, EXCERPT_MAX - 1).trimEnd()}…` : raw;
+    return {
+      id: p.id,
+      title: p.title,
+      slug: p.slug,
+      excerpt,
+      coverImage: p.image || undefined,
+      publishedAt: p.createdAt.toISOString(),
+      author: p.author,
+      category: p.category || undefined,
+      tags: p.tags,
+    };
+  });
 }
 
 // ============================================
@@ -225,51 +232,57 @@ export default async function BlogPage({ searchParams }: PageProps) {
     ...(tag ? { tags: { has: tag } } : {}),
     ...(searchQuery
       ? {
-        OR: [
-          { title: { contains: searchQuery, mode: 'insensitive' as const } },
-          { excerpt: { contains: searchQuery, mode: 'insensitive' as const } },
-          { content: { contains: searchQuery, mode: 'insensitive' as const } },
-          { tags: { has: searchQuery } },
-        ],
-      }
+          /* content taranmaz — hub payload + DB maliyeti; title/excerpt/tags yeterli */
+          OR: [
+            { title: { contains: searchQuery, mode: 'insensitive' as const } },
+            { excerpt: { contains: searchQuery, mode: 'insensitive' as const } },
+            { tags: { has: searchQuery } },
+          ],
+        }
       : {}),
   };
 
-  const [postsRaw, allTagsRaw] = await Promise.all([
-    prisma.blogPost.findMany({
-      where,
-      orderBy: [{ createdAt: 'desc' }],
-      select: {
-        id: true,
-        title: true,
-        slug: true,
-        excerpt: true,
-        image: true,
-        author: true,
-        createdAt: true,
-        category: true,
-        tags: true,
-      },
-    }),
+  const [totalCount, allTagsRaw] = await Promise.all([
+    prisma.blogPost.count({ where }),
     prisma.blogPost.findMany({
       where: { published: true },
       select: { tags: true },
-      take: 250,
+      take: 80,
       orderBy: { createdAt: 'desc' },
     }),
   ]);
 
-  const posts = mapPosts(postsRaw);
   const topTags = [...new Set(allTagsRaw.flatMap((p) => p.tags).filter(Boolean))].slice(0, 12);
-  const totalPages = Math.max(1, Math.ceil(posts.length / PAGE_SIZE));
+  const totalPages = Math.max(1, Math.ceil(totalCount / PAGE_SIZE));
   const safeCurrentPage = Math.min(currentPage, totalPages);
-  const pageItems = posts.slice((safeCurrentPage - 1) * PAGE_SIZE, safeCurrentPage * PAGE_SIZE);
+
+  const postsRaw = await prisma.blogPost.findMany({
+    where,
+    orderBy: [{ createdAt: 'desc' }],
+    skip: (safeCurrentPage - 1) * PAGE_SIZE,
+    take: PAGE_SIZE,
+    select: {
+      id: true,
+      title: true,
+      slug: true,
+      excerpt: true,
+      image: true,
+      author: true,
+      createdAt: true,
+    },
+  });
+
+  const pageItems = mapPosts(postsRaw);
+  const listQuery = {
+    ...(tag ? { tag } : {}),
+    ...(searchQuery ? { q: searchQuery } : {}),
+  };
 
   const itemListSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     itemListOrder: 'https://schema.org/ItemListOrderDescending',
-    numberOfItems: posts.length,
+    numberOfItems: totalCount,
     itemListElement: pageItems.map((post, index) => ({
       '@type': 'ListItem',
       position: (safeCurrentPage - 1) * PAGE_SIZE + index + 1,
@@ -305,14 +318,14 @@ export default async function BlogPage({ searchParams }: PageProps) {
             <div className="flex flex-wrap items-center justify-center gap-3">
               <Link
                 href="/fiyat-hesaplama"
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:bg-emerald-600"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-emerald-500/25 transition hover:bg-emerald-600"
               >
                 <Calculator className="h-4 w-4" aria-hidden="true" />
                 Online Fiyat Hesapla
               </Link>
               <Link
                 href="/randevu"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-600 bg-slate-800 px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-emerald-500/50"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-slate-600 bg-slate-800 px-5 py-2.5 text-sm font-medium text-slate-200 transition hover:border-emerald-500/50"
               >
                 Ücretsiz Keşif
               </Link>
@@ -345,12 +358,12 @@ export default async function BlogPage({ searchParams }: PageProps) {
                   name="q"
                   defaultValue={searchQuery}
                   placeholder="Blog içinde ara (örn. zekeriyaköy fiyat, ofis temizliği)"
-                  className="w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-3 text-sm text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
+                  className="min-h-11 w-full rounded-xl border border-slate-700 bg-slate-800/80 px-4 py-3 text-base text-white placeholder:text-slate-500 focus:border-emerald-500 focus:outline-none"
                 />
                 {tag ? <input type="hidden" name="tag" value={tag} /> : null}
                 <button
                   type="submit"
-                  className="inline-flex shrink-0 items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-medium text-white transition hover:bg-emerald-600"
+                  className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-medium text-white transition hover:bg-emerald-600"
                 >
                   <Search className="h-4 w-4" aria-hidden="true" />
                   Ara
@@ -359,7 +372,7 @@ export default async function BlogPage({ searchParams }: PageProps) {
               <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-sm">
                 <Link
                   href="/blog"
-                  className={`rounded-full border px-3 py-1.5 transition ${
+                  className={`inline-flex min-h-11 items-center rounded-full border px-3 py-1.5 transition ${
                     !tag ? 'border-emerald-500/60 bg-emerald-500/10 text-emerald-300' : 'border-slate-700 text-slate-300 hover:border-slate-600'
                   }`}
                 >
@@ -370,7 +383,7 @@ export default async function BlogPage({ searchParams }: PageProps) {
                     key={t}
                     href={`/blog?tag=${encodeURIComponent(t)}`}
                     rel="nofollow"
-                    className={`rounded-full border px-3 py-1.5 transition ${
+                    className={`inline-flex min-h-11 items-center rounded-full border px-3 py-1.5 transition ${
                       tag === t ? 'border-emerald-500/60 bg-emerald-500/10 text-emerald-300' : 'border-slate-700 text-slate-300 hover:border-slate-600'
                     }`}
                   >
@@ -395,9 +408,12 @@ export default async function BlogPage({ searchParams }: PageProps) {
           <div className="flex min-h-0 flex-1 flex-col">
             <BlogSection
               paginate
+              serverPaginated
               pageSize={PAGE_SIZE}
-              initialPosts={posts}
+              initialPosts={pageItems}
               currentPage={safeCurrentPage}
+              totalCount={totalCount}
+              listQuery={listQuery}
               compactHeader
               title={tag ? `#${tag} etiketi` : searchQuery ? `"${searchQuery}" araması` : 'Tüm Yazılar'}
               description={

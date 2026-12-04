@@ -2,6 +2,7 @@
 
 import dynamic from 'next/dynamic';
 import { Suspense } from 'react';
+import type { BlogPost } from '@/components/site/BlogSection';
 
 const Testimonials = dynamic(
   () => import('@/components/site/Testimonials').then((mod) => mod.Testimonials),
@@ -14,7 +15,7 @@ const Testimonials = dynamic(
 const BlogSection = dynamic(
   () => import('@/components/site/BlogSection').then((mod) => mod.BlogSection),
   {
-    ssr: false,
+    ssr: true,
     loading: () => <div className="h-96 animate-pulse bg-slate-950" />,
   }
 );
@@ -48,8 +49,10 @@ function SectionLoading({ height = 'h-96' }: { height?: string }) {
 
 export default function DeferredHomeSections({
   initialTestimonials = [],
+  initialBlogPosts = [],
 }: {
   initialTestimonials?: HomeTestimonial[];
+  initialBlogPosts?: BlogPost[];
 }) {
   return (
     <>
@@ -61,6 +64,7 @@ export default function DeferredHomeSections({
         <BlogSection
           limit={3}
           featuredLayout
+          initialPosts={initialBlogPosts}
           title="Temizlik Rehberi & Fiyat Blogu"
           description="Zekeriyaköy, Sarıyer ve İstanbul geneli için 2026 fiyat rehberleri, temizlik ipuçları ve profesyonel hizmet önerileri."
         />

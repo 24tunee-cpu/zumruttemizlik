@@ -24,11 +24,26 @@ function hideForOneDay() {
   window.localStorage.setItem(POPUP_HIDE_UNTIL_KEY, String(Date.now() + HIDE_FOR_MS));
 }
 
+/** Çerez banner ile üst üste binmesin — onaylanana kadar popup bekle */
+function hasCookieConsentStored(): boolean {
+  if (typeof window === 'undefined') return false;
+  try {
+    for (let i = 0; i < window.localStorage.length; i += 1) {
+      const key = window.localStorage.key(i);
+      if (key?.startsWith('cookie-consent-v')) return true;
+    }
+  } catch {
+    return true;
+  }
+  return false;
+}
+
 export function MarketingPopup() {
   const pathname = usePathname();
   const { settings } = useSiteSettings();
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
+  const [cookieReady, setCookieReady] = useState(false);
 
   const isBlogDetail = useMemo(
     () => pathname.startsWith('/blog/') && pathname !== '/blog',
@@ -54,10 +69,17 @@ export function MarketingPopup() {
 
   useEffect(() => {
     setMounted(true);
+    if (hasCookieConsentStored()) {
+      setCookieReady(true);
+      return;
+    }
+    const onAccept = () => setCookieReady(true);
+    window.addEventListener('cookie-consent-accepted', onAccept);
+    return () => window.removeEventListener('cookie-consent-accepted', onAccept);
   }, []);
 
   useEffect(() => {
-    if (!mounted || isBlogDetail) return;
+    if (!mounted || !cookieReady || isBlogDetail) return;
     if (getHideUntil() > Date.now()) return;
 
     const isDesktop = window.matchMedia('(min-width: 1024px)').matches;
@@ -76,6 +98,7 @@ export function MarketingPopup() {
     let shown = false;
     const showPopup = () => {
       if (shown) return;
+      if (document.documentElement.classList.contains('cookie-consent-open')) return;
       shown = true;
       setOpen(true);
     };
@@ -99,20 +122,20 @@ export function MarketingPopup() {
       window.clearTimeout(timeout);
       window.removeEventListener('scroll', handleScroll);
     };
-  }, [mounted, isBlogDetail]);
+  }, [mounted, cookieReady, isBlogDetail]);
 
   if (!mounted || !open || isBlogDetail) return null;
 
   return (
     <div
-      className="fixed inset-x-4 bottom-[calc(6.75rem+env(safe-area-inset-bottom,0px))] z-[105] rounded-2xl border border-emerald-400/30 bg-slate-900/95 p-4 text-white shadow-2xl backdrop-blur md:inset-x-auto md:left-4 md:bottom-4 md:w-[24rem] lg:bottom-4"
+      className="fixed inset-x-4 bottom-[calc(6.75rem+env(safe-area-inset-bottom,0px))] z-[95] rounded-2xl border border-emerald-400/30 bg-slate-900/95 p-4 text-white shadow-2xl backdrop-blur md:inset-x-auto md:left-4 md:bottom-4 md:w-[24rem] lg:bottom-4 [:is(html.cookie-consent-open)_&]:hidden [:is(html.lead-assistant-open)_&]:hidden"
       role="complementary"
       aria-label="Hızlı fiyat teklifi"
     >
       <button
         type="button"
         onClick={closePopup}
-        className="absolute right-2 top-2 rounded-lg p-1.5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+        className="absolute right-2 top-2 inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg p-1.5 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
         aria-label="Popup kapat"
       >
         <X className="h-4 w-4" />
@@ -135,7 +158,7 @@ export function MarketingPopup() {
           href={telHref}
           data-source="marketing-popup-call"
           onClick={onPrimaryCta}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-700 px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-800"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-3 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-800"
           aria-label={`Hemen ara: ${phoneDisplay}`}
         >
           <Phone className="h-4 w-4" />
@@ -147,7 +170,7 @@ export function MarketingPopup() {
           rel="nofollow noopener noreferrer"
           data-source="marketing-popup-whatsapp"
           onClick={onPrimaryCta}
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-500 px-3 py-2.5 text-sm font-medium text-slate-100 transition-colors hover:bg-white/10"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-500 px-3 py-2.5 text-sm font-medium text-slate-100 transition-colors hover:bg-white/10"
           aria-label="WhatsApp ile yaz"
         >
           <MessageCircle className="h-4 w-4" />
@@ -158,7 +181,7 @@ export function MarketingPopup() {
       <Link
         href="/iletisim"
         onClick={onPrimaryCta}
-        className="mt-2 inline-flex w-full items-center justify-center rounded-xl bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-100"
+        className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-white px-3 py-2.5 text-sm font-semibold text-slate-900 transition-colors hover:bg-slate-100"
       >
         Hemen Fiyat Al
       </Link>
