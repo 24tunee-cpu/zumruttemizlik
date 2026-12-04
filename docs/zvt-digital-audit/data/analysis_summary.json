@@ -1,0 +1,482 @@
+{
+  "gsc_filter": "Web, Son 16 ay (Filtreler.csv)",
+  "query_rows": 598,
+  "page_rows": 726,
+  "chart_days": 147,
+  "chart_date_min": "2026-07-08",
+  "chart_date_max": "2026-12-01",
+  "totals_from_queries": {
+    "clicks": 24,
+    "impressions": 4738,
+    "note": "Satır toplamı GSC gizlilik/anonim nedeniyle panel toplamıyla eşit olmayabilir"
+  },
+  "totals_from_pages": {
+    "clicks": 263,
+    "impressions": 16638
+  },
+  "totals_from_chart": {
+    "clicks": 261,
+    "impressions": 13798
+  },
+  "last30_vs_prev30": {
+    "last30_clicks": 75,
+    "last30_imps": 5774,
+    "prev30_clicks": 73,
+    "prev30_imps": 3368
+  },
+  "by_page_type": {
+    "home": {
+      "clicks": 73,
+      "impressions": 2043,
+      "pages": 1
+    },
+    "fiyat": {
+      "clicks": 14,
+      "impressions": 806,
+      "pages": 2
+    },
+    "blog": {
+      "clicks": 121,
+      "impressions": 8485,
+      "pages": 572
+    },
+    "diger": {
+      "clicks": 17,
+      "impressions": 748,
+      "pages": 8
+    },
+    "bolge": {
+      "clicks": 18,
+      "impressions": 1908,
+      "pages": 68
+    },
+    "geo-sss": {
+      "clicks": 7,
+      "impressions": 305,
+      "pages": 30
+    },
+    "donusum": {
+      "clicks": 4,
+      "impressions": 504,
+      "pages": 2
+    },
+    "hizmet": {
+      "clicks": 6,
+      "impressions": 1480,
+      "pages": 8
+    },
+    "cozum": {
+      "clicks": 3,
+      "impressions": 331,
+      "pages": 30
+    },
+    "sss": {
+      "clicks": 0,
+      "impressions": 28,
+      "pages": 5
+    }
+  },
+  "offtopic_queries": {
+    "count": 102,
+    "clicks": 2,
+    "impressions": 924
+  },
+  "money_queries": {
+    "count": 262,
+    "clicks": 15,
+    "impressions": 2840
+  },
+  "local_queries": {
+    "count": 77,
+    "clicks": 9,
+    "impressions": 1158
+  },
+  "brand_queries": {
+    "count": 12,
+    "clicks": 1,
+    "impressions": 29
+  },
+  "offtopic_pages": {
+    "count": 81,
+    "clicks": 27,
+    "impressions": 2785
+  },
+  "top_ctr_gap_pages": [
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/insaat-sonrasi-temizlik-fiyatlari-2026",
+      "path": "/blog/insaat-sonrasi-temizlik-fiyatlari-2026",
+      "clicks": 8,
+      "impressions": 1117,
+      "ctr_pct": 0.72,
+      "position": 7.81,
+      "type": "blog",
+      "offtopic": 0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/istanbul-sinema-bilet-fiyat-neden-artiyor-2026",
+      "path": "/blog/istanbul-sinema-bilet-fiyat-neden-artiyor-2026",
+      "clicks": 1,
+      "impressions": 588,
+      "ctr_pct": 0.17,
+      "position": 9.66,
+      "type": "blog",
+      "offtopic": 1
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/ofis-temizligi-fiyatlari-2026-istanbul",
+      "path": "/blog/ofis-temizligi-fiyatlari-2026-istanbul",
+      "clicks": 5,
+      "impressions": 584,
+      "ctr_pct": 0.86,
+      "position": 6.93,
+      "type": "blog",
+      "offtopic": 0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hakkimizda",
+      "path": "/hakkimizda",
+      "clicks": 9,
+      "impressions": 498,
+      "ctr_pct": 1.81,
+      "position": 5.92,
+      "type": "diger",
+      "offtopic": 0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/iletisim",
+      "path": "/iletisim",
+      "clicks": 2,
+      "impressions": 432,
+      "ctr_pct": 0.46,
+      "position": 9.1,
+      "type": "donusum",
+      "offtopic": 0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler",
+      "path": "/hizmetler",
+      "clicks": 1,
+      "impressions": 392,
+      "ctr_pct": 0.26,
+      "position": 10.9,
+      "type": "hizmet",
+      "offtopic": 0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/fiyatlar",
+      "path": "/fiyatlar",
+      "clicks": 3,
+      "impressions": 299,
+      "ctr_pct": 1,
+      "position": 15.68,
+      "type": "fiyat",
+      "offtopic": 0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/cam-temizligi-fiyatlari-2026-istanbul",
+      "path": "/blog/cam-temizligi-fiyatlari-2026-istanbul",
+      "clicks": 3,
+      "impressions": 293,
+      "ctr_pct": 1.02,
+      "position": 6.9,
+      "type": "blog",
+      "offtopic": 0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler/ev-temizligi",
+      "path": "/hizmetler/ev-temizligi",
+      "clicks": 2,
+      "impressions": 254,
+      "ctr_pct": 0.79,
+      "position": 7.12,
+      "type": "hizmet",
+      "offtopic": 0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/istanbul-dogalgaz-faturasi-ne-zaman-2026",
+      "path": "/blog/istanbul-dogalgaz-faturasi-ne-zaman-2026",
+      "clicks": 1,
+      "impressions": 236,
+      "ctr_pct": 0.42,
+      "position": 8.45,
+      "type": "blog",
+      "offtopic": 1
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/zekeriyakoy",
+      "path": "/bolgeler/sariyer/zekeriyakoy",
+      "clicks": 3,
+      "impressions": 165,
+      "ctr_pct": 1.82,
+      "position": 14.27,
+      "type": "bolge",
+      "offtopic": 0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/istanbul-temizlik-fiyatlari-online-hesaplama-2026",
+      "path": "/blog/istanbul-temizlik-fiyatlari-online-hesaplama-2026",
+      "clicks": 2,
+      "impressions": 137,
+      "ctr_pct": 1.46,
+      "position": 8.78,
+      "type": "blog",
+      "offtopic": 0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/kasim-indirimleri-2026-en-cok-dusen-urunler",
+      "path": "/blog/kasim-indirimleri-2026-en-cok-dusen-urunler",
+      "clicks": 2,
+      "impressions": 136,
+      "ctr_pct": 1.47,
+      "position": 7.6,
+      "type": "blog",
+      "offtopic": 1
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/otopark-ucretleri-avm-2026-istanbul",
+      "path": "/blog/otopark-ucretleri-avm-2026-istanbul",
+      "clicks": 1,
+      "impressions": 134,
+      "ctr_pct": 0.75,
+      "position": 9.03,
+      "type": "blog",
+      "offtopic": 1
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/istanbul-vergi-dairesi-islemleri-2026",
+      "path": "/blog/istanbul-vergi-dairesi-islemleri-2026",
+      "clicks": 0,
+      "impressions": 125,
+      "ctr_pct": 0,
+      "position": 10.75,
+      "type": "blog",
+      "offtopic": 1
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/kis-lastigi-zorunlulugu-2026-istanbul",
+      "path": "/blog/kis-lastigi-zorunlulugu-2026-istanbul",
+      "clicks": 0,
+      "impressions": 123,
+      "ctr_pct": 0,
+      "position": 8.33,
+      "type": "blog",
+      "offtopic": 0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler",
+      "path": "/bolgeler",
+      "clicks": 2,
+      "impressions": 118,
+      "ctr_pct": 1.69,
+      "position": 16.25,
+      "type": "bolge",
+      "offtopic": 0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/istanbul-emlak-vergisi-artisi-gercek-mi-2026",
+      "path": "/blog/istanbul-emlak-vergisi-artisi-gercek-mi-2026",
+      "clicks": 1,
+      "impressions": 101,
+      "ctr_pct": 0.99,
+      "position": 7.72,
+      "type": "blog",
+      "offtopic": 1
+    }
+  ],
+  "top_money_zero_click_queries": [
+    {
+      "query": "dış cephe temizliği",
+      "clicks": 1,
+      "impressions": 295,
+      "ctr_pct": 0.34,
+      "position": 27.04,
+      "class": "ticari|hizmet"
+    },
+    {
+      "query": "maslak temizlik şirketi",
+      "clicks": 0,
+      "impressions": 149,
+      "ctr_pct": 0,
+      "position": 24.96,
+      "class": "ticari|yerel|hizmet"
+    },
+    {
+      "query": "zekeriyaköy temizlik şirketi",
+      "clicks": 0,
+      "impressions": 130,
+      "ctr_pct": 0,
+      "position": 41.22,
+      "class": "ticari|yerel|hizmet"
+    },
+    {
+      "query": "kaba inşaat temizliği fiyatları 2026",
+      "clicks": 1,
+      "impressions": 82,
+      "ctr_pct": 1.22,
+      "position": 9.7,
+      "class": "ticari|hizmet"
+    },
+    {
+      "query": "maslak temizlik firmaları",
+      "clicks": 0,
+      "impressions": 82,
+      "ctr_pct": 0,
+      "position": 52.24,
+      "class": "ticari|yerel|hizmet"
+    },
+    {
+      "query": "plaza temizliği",
+      "clicks": 0,
+      "impressions": 82,
+      "ctr_pct": 0,
+      "position": 64.68,
+      "class": "ticari|hizmet"
+    },
+    {
+      "query": "temizlik şirketi mil",
+      "clicks": 0,
+      "impressions": 73,
+      "ctr_pct": 0,
+      "position": 122.29,
+      "class": "ticari|hizmet"
+    },
+    {
+      "query": "sarıyer cam temizliği",
+      "clicks": 0,
+      "impressions": 69,
+      "ctr_pct": 0,
+      "position": 12.71,
+      "class": "ticari|yerel|hizmet"
+    },
+    {
+      "query": "istanbul dış cephe temizliği",
+      "clicks": 0,
+      "impressions": 67,
+      "ctr_pct": 0,
+      "position": 88.91,
+      "class": "ticari|hizmet"
+    },
+    {
+      "query": "sarıyer koltuk yıkama",
+      "clicks": 0,
+      "impressions": 62,
+      "ctr_pct": 0,
+      "position": 46.24,
+      "class": "ticari|yerel|hizmet"
+    },
+    {
+      "query": "ofis temizlik ücreti",
+      "clicks": 0,
+      "impressions": 52,
+      "ctr_pct": 0,
+      "position": 7.15,
+      "class": "ticari|hizmet"
+    },
+    {
+      "query": "bahçelievler cam temizliği",
+      "clicks": 0,
+      "impressions": 50,
+      "ctr_pct": 0,
+      "position": 17.28,
+      "class": "ticari|hizmet"
+    },
+    {
+      "query": "sarıyer temizlik şirketi",
+      "clicks": 1,
+      "impressions": 43,
+      "ctr_pct": 2.33,
+      "position": 30.23,
+      "class": "ticari|yerel|hizmet"
+    },
+    {
+      "query": "ataşehir dış cephe temizliği",
+      "clicks": 0,
+      "impressions": 42,
+      "ctr_pct": 0,
+      "position": 77,
+      "class": "ticari|yerel|hizmet"
+    },
+    {
+      "query": "inşaat sonrası temizlik fiyatları 2026",
+      "clicks": 0,
+      "impressions": 40,
+      "ctr_pct": 0,
+      "position": 9.68,
+      "class": "ticari|hizmet"
+    }
+  ],
+  "top_local_zero_click": [
+    {
+      "query": "maslak temizlik şirketi",
+      "clicks": 0,
+      "impressions": 149,
+      "ctr_pct": 0,
+      "position": 24.96,
+      "class": "ticari|yerel|hizmet"
+    },
+    {
+      "query": "zekeriyaköy temizlik şirketi",
+      "clicks": 0,
+      "impressions": 130,
+      "ctr_pct": 0,
+      "position": 41.22,
+      "class": "ticari|yerel|hizmet"
+    },
+    {
+      "query": "maslak temizlik firmaları",
+      "clicks": 0,
+      "impressions": 82,
+      "ctr_pct": 0,
+      "position": 52.24,
+      "class": "ticari|yerel|hizmet"
+    },
+    {
+      "query": "sarıyer cam temizliği",
+      "clicks": 0,
+      "impressions": 69,
+      "ctr_pct": 0,
+      "position": 12.71,
+      "class": "ticari|yerel|hizmet"
+    },
+    {
+      "query": "sarıyer koltuk yıkama",
+      "clicks": 0,
+      "impressions": 62,
+      "ctr_pct": 0,
+      "position": 46.24,
+      "class": "ticari|yerel|hizmet"
+    },
+    {
+      "query": "sarıyer temizlikçi",
+      "clicks": 0,
+      "impressions": 47,
+      "ctr_pct": 0,
+      "position": 37.89,
+      "class": "yerel|hizmet"
+    },
+    {
+      "query": "sarıyer temizlik şirketi",
+      "clicks": 1,
+      "impressions": 43,
+      "ctr_pct": 2.33,
+      "position": 30.23,
+      "class": "ticari|yerel|hizmet"
+    },
+    {
+      "query": "ataşehir dış cephe temizliği",
+      "clicks": 0,
+      "impressions": 42,
+      "ctr_pct": 0,
+      "position": 77,
+      "class": "ticari|yerel|hizmet"
+    },
+    {
+      "query": "sarıyer temizlik",
+      "clicks": 1,
+      "impressions": 40,
+      "ctr_pct": 2.5,
+      "position": 6.62,
+      "class": "yerel|hizmet"
+    }
+  ]
+}

@@ -1,0 +1,1086 @@
+{
+  "source": "gsc/*.csv local export (date range unknown — treat as latest available dump)",
+  "totals": {
+    "page_rows": 633,
+    "query_rows": 507,
+    "clicks": 241.0,
+    "impressions": 14027.0,
+    "site_ctr_pct": 1.72
+  },
+  "by_kind": {
+    "blog": {
+      "clicks": 109.0,
+      "imps": 6689.0,
+      "urls": 483,
+      "ctr_pct": 1.63,
+      "click_share_pct": 45.23
+    },
+    "home": {
+      "clicks": 67.0,
+      "imps": 1805.0,
+      "urls": 1,
+      "ctr_pct": 3.71,
+      "click_share_pct": 27.8
+    },
+    "bolge": {
+      "clicks": 18.0,
+      "imps": 1755.0,
+      "urls": 66,
+      "ctr_pct": 1.03,
+      "click_share_pct": 7.47
+    },
+    "conversion": {
+      "clicks": 17.0,
+      "imps": 1176.0,
+      "urls": 4,
+      "ctr_pct": 1.45,
+      "click_share_pct": 7.05
+    },
+    "other": {
+      "clicks": 16.0,
+      "imps": 685.0,
+      "urls": 13,
+      "ctr_pct": 2.34,
+      "click_share_pct": 6.64
+    },
+    "hizmet": {
+      "clicks": 6.0,
+      "imps": 1335.0,
+      "urls": 8,
+      "ctr_pct": 0.45,
+      "click_share_pct": 2.49
+    },
+    "geo-sss": {
+      "clicks": 5.0,
+      "imps": 272.0,
+      "urls": 28,
+      "ctr_pct": 1.84,
+      "click_share_pct": 2.07
+    },
+    "cozum": {
+      "clicks": 3.0,
+      "imps": 310.0,
+      "urls": 30,
+      "ctr_pct": 0.97,
+      "click_share_pct": 1.24
+    }
+  },
+  "brand_vs_nonbrand": {
+    "brand": {
+      "clicks": 0.0,
+      "imps": 26.0,
+      "n": 12
+    },
+    "nonbrand": {
+      "clicks": 17.0,
+      "imps": 3780.0,
+      "n": 495,
+      "ctr_pct": 0.45
+    }
+  },
+  "blog_click_share_pct": 45.23,
+  "query_position_buckets": {
+    "1-3": 66,
+    "4-10": 135,
+    "11-20": 89,
+    "21+": 217
+  },
+  "top_pages_by_clicks": [
+    {
+      "url": "https://www.zumrutvaditemizlik.com/",
+      "path": "/",
+      "kind": "home",
+      "clicks": 67.0,
+      "imps": 1805.0,
+      "pos": 3.56,
+      "ctr": 3.71191135734072
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/istanbuldaki-siddetli-yagmur-ve-sel-sonrasi-evlerde-su-hasari-temizlik-icin-acil-yapilmasi-gerekenler",
+      "path": "/blog/istanbuldaki-siddetli-yagmur-ve-sel-sonrasi-evlerde-su-hasari-temizlik-icin-acil-yapilmasi-gerekenler",
+      "kind": "blog",
+      "clicks": 11.0,
+      "imps": 383.0,
+      "pos": 8.16,
+      "ctr": 2.8720626631853787
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/fiyat-hesaplama",
+      "path": "/fiyat-hesaplama",
+      "kind": "conversion",
+      "clicks": 10.0,
+      "imps": 446.0,
+      "pos": 16.88,
+      "ctr": 2.242152466367713
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hakkimizda",
+      "path": "/hakkimizda",
+      "kind": "other",
+      "clicks": 9.0,
+      "imps": 449.0,
+      "pos": 5.83,
+      "ctr": 2.0044543429844097
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/insaat-sonrasi-temizlik-fiyatlari-2026",
+      "path": "/blog/insaat-sonrasi-temizlik-fiyatlari-2026",
+      "kind": "blog",
+      "clicks": 8.0,
+      "imps": 1027.0,
+      "pos": 7.71,
+      "ctr": 0.7789678675754625
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/ofis-temizligi-fiyatlari-2026-istanbul",
+      "path": "/blog/ofis-temizligi-fiyatlari-2026-istanbul",
+      "kind": "blog",
+      "clicks": 5.0,
+      "imps": 527.0,
+      "pos": 6.85,
+      "ctr": 0.9487666034155597
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/goztepe-ev-temizligi-fiyatlari-2026",
+      "path": "/blog/goztepe-ev-temizligi-fiyatlari-2026",
+      "kind": "blog",
+      "clicks": 5.0,
+      "imps": 32.0,
+      "pos": 7.72,
+      "ctr": 15.625
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/zekeriyakoy-temizlik-fiyatlari-2026",
+      "path": "/blog/zekeriyakoy-temizlik-fiyatlari-2026",
+      "kind": "blog",
+      "clicks": 4.0,
+      "imps": 53.0,
+      "pos": 8.26,
+      "ctr": 7.547169811320755
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/cam-temizligi-fiyatlari-2026-istanbul",
+      "path": "/blog/cam-temizligi-fiyatlari-2026-istanbul",
+      "kind": "blog",
+      "clicks": 3.0,
+      "imps": 273.0,
+      "pos": 6.94,
+      "ctr": 1.098901098901099
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/fiyatlar",
+      "path": "/fiyatlar",
+      "kind": "conversion",
+      "clicks": 3.0,
+      "imps": 251.0,
+      "pos": 15.44,
+      "ctr": 1.1952191235059761
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/zekeriyakoy",
+      "path": "/bolgeler/sariyer/zekeriyakoy",
+      "kind": "bolge",
+      "clicks": 3.0,
+      "imps": 151.0,
+      "pos": 14.14,
+      "ctr": 1.9867549668874174
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/referanslar",
+      "path": "/referanslar",
+      "kind": "other",
+      "clicks": 3.0,
+      "imps": 113.0,
+      "pos": 7.81,
+      "ctr": 2.6548672566371683
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/dis-cephe-temizligi-fiyatlari-2026",
+      "path": "/blog/dis-cephe-temizligi-fiyatlari-2026",
+      "kind": "blog",
+      "clicks": 3.0,
+      "imps": 97.0,
+      "pos": 10.15,
+      "ctr": 3.0927835051546393
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/istanbul-kira-fiyatlari-dusuyor-mu-son-durum-2026",
+      "path": "/blog/istanbul-kira-fiyatlari-dusuyor-mu-son-durum-2026",
+      "kind": "blog",
+      "clicks": 3.0,
+      "imps": 82.0,
+      "pos": 7.7,
+      "ctr": 3.6585365853658534
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/tarabya",
+      "path": "/bolgeler/sariyer/tarabya",
+      "kind": "bolge",
+      "clicks": 3.0,
+      "imps": 40.0,
+      "pos": 19.55,
+      "ctr": 7.5
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/istanbul-komsuluk-iliskileri-rehberi-2026",
+      "path": "/blog/istanbul-komsuluk-iliskileri-rehberi-2026",
+      "kind": "blog",
+      "clicks": 3.0,
+      "imps": 9.0,
+      "pos": 6.56,
+      "ctr": 33.33333333333333
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/iletisim",
+      "path": "/iletisim",
+      "kind": "conversion",
+      "clicks": 2.0,
+      "imps": 411.0,
+      "pos": 9.09,
+      "ctr": 0.48661800486618007
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler/ev-temizligi",
+      "path": "/hizmetler/ev-temizligi",
+      "kind": "hizmet",
+      "clicks": 2.0,
+      "imps": 200.0,
+      "pos": 7.22,
+      "ctr": 1.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/kasim-indirimleri-2026-en-cok-dusen-urunler",
+      "path": "/blog/kasim-indirimleri-2026-en-cok-dusen-urunler",
+      "kind": "blog",
+      "clicks": 2.0,
+      "imps": 131.0,
+      "pos": 7.64,
+      "ctr": 1.5267175572519083
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/istanbul-temizlik-fiyatlari-online-hesaplama-2026",
+      "path": "/blog/istanbul-temizlik-fiyatlari-online-hesaplama-2026",
+      "kind": "blog",
+      "clicks": 2.0,
+      "imps": 128.0,
+      "pos": 9.02,
+      "ctr": 1.5625
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler",
+      "path": "/bolgeler",
+      "kind": "bolge",
+      "clicks": 2.0,
+      "imps": 96.0,
+      "pos": 18.24,
+      "ctr": 2.083333333333333
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/randevu",
+      "path": "/randevu",
+      "kind": "conversion",
+      "clicks": 2.0,
+      "imps": 68.0,
+      "pos": 25.34,
+      "ctr": 2.941176470588235
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/harita-ve-yorumlar",
+      "path": "/harita-ve-yorumlar",
+      "kind": "other",
+      "clicks": 2.0,
+      "imps": 61.0,
+      "pos": 8.33,
+      "ctr": 3.278688524590164
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/kartal-ev-temizligi-fiyatlari-2026",
+      "path": "/blog/kartal-ev-temizligi-fiyatlari-2026",
+      "kind": "blog",
+      "clicks": 2.0,
+      "imps": 48.0,
+      "pos": 9.42,
+      "ctr": 4.166666666666666
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/geo-sss/pendik-ev-temizligi-fiyati-2026",
+      "path": "/geo-sss/pendik-ev-temizligi-fiyati-2026",
+      "kind": "geo-sss",
+      "clicks": 2.0,
+      "imps": 26.0,
+      "pos": 11.88,
+      "ctr": 7.6923076923076925
+    }
+  ],
+  "top_impressions_low_ctr_pages": [
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/insaat-sonrasi-temizlik-fiyatlari-2026",
+      "path": "/blog/insaat-sonrasi-temizlik-fiyatlari-2026",
+      "kind": "blog",
+      "clicks": 8.0,
+      "imps": 1027.0,
+      "pos": 7.71,
+      "ctr": 0.7789678675754625
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/ofis-temizligi-fiyatlari-2026-istanbul",
+      "path": "/blog/ofis-temizligi-fiyatlari-2026-istanbul",
+      "kind": "blog",
+      "clicks": 5.0,
+      "imps": 527.0,
+      "pos": 6.85,
+      "ctr": 0.9487666034155597
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler/dis-cephe-temizligi",
+      "path": "/hizmetler/dis-cephe-temizligi",
+      "kind": "hizmet",
+      "clicks": 1.0,
+      "imps": 492.0,
+      "pos": 48.43,
+      "ctr": 0.20325203252032523
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hakkimizda",
+      "path": "/hakkimizda",
+      "kind": "other",
+      "clicks": 9.0,
+      "imps": 449.0,
+      "pos": 5.83,
+      "ctr": 2.0044543429844097
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/fiyat-hesaplama",
+      "path": "/fiyat-hesaplama",
+      "kind": "conversion",
+      "clicks": 10.0,
+      "imps": 446.0,
+      "pos": 16.88,
+      "ctr": 2.242152466367713
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/iletisim",
+      "path": "/iletisim",
+      "kind": "conversion",
+      "clicks": 2.0,
+      "imps": 411.0,
+      "pos": 9.09,
+      "ctr": 0.48661800486618007
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/istanbuldaki-siddetli-yagmur-ve-sel-sonrasi-evlerde-su-hasari-temizlik-icin-acil-yapilmasi-gerekenler",
+      "path": "/blog/istanbuldaki-siddetli-yagmur-ve-sel-sonrasi-evlerde-su-hasari-temizlik-icin-acil-yapilmasi-gerekenler",
+      "kind": "blog",
+      "clicks": 11.0,
+      "imps": 383.0,
+      "pos": 8.16,
+      "ctr": 2.8720626631853787
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler",
+      "path": "/hizmetler",
+      "kind": "hizmet",
+      "clicks": 1.0,
+      "imps": 360.0,
+      "pos": 11.61,
+      "ctr": 0.2777777777777778
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/maslak",
+      "path": "/bolgeler/sariyer/maslak",
+      "kind": "bolge",
+      "clicks": 1.0,
+      "imps": 274.0,
+      "pos": 31.99,
+      "ctr": 0.36496350364963503
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/cam-temizligi-fiyatlari-2026-istanbul",
+      "path": "/blog/cam-temizligi-fiyatlari-2026-istanbul",
+      "kind": "blog",
+      "clicks": 3.0,
+      "imps": 273.0,
+      "pos": 6.94,
+      "ctr": 1.098901098901099
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/istanbul-sinema-bilet-fiyat-neden-artiyor-2026",
+      "path": "/blog/istanbul-sinema-bilet-fiyat-neden-artiyor-2026",
+      "kind": "blog",
+      "clicks": 1.0,
+      "imps": 253.0,
+      "pos": 8.88,
+      "ctr": 0.3952569169960474
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/fiyatlar",
+      "path": "/fiyatlar",
+      "kind": "conversion",
+      "clicks": 3.0,
+      "imps": 251.0,
+      "pos": 15.44,
+      "ctr": 1.1952191235059761
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer",
+      "path": "/bolgeler/sariyer",
+      "kind": "bolge",
+      "clicks": 1.0,
+      "imps": 226.0,
+      "pos": 40.93,
+      "ctr": 0.4424778761061947
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler/ev-temizligi",
+      "path": "/hizmetler/ev-temizligi",
+      "kind": "hizmet",
+      "clicks": 2.0,
+      "imps": 200.0,
+      "pos": 7.22,
+      "ctr": 1.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/zekeriyakoy",
+      "path": "/bolgeler/sariyer/zekeriyakoy",
+      "kind": "bolge",
+      "clicks": 3.0,
+      "imps": 151.0,
+      "pos": 14.14,
+      "ctr": 1.9867549668874174
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/istanbul-dogalgaz-faturasi-ne-zaman-2026",
+      "path": "/blog/istanbul-dogalgaz-faturasi-ne-zaman-2026",
+      "kind": "blog",
+      "clicks": 0.0,
+      "imps": 141.0,
+      "pos": 8.48,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler/cam-temizligi",
+      "path": "/hizmetler/cam-temizligi",
+      "kind": "hizmet",
+      "clicks": 0.0,
+      "imps": 132.0,
+      "pos": 40.89,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/kasim-indirimleri-2026-en-cok-dusen-urunler",
+      "path": "/blog/kasim-indirimleri-2026-en-cok-dusen-urunler",
+      "kind": "blog",
+      "clicks": 2.0,
+      "imps": 131.0,
+      "pos": 7.64,
+      "ctr": 1.5267175572519083
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/istanbul-temizlik-fiyatlari-online-hesaplama-2026",
+      "path": "/blog/istanbul-temizlik-fiyatlari-online-hesaplama-2026",
+      "kind": "blog",
+      "clicks": 2.0,
+      "imps": 128.0,
+      "pos": 9.02,
+      "ctr": 1.5625
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/blog/kis-lastigi-zorunlulugu-2026-istanbul",
+      "path": "/blog/kis-lastigi-zorunlulugu-2026-istanbul",
+      "kind": "blog",
+      "clicks": 0.0,
+      "imps": 121.0,
+      "pos": 8.32,
+      "ctr": 0.0
+    }
+  ],
+  "commercial_query_ctr_gaps": [
+    {
+      "q": "inşaat temizliği fiyatları 2026",
+      "clicks": 2.0,
+      "imps": 81.0,
+      "pos": 8.23,
+      "ctr": 2.4691358024691357
+    },
+    {
+      "q": "kaba inşaat temizliği fiyatları 2026",
+      "clicks": 1.0,
+      "imps": 72.0,
+      "pos": 9.67,
+      "ctr": 1.3888888888888888
+    },
+    {
+      "q": "sarıyer cam temizliği",
+      "clicks": 0.0,
+      "imps": 69.0,
+      "pos": 12.71,
+      "ctr": 0.0
+    },
+    {
+      "q": "bahçelievler cam temizliği",
+      "clicks": 0.0,
+      "imps": 48.0,
+      "pos": 17.4,
+      "ctr": 0.0
+    },
+    {
+      "q": "ofis temizlik ücreti",
+      "clicks": 0.0,
+      "imps": 44.0,
+      "pos": 7.16,
+      "ctr": 0.0
+    },
+    {
+      "q": "sinema bilet fiyatları 2026",
+      "clicks": 0.0,
+      "imps": 41.0,
+      "pos": 9.73,
+      "ctr": 0.0
+    }
+  ],
+  "money_page_performance": [
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler/ev-temizligi",
+      "path": "/hizmetler/ev-temizligi",
+      "kind": "hizmet",
+      "clicks": 2.0,
+      "imps": 200.0,
+      "pos": 7.22,
+      "ctr": 1.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler/insaat-sonrasi-temizlik",
+      "path": "/hizmetler/insaat-sonrasi-temizlik",
+      "kind": "hizmet",
+      "clicks": 0.0,
+      "imps": 32.0,
+      "pos": 31.41,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler/ofis-temizligi",
+      "path": "/hizmetler/ofis-temizligi",
+      "kind": "hizmet",
+      "clicks": 0.0,
+      "imps": 36.0,
+      "pos": 20.22,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler/cam-temizligi",
+      "path": "/hizmetler/cam-temizligi",
+      "kind": "hizmet",
+      "clicks": 0.0,
+      "imps": 132.0,
+      "pos": 40.89,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler/dis-cephe-temizligi",
+      "path": "/hizmetler/dis-cephe-temizligi",
+      "kind": "hizmet",
+      "clicks": 1.0,
+      "imps": 492.0,
+      "pos": 48.43,
+      "ctr": 0.20325203252032523
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler/koltuk-yikama",
+      "path": "/hizmetler/koltuk-yikama",
+      "kind": "hizmet",
+      "clicks": 1.0,
+      "imps": 44.0,
+      "pos": 7.52,
+      "ctr": 2.272727272727273
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler/hali-temizligi",
+      "path": "/hizmetler/hali-temizligi",
+      "kind": "hizmet",
+      "clicks": 1.0,
+      "imps": 39.0,
+      "pos": 45.26,
+      "ctr": 2.564102564102564
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer",
+      "path": "/bolgeler/sariyer",
+      "kind": "bolge",
+      "clicks": 1.0,
+      "imps": 226.0,
+      "pos": 40.93,
+      "ctr": 0.4424778761061947
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/ev-temizligi",
+      "path": "/bolgeler/sariyer/ev-temizligi",
+      "kind": "bolge",
+      "clicks": 0.0,
+      "imps": 41.0,
+      "pos": 35.78,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/ofis-temizligi",
+      "path": "/bolgeler/sariyer/ofis-temizligi",
+      "kind": "bolge",
+      "clicks": 1.0,
+      "imps": 11.0,
+      "pos": 36.09,
+      "ctr": 9.090909090909092
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/cam-temizligi",
+      "path": "/bolgeler/sariyer/cam-temizligi",
+      "kind": "bolge",
+      "clicks": 0.0,
+      "imps": 67.0,
+      "pos": 9.58,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/dis-cephe-temizligi",
+      "path": "/bolgeler/sariyer/dis-cephe-temizligi",
+      "kind": "bolge",
+      "clicks": 0.0,
+      "imps": 57.0,
+      "pos": 8.16,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/insaat-sonrasi-temizlik",
+      "path": "/bolgeler/sariyer/insaat-sonrasi-temizlik",
+      "kind": "bolge",
+      "clicks": 0.0,
+      "imps": 23.0,
+      "pos": 19.26,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/zekeriyakoy",
+      "path": "/bolgeler/sariyer/zekeriyakoy",
+      "kind": "bolge",
+      "clicks": 3.0,
+      "imps": 151.0,
+      "pos": 14.14,
+      "ctr": 1.9867549668874174
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/maslak",
+      "path": "/bolgeler/sariyer/maslak",
+      "kind": "bolge",
+      "clicks": 1.0,
+      "imps": 274.0,
+      "pos": 31.99,
+      "ctr": 0.36496350364963503
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/maslak-ofis-temizligi",
+      "path": "/bolgeler/sariyer/maslak-ofis-temizligi",
+      "kind": "bolge",
+      "clicks": 0.0,
+      "imps": 7.0,
+      "pos": 43.86,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/randevu",
+      "path": "/randevu",
+      "kind": "conversion",
+      "clicks": 2.0,
+      "imps": 68.0,
+      "pos": 25.34,
+      "ctr": 2.941176470588235
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/fiyat-hesaplama",
+      "path": "/fiyat-hesaplama",
+      "kind": "conversion",
+      "clicks": 10.0,
+      "imps": 446.0,
+      "pos": 16.88,
+      "ctr": 2.242152466367713
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/iletisim",
+      "path": "/iletisim",
+      "kind": "conversion",
+      "clicks": 2.0,
+      "imps": 411.0,
+      "pos": 9.09,
+      "ctr": 0.48661800486618007
+    }
+  ],
+  "zero_click_money_pages": [
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler/cam-temizligi",
+      "path": "/hizmetler/cam-temizligi",
+      "kind": "hizmet",
+      "clicks": 0.0,
+      "imps": 132.0,
+      "pos": 40.89,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/koltuk-yikama",
+      "path": "/bolgeler/sariyer/koltuk-yikama",
+      "kind": "bolge",
+      "clicks": 0.0,
+      "imps": 82.0,
+      "pos": 37.02,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/cam-temizligi",
+      "path": "/bolgeler/sariyer/cam-temizligi",
+      "kind": "bolge",
+      "clicks": 0.0,
+      "imps": 67.0,
+      "pos": 9.58,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/bahcelievler/cam-temizligi",
+      "path": "/bolgeler/bahcelievler/cam-temizligi",
+      "kind": "bolge",
+      "clicks": 0.0,
+      "imps": 66.0,
+      "pos": 28.68,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/dis-cephe-temizligi",
+      "path": "/bolgeler/sariyer/dis-cephe-temizligi",
+      "kind": "bolge",
+      "clicks": 0.0,
+      "imps": 57.0,
+      "pos": 8.16,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sisli/cam-temizligi",
+      "path": "/bolgeler/sisli/cam-temizligi",
+      "kind": "bolge",
+      "clicks": 0.0,
+      "imps": 48.0,
+      "pos": 17.42,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/gaziosmanpasa/cam-temizligi",
+      "path": "/bolgeler/gaziosmanpasa/cam-temizligi",
+      "kind": "bolge",
+      "clicks": 0.0,
+      "imps": 41.0,
+      "pos": 10.9,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/ev-temizligi",
+      "path": "/bolgeler/sariyer/ev-temizligi",
+      "kind": "bolge",
+      "clicks": 0.0,
+      "imps": 41.0,
+      "pos": 35.78,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler/ofis-temizligi",
+      "path": "/hizmetler/ofis-temizligi",
+      "kind": "hizmet",
+      "clicks": 0.0,
+      "imps": 36.0,
+      "pos": 20.22,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/bakirkoy",
+      "path": "/bolgeler/bakirkoy",
+      "kind": "bolge",
+      "clicks": 0.0,
+      "imps": 32.0,
+      "pos": 20.97,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler/insaat-sonrasi-temizlik",
+      "path": "/hizmetler/insaat-sonrasi-temizlik",
+      "kind": "hizmet",
+      "clicks": 0.0,
+      "imps": 32.0,
+      "pos": 31.41,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/umraniye",
+      "path": "/bolgeler/umraniye",
+      "kind": "bolge",
+      "clicks": 0.0,
+      "imps": 31.0,
+      "pos": 22.13,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/bahcelievler/dis-cephe-temizligi",
+      "path": "/bolgeler/bahcelievler/dis-cephe-temizligi",
+      "kind": "bolge",
+      "clicks": 0.0,
+      "imps": 25.0,
+      "pos": 38.4,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sisli/ofis-temizligi",
+      "path": "/bolgeler/sisli/ofis-temizligi",
+      "kind": "bolge",
+      "clicks": 0.0,
+      "imps": 24.0,
+      "pos": 15.17,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/pendik/ev-temizligi",
+      "path": "/bolgeler/pendik/ev-temizligi",
+      "kind": "bolge",
+      "clicks": 0.0,
+      "imps": 24.0,
+      "pos": 16.08,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/bahcelievler/insaat-sonrasi-temizlik",
+      "path": "/bolgeler/bahcelievler/insaat-sonrasi-temizlik",
+      "kind": "bolge",
+      "clicks": 0.0,
+      "imps": 24.0,
+      "pos": 25.46,
+      "ctr": 0.0
+    },
+    {
+      "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/insaat-sonrasi-temizlik",
+      "path": "/bolgeler/sariyer/insaat-sonrasi-temizlik",
+      "kind": "bolge",
+      "clicks": 0.0,
+      "imps": 23.0,
+      "pos": 19.26,
+      "ctr": 0.0
+    }
+  ],
+  "top_queries": [
+    {
+      "q": "inşaat temizliği fiyatları 2026",
+      "clicks": 2.0,
+      "imps": 81.0,
+      "pos": 8.23,
+      "ctr": 2.4691358024691357
+    },
+    {
+      "q": "pendik ev temizliği fiyatları",
+      "clicks": 2.0,
+      "imps": 29.0,
+      "pos": 12.03,
+      "ctr": 6.896551724137931
+    },
+    {
+      "q": "dış cephe temizliği",
+      "clicks": 1.0,
+      "imps": 275.0,
+      "pos": 26.41,
+      "ctr": 0.36363636363636365
+    },
+    {
+      "q": "kaba inşaat temizliği fiyatları 2026",
+      "clicks": 1.0,
+      "imps": 72.0,
+      "pos": 9.67,
+      "ctr": 1.3888888888888888
+    },
+    {
+      "q": "su baskını temizliği",
+      "clicks": 1.0,
+      "imps": 45.0,
+      "pos": 12.51,
+      "ctr": 2.2222222222222223
+    },
+    {
+      "q": "sarıyer temizlik şirketi",
+      "clicks": 1.0,
+      "imps": 41.0,
+      "pos": 31.66,
+      "ctr": 2.4390243902439024
+    },
+    {
+      "q": "sarıyer temizlik",
+      "clicks": 1.0,
+      "imps": 37.0,
+      "pos": 7.08,
+      "ctr": 2.7027027027027026
+    },
+    {
+      "q": "inşaat temizlik fiyatı",
+      "clicks": 1.0,
+      "imps": 18.0,
+      "pos": 8.94,
+      "ctr": 5.555555555555555
+    },
+    {
+      "q": "inşaat sonrası temizlik fiyat",
+      "clicks": 1.0,
+      "imps": 12.0,
+      "pos": 9.67,
+      "ctr": 8.333333333333332
+    },
+    {
+      "q": "ev temizliği",
+      "clicks": 1.0,
+      "imps": 10.0,
+      "pos": 12.9,
+      "ctr": 10.0
+    },
+    {
+      "q": "istanbul temizlik",
+      "clicks": 1.0,
+      "imps": 8.0,
+      "pos": 1.0,
+      "ctr": 12.5
+    },
+    {
+      "q": "maltepe ev temizlik fiyat",
+      "clicks": 1.0,
+      "imps": 7.0,
+      "pos": 7.86,
+      "ctr": 14.285714285714285
+    },
+    {
+      "q": "detayla",
+      "clicks": 1.0,
+      "imps": 1.0,
+      "pos": 3.0,
+      "ctr": 100.0
+    },
+    {
+      "q": "zekeriyaköy",
+      "clicks": 1.0,
+      "imps": 1.0,
+      "pos": 3.0,
+      "ctr": 100.0
+    },
+    {
+      "q": "istanbul gaziosmanpaşa",
+      "clicks": 1.0,
+      "imps": 1.0,
+      "pos": 5.0,
+      "ctr": 100.0
+    },
+    {
+      "q": "maslak temizlik şirketi",
+      "clicks": 0.0,
+      "imps": 139.0,
+      "pos": 22.4,
+      "ctr": 0.0
+    },
+    {
+      "q": "zekeriyaköy temizlik şirketi",
+      "clicks": 0.0,
+      "imps": 116.0,
+      "pos": 39.57,
+      "ctr": 0.0
+    },
+    {
+      "q": "istanbul kış lastiği zorunluluğu 2026",
+      "clicks": 0.0,
+      "imps": 95.0,
+      "pos": 8.41,
+      "ctr": 0.0
+    },
+    {
+      "q": "maslak temizlik firmaları",
+      "clicks": 0.0,
+      "imps": 82.0,
+      "pos": 52.24,
+      "ctr": 0.0
+    },
+    {
+      "q": "plaza temizliği",
+      "clicks": 0.0,
+      "imps": 82.0,
+      "pos": 64.68,
+      "ctr": 0.0
+    },
+    {
+      "q": "sarıyer cam temizliği",
+      "clicks": 0.0,
+      "imps": 69.0,
+      "pos": 12.71,
+      "ctr": 0.0
+    },
+    {
+      "q": "istanbul dış cephe temizliği",
+      "clicks": 0.0,
+      "imps": 64.0,
+      "pos": 88.92,
+      "ctr": 0.0
+    },
+    {
+      "q": "sarıyer koltuk yıkama",
+      "clicks": 0.0,
+      "imps": 57.0,
+      "pos": 43.79,
+      "ctr": 0.0
+    },
+    {
+      "q": "bahçelievler cam temizliği",
+      "clicks": 0.0,
+      "imps": 48.0,
+      "pos": 17.4,
+      "ctr": 0.0
+    },
+    {
+      "q": "sarıyer temizlikçi",
+      "clicks": 0.0,
+      "imps": 47.0,
+      "pos": 37.89,
+      "ctr": 0.0
+    },
+    {
+      "q": "ofis temizlik ücreti",
+      "clicks": 0.0,
+      "imps": 44.0,
+      "pos": 7.16,
+      "ctr": 0.0
+    },
+    {
+      "q": "ataşehir dış cephe temizliği",
+      "clicks": 0.0,
+      "imps": 42.0,
+      "pos": 77.0,
+      "ctr": 0.0
+    },
+    {
+      "q": "sinema bilet fiyatları 2026",
+      "clicks": 0.0,
+      "imps": 41.0,
+      "pos": 9.73,
+      "ctr": 0.0
+    },
+    {
+      "q": "ofis temizliği fiyatları",
+      "clicks": 0.0,
+      "imps": 38.0,
+      "pos": 14.11,
+      "ctr": 0.0
+    },
+    {
+      "q": "villa temizlik fiyatları 2026",
+      "clicks": 0.0,
+      "imps": 37.0,
+      "pos": 9.76,
+      "ctr": 0.0
+    }
+  ],
+  "gsc_issue_files": {
+    "Önemli sorunlar.csv": 8,
+    "Kritik olmayan sorunlar.csv": 0
+  },
+  "chart_rows": 133
+}

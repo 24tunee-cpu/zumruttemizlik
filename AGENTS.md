@@ -289,6 +289,7 @@ Her öneride: fayda · risk · efor · öncelik. Trafik/sıralama garantisi yok.
 | 2026-11-10 | Blog v8: 100 derin fiyat/maliyet rehberi (top-CTR formatı), drip yok — doğrudan yayın; `npm run seed:blogs-v8`; tag `otomatik yayın v8` |
 | 2026-11-16 | Blog v9: 100 CTR/hook (Ads koltuk+inşaat ağırlıklı), marka-güvenli clickbait, drip yok; `npm run seed:blogs-v9`; tag `otomatik yayın v9` |
 | 2026-11-16 | Blog v10: 300 ultimate SEO (uzun form, CTR+evergreen, fiyat/süreç/yerel/Ads), drip yok; `npm run seed:blogs-v10`; tag `otomatik yayın v10` |
+| 2026-12-01 | Blog v11: 100 money/lead (inşaat HT + fiyat + Sarıyer), 5/gün drip (2 Ara 2026–), tag `otomatik yayın v11`; `npm run seed:blogs-v11` |
 | 2026-11-01 | AI backlog: GeoMentionCheck skor kartı, CleaningService schema, TL;DR extract, prompt bank genişleme, v6 köprü sertleştirme, llms↔NAP validate, identity.json |
 | 2026-11-02 | Infra hardening: cron timing-safe auth, CI, admin server gate, Upstash rate-limit opsiyonel, health, HSTS/CORS, HomeAndConstructionBusiness schema, Netlify dep kaldırıldı |
 | 2026-11-02 | Feed stack: RSS 2.0 + Atom 1.0 + JSON Feed 1.1 (`/feed.xml`, `/atom.xml`, `/feed.json`), autodiscovery, robots sitemap keşfi |

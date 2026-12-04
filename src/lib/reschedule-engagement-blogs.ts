@@ -7,6 +7,8 @@ import {
   BLOG_V6_SCHEDULE_ANCHOR_ISO,
   BLOG_V7_PUBLISH_PER_DAY,
   BLOG_V7_SCHEDULE_ANCHOR_ISO,
+  BLOG_V11_PUBLISH_PER_DAY,
+  BLOG_V11_SCHEDULE_ANCHOR_ISO,
 } from './blog-schedule';
 
 export type RescheduleEngagementResult = {
@@ -18,6 +20,7 @@ export type RescheduleEngagementResult = {
   v5Count: number;
   v6Count?: number;
   v7Count?: number;
+  v11Count?: number;
 };
 
 type DraftPost = {
@@ -182,6 +185,53 @@ export async function scheduleV7CommercialQueue(
     v4Count: 0,
     v5Count: 0,
     v7Count: drafts.length,
+  };
+}
+
+/**
+ * v11 money/lead taslaklar — günde 5, BLOG_V11_SCHEDULE_ANCHOR_ISO’dan.
+ */
+export async function scheduleV11MoneyQueue(
+  prisma: PrismaClient
+): Promise<RescheduleEngagementResult> {
+  const drafts = await prisma.blogPost.findMany({
+    where: {
+      published: false,
+      tags: { has: 'otomatik yayın v11' },
+    },
+    select: { id: true, slug: true, createdAt: true, tags: true },
+    orderBy: { createdAt: 'asc' },
+  });
+
+  const seedPosts: BlogSeedPost[] = drafts.map((d) => ({
+    slug: d.slug,
+    title: d.slug,
+    excerpt: '',
+    content: '',
+    category: 'Temizlik',
+    tags: ['istanbul'],
+  }));
+
+  const scheduled = assignPublishSchedule(seedPosts, {
+    anchor: new Date(BLOG_V11_SCHEDULE_ANCHOR_ISO),
+    postsPerDay: BLOG_V11_PUBLISH_PER_DAY,
+  });
+
+  for (let i = 0; i < drafts.length; i++) {
+    await prisma.blogPost.update({
+      where: { id: drafts[i].id },
+      data: { scheduledPublishAt: scheduled[i].scheduledPublishAt },
+    });
+  }
+
+  return {
+    total: drafts.length,
+    days: Math.ceil(drafts.length / BLOG_V11_PUBLISH_PER_DAY) || 0,
+    firstPublishAt: scheduled[0]?.scheduledPublishAt.toISOString() ?? '',
+    lastPublishAt: scheduled[scheduled.length - 1]?.scheduledPublishAt.toISOString() ?? '',
+    v4Count: 0,
+    v5Count: 0,
+    v11Count: drafts.length,
   };
 }
 

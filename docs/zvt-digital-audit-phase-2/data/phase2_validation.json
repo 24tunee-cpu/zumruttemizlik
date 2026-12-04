@@ -1,0 +1,928 @@
+{
+  "date": "2026-12-03",
+  "gsc_filter": "Web, Son 16 ay (Filtreler.csv); grafik 2026-07-08..2026-12-01",
+  "issue01_hizmet": {
+    "exact_service_detail_urls": [
+      {
+        "path": "/hizmetler/ev-temizligi",
+        "clicks": 2,
+        "impressions": 254,
+        "ctr_pct": 0.79,
+        "position": 7.12
+      },
+      {
+        "path": "/hizmetler/dis-cephe-temizligi",
+        "clicks": 1,
+        "impressions": 525,
+        "ctr_pct": 0.19,
+        "position": 48.62
+      },
+      {
+        "path": "/hizmetler/hali-temizligi",
+        "clicks": 1,
+        "impressions": 45,
+        "ctr_pct": 2.22,
+        "position": 49.07
+      },
+      {
+        "path": "/hizmetler/koltuk-yikama",
+        "clicks": 1,
+        "impressions": 44,
+        "ctr_pct": 2.27,
+        "position": 7.52
+      },
+      {
+        "path": "/hizmetler/cam-temizligi",
+        "clicks": 0,
+        "impressions": 140,
+        "ctr_pct": 0,
+        "position": 42.22
+      },
+      {
+        "path": "/hizmetler/insaat-sonrasi-temizlik",
+        "clicks": 0,
+        "impressions": 43,
+        "ctr_pct": 0,
+        "position": 31.42
+      },
+      {
+        "path": "/hizmetler/ofis-temizligi",
+        "clicks": 0,
+        "impressions": 37,
+        "ctr_pct": 0,
+        "position": 19.89
+      }
+    ],
+    "hub": {
+      "url": "https://www.zumrutvaditemizlik.com/hizmetler",
+      "path": "/hizmetler",
+      "type": "hizmet",
+      "offtopic": "0",
+      "clicks": "1",
+      "impressions": "392",
+      "ctr_pct": "0.26",
+      "position": "10.9"
+    },
+    "sum_detail_clicks": 5,
+    "sum_detail_impressions": 1088,
+    "phase1_claimed_clicks": 6,
+    "note": "Phase1 by_page_type.hizmet.pages=8 included hub+7 details or 8 details — recompute lists exact URLs"
+  },
+  "issue03_offtopic": {
+    "offtopic_blog_count": 73,
+    "offtopic_blog_clicks": 27,
+    "offtopic_blog_impressions": 2754,
+    "phase1_claimed_pages": 81,
+    "phase1_claimed_queries": 102,
+    "query_offtopic_note": "Phase1 query class used OFFTOPIC regex on 598 query rows; re-count below",
+    "query_offtopic_count": 102,
+    "query_offtopic_clicks": 2,
+    "query_offtopic_impressions": 924
+  },
+  "issue05": {
+    "maslak_queries": [
+      {
+        "query": "maslak temizlik şirketi",
+        "clicks": 0,
+        "impressions": 149,
+        "ctr": 0,
+        "position": 24.96
+      },
+      {
+        "query": "maslak temizlik firmaları",
+        "clicks": 0,
+        "impressions": 82,
+        "ctr": 0,
+        "position": 52.24
+      },
+      {
+        "query": "maslak temizlik şirketleri",
+        "clicks": 0,
+        "impressions": 24,
+        "ctr": 0,
+        "position": 32.92
+      },
+      {
+        "query": "maslak guvenlik sirketleri",
+        "clicks": 0,
+        "impressions": 17,
+        "ctr": 0,
+        "position": 82.47
+      },
+      {
+        "query": "maslak kuru temizleme",
+        "clicks": 0,
+        "impressions": 10,
+        "ctr": 0,
+        "position": 59.7
+      },
+      {
+        "query": "maslak rezidans tadilat maliyeti",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 37.4
+      },
+      {
+        "query": "maslak ofis tadilatı",
+        "clicks": 0,
+        "impressions": 4,
+        "ctr": 0,
+        "position": 66
+      },
+      {
+        "query": "maslak halı yıkama",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 3
+      },
+      {
+        "query": "maslak temizlik",
+        "clicks": 0,
+        "impressions": 2,
+        "ctr": 0,
+        "position": 67
+      },
+      {
+        "query": "maslak mutfak yenileme",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 91
+      }
+    ],
+    "zeker_queries": [
+      {
+        "query": "zekeriyaköy temizlik şirketi",
+        "clicks": 0,
+        "impressions": 130,
+        "ctr": 0,
+        "position": 41.22
+      },
+      {
+        "query": "zekeriyaköy kuru temizleme",
+        "clicks": 0,
+        "impressions": 10,
+        "ctr": 0,
+        "position": 53.2
+      },
+      {
+        "query": "zekeriyaköy temizlikçi",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 42.6
+      },
+      {
+        "query": "zekeriyaköy",
+        "clicks": 1,
+        "impressions": 1,
+        "ctr": 100,
+        "position": 3
+      }
+    ],
+    "sariyer_top": [
+      {
+        "query": "sarıyer cam temizliği",
+        "clicks": 0,
+        "impressions": 69,
+        "ctr": 0,
+        "position": 12.71
+      },
+      {
+        "query": "sarıyer koltuk yıkama",
+        "clicks": 0,
+        "impressions": 62,
+        "ctr": 0,
+        "position": 46.24
+      },
+      {
+        "query": "sarıyer temizlikçi",
+        "clicks": 0,
+        "impressions": 47,
+        "ctr": 0,
+        "position": 37.89
+      },
+      {
+        "query": "sarıyer temizlik şirketi",
+        "clicks": 1,
+        "impressions": 43,
+        "ctr": 2.33,
+        "position": 30.23
+      },
+      {
+        "query": "sarıyer temizlik",
+        "clicks": 1,
+        "impressions": 40,
+        "ctr": 2.5,
+        "position": 6.62
+      },
+      {
+        "query": "sarıyer dış cephe temizliği",
+        "clicks": 0,
+        "impressions": 27,
+        "ctr": 0,
+        "position": 3.74
+      },
+      {
+        "query": "sarıyer ev temizliği",
+        "clicks": 0,
+        "impressions": 20,
+        "ctr": 0,
+        "position": 27.1
+      },
+      {
+        "query": "sarıyer temizlik firması",
+        "clicks": 0,
+        "impressions": 17,
+        "ctr": 0,
+        "position": 29.35
+      },
+      {
+        "query": "sarıyer villa temizliği",
+        "clicks": 0,
+        "impressions": 16,
+        "ctr": 0,
+        "position": 57.69
+      },
+      {
+        "query": "sarıyer ofis temizliği",
+        "clicks": 0,
+        "impressions": 11,
+        "ctr": 0,
+        "position": 15
+      },
+      {
+        "query": "sarıyer daire temizliği",
+        "clicks": 0,
+        "impressions": 7,
+        "ctr": 0,
+        "position": 21.43
+      },
+      {
+        "query": "sarıyer temizlik şirketleri",
+        "clicks": 0,
+        "impressions": 6,
+        "ctr": 0,
+        "position": 6.83
+      },
+      {
+        "query": "koltuk yıkama sarıyer",
+        "clicks": 0,
+        "impressions": 5,
+        "ctr": 0,
+        "position": 11.6
+      },
+      {
+        "query": "halı yıkama sarıyer",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 1
+      },
+      {
+        "query": "istanbul sarıyer",
+        "clicks": 0,
+        "impressions": 1,
+        "ctr": 0,
+        "position": 8
+      }
+    ],
+    "maslak_pages": [
+      {
+        "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/maslak",
+        "path": "/bolgeler/sariyer/maslak",
+        "type": "bolge",
+        "offtopic": "0",
+        "clicks": "1",
+        "impressions": "281",
+        "ctr_pct": "0.36",
+        "position": "32.09"
+      },
+      {
+        "url": "https://www.zumrutvaditemizlik.com/geo-sss/maslak-guvenilir-firma-2026",
+        "path": "/geo-sss/maslak-guvenilir-firma-2026",
+        "type": "geo-sss",
+        "offtopic": "0",
+        "clicks": "0",
+        "impressions": "108",
+        "ctr_pct": "0",
+        "position": "47.26"
+      },
+      {
+        "url": "https://www.zumrutvaditemizlik.com/blog/maslak-profesyonel-temizlik-firma-secimi-rehberi-2026",
+        "path": "/blog/maslak-profesyonel-temizlik-firma-secimi-rehberi-2026",
+        "type": "blog",
+        "offtopic": "0",
+        "clicks": "0",
+        "impressions": "18",
+        "ctr_pct": "0",
+        "position": "47.06"
+      },
+      {
+        "url": "https://www.zumrutvaditemizlik.com/blog/maslak-ev-temizligi-fiyatlari-2026",
+        "path": "/blog/maslak-ev-temizligi-fiyatlari-2026",
+        "type": "blog",
+        "offtopic": "0",
+        "clicks": "0",
+        "impressions": "17",
+        "ctr_pct": "0",
+        "position": "9.82"
+      },
+      {
+        "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/maslak-ofis-temizligi",
+        "path": "/bolgeler/sariyer/maslak-ofis-temizligi",
+        "type": "bolge",
+        "offtopic": "0",
+        "clicks": "0",
+        "impressions": "16",
+        "ctr_pct": "0",
+        "position": "43.75"
+      },
+      {
+        "url": "https://www.zumrutvaditemizlik.com/blog/maslak-avrupa-insaat-sonrasi-temizlik-fiyatlari-2026",
+        "path": "/blog/maslak-avrupa-insaat-sonrasi-temizlik-fiyatlari-2026",
+        "type": "blog",
+        "offtopic": "0",
+        "clicks": "0",
+        "impressions": "4",
+        "ctr_pct": "0",
+        "position": "38"
+      },
+      {
+        "url": "https://www.zumrutvaditemizlik.com/blog/sariyer-ev-temizligi-maslak-zekeriyakoy",
+        "path": "/blog/sariyer-ev-temizligi-maslak-zekeriyakoy",
+        "type": "blog",
+        "offtopic": "0",
+        "clicks": "0",
+        "impressions": "4",
+        "ctr_pct": "0",
+        "position": "87"
+      },
+      {
+        "url": "https://www.zumrutvaditemizlik.com/blog/maslak-avrupa-tasinma-temizligi-fiyatlari-2026",
+        "path": "/blog/maslak-avrupa-tasinma-temizligi-fiyatlari-2026",
+        "type": "blog",
+        "offtopic": "0",
+        "clicks": "0",
+        "impressions": "2",
+        "ctr_pct": "0",
+        "position": "10"
+      },
+      {
+        "url": "https://www.zumrutvaditemizlik.com/blog/plaza-ofis-temizligi-maslak-sariyer-2026",
+        "path": "/blog/plaza-ofis-temizligi-maslak-sariyer-2026",
+        "type": "blog",
+        "offtopic": "0",
+        "clicks": "0",
+        "impressions": "1",
+        "ctr_pct": "0",
+        "position": "1"
+      },
+      {
+        "url": "https://www.zumrutvaditemizlik.com/blog/maslak-ofis-temizlik-m2-ucret-2026",
+        "path": "/blog/maslak-ofis-temizlik-m2-ucret-2026",
+        "type": "blog",
+        "offtopic": "0",
+        "clicks": "0",
+        "impressions": "1",
+        "ctr_pct": "0",
+        "position": "6"
+      }
+    ],
+    "zeker_pages": [
+      {
+        "url": "https://www.zumrutvaditemizlik.com/blog/zekeriyakoy-temizlik-fiyatlari-2026",
+        "path": "/blog/zekeriyakoy-temizlik-fiyatlari-2026",
+        "type": "blog",
+        "offtopic": "0",
+        "clicks": "4",
+        "impressions": "54",
+        "ctr_pct": "7.41",
+        "position": "8.13"
+      },
+      {
+        "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/zekeriyakoy",
+        "path": "/bolgeler/sariyer/zekeriyakoy",
+        "type": "bolge",
+        "offtopic": "0",
+        "clicks": "3",
+        "impressions": "165",
+        "ctr_pct": "1.82",
+        "position": "14.27"
+      },
+      {
+        "url": "https://www.zumrutvaditemizlik.com/blog/zekeriyakoy-avrupa-airbnb-kisa-konaklama-temizlik-rehberi-2026",
+        "path": "/blog/zekeriyakoy-avrupa-airbnb-kisa-konaklama-temizlik-rehberi-2026",
+        "type": "blog",
+        "offtopic": "0",
+        "clicks": "0",
+        "impressions": "36",
+        "ctr_pct": "0",
+        "position": "8.42"
+      },
+      {
+        "url": "https://www.zumrutvaditemizlik.com/bolgeler/sariyer/zekeriyakoy-ev-temizligi",
+        "path": "/bolgeler/sariyer/zekeriyakoy-ev-temizligi",
+        "type": "bolge",
+        "offtopic": "0",
+        "clicks": "0",
+        "impressions": "9",
+        "ctr_pct": "0",
+        "position": "48.11"
+      },
+      {
+        "url": "https://www.zumrutvaditemizlik.com/blog/sariyer-ev-temizligi-maslak-zekeriyakoy",
+        "path": "/blog/sariyer-ev-temizligi-maslak-zekeriyakoy",
+        "type": "blog",
+        "offtopic": "0",
+        "clicks": "0",
+        "impressions": "4",
+        "ctr_pct": "0",
+        "position": "87"
+      },
+      {
+        "url": "https://www.zumrutvaditemizlik.com/blog/zekeriyakoy-avrupa-tasinma-temizligi-fiyatlari-2026",
+        "path": "/blog/zekeriyakoy-avrupa-tasinma-temizligi-fiyatlari-2026",
+        "type": "blog",
+        "offtopic": "0",
+        "clicks": "0",
+        "impressions": "2",
+        "ctr_pct": "0",
+        "position": "3"
+      },
+      {
+        "url": "https://www.zumrutvaditemizlik.com/blog/zekeriyakoy-avrupa-insaat-sonrasi-temizlik-fiyatlari-2026",
+        "path": "/blog/zekeriyakoy-avrupa-insaat-sonrasi-temizlik-fiyatlari-2026",
+        "type": "blog",
+        "offtopic": "0",
+        "clicks": "0",
+        "impressions": "1",
+        "ctr_pct": "0",
+        "position": "2"
+      },
+      {
+        "url": "https://www.zumrutvaditemizlik.com/blog/zekeriyakoy-periyodik-villa-ucret-2026",
+        "path": "/blog/zekeriyakoy-periyodik-villa-ucret-2026",
+        "type": "blog",
+        "offtopic": "0",
+        "clicks": "0",
+        "impressions": "1",
+        "ctr_pct": "0",
+        "position": "8"
+      },
+      {
+        "url": "https://www.zumrutvaditemizlik.com/blog/lux-villa-temizligi-sariyer-zekeriyakoy-rehberi-2026",
+        "path": "/blog/lux-villa-temizligi-sariyer-zekeriyakoy-rehberi-2026",
+        "type": "blog",
+        "offtopic": "0",
+        "clicks": "0",
+        "impressions": "1",
+        "ctr_pct": "0",
+        "position": "51"
+      }
+    ]
+  },
+  "issue07_insaat_queries": [
+    {
+      "query": "inşaat temizliği fiyatları 2026",
+      "clicks": 2,
+      "impressions": 97,
+      "ctr": 2.06,
+      "position": 8.48
+    },
+    {
+      "query": "kaba inşaat temizliği fiyatları 2026",
+      "clicks": 1,
+      "impressions": 82,
+      "ctr": 1.22,
+      "position": 9.7
+    },
+    {
+      "query": "inşaat sonrası temizlik fiyatları 2026",
+      "clicks": 0,
+      "impressions": 40,
+      "ctr": 0,
+      "position": 9.68
+    },
+    {
+      "query": "tadilat sonrası temizlik",
+      "clicks": 0,
+      "impressions": 25,
+      "ctr": 0,
+      "position": 25.88
+    },
+    {
+      "query": "bahçelievler inşaat sonrası temizlik",
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 43.55
+    },
+    {
+      "query": "inşaat temizlik fiyatı",
+      "clicks": 1,
+      "impressions": 18,
+      "ctr": 5.56,
+      "position": 8.94
+    },
+    {
+      "query": "maltepe inşaat sonrası temizlik",
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 89.85
+    },
+    {
+      "query": "inşaat sonrası temizlik fiyat",
+      "clicks": 1,
+      "impressions": 12,
+      "ctr": 8.33,
+      "position": 9.67
+    },
+    {
+      "query": "istanbul inşaat sonrasi temizlik",
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 92.25
+    },
+    {
+      "query": "inşaat sonrası temizlik",
+      "clicks": 1,
+      "impressions": 10,
+      "ctr": 10,
+      "position": 21.9
+    },
+    {
+      "query": "inşaat sonrasi temizlik istanbul",
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 93.5
+    },
+    {
+      "query": "2026 inşaat temizliği fiyatları",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 9.57
+    },
+    {
+      "query": "inşaat temizliği fiyatları",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 52.86
+    },
+    {
+      "query": "kaba inşaat temizliği fiyatları",
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 75.29
+    },
+    {
+      "query": "maslak rezidans tadilat maliyeti",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 37.4
+    },
+    {
+      "query": "etiler villa tadilat maliyeti",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 57.6
+    },
+    {
+      "query": "inşaat sonrasi temizlik anadolu yakasi",
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 100.4
+    },
+    {
+      "query": "inşaat sonrası temizlik fiyatları",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 60.75
+    },
+    {
+      "query": "maslak ofis tadilatı",
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 66
+    },
+    {
+      "query": "inşaat temizliği",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 2.33
+    },
+    {
+      "query": "inşaat temizliği günlük ne kadar",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 6.33
+    },
+    {
+      "query": "inşaat sonrası temizlik fiyatı",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9.67
+    },
+    {
+      "query": "inşaat ev temizliği fiyatları",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 20.67
+    },
+    {
+      "query": "inşaat sonrası ev temizliği fiyatları",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 53
+    },
+    {
+      "query": "inşaat tozu nasıl temizlenir",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 74.67
+    },
+    {
+      "query": "istanbul inşaat sonrası temizlik",
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 91
+    },
+    {
+      "query": "inşaat sonrası temizlik ne kadar",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "levent villa tadilat maliyeti",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 54.5
+    },
+    {
+      "query": "tarabya rezidans tadilat maliyeti",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 55
+    },
+    {
+      "query": "inşaat temizliği nasıl yapılır",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 76
+    },
+    {
+      "query": "kaba inşaat temizliği nasıl yapılır",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 80.5
+    },
+    {
+      "query": "i̇nşaat/tadilat sonrası temizlik",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 92
+    },
+    {
+      "query": "inşaat temizliği istanbul",
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 94
+    },
+    {
+      "query": "inşaat tadilat",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3
+    },
+    {
+      "query": "inşaat sonrası temizliği",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4
+    },
+    {
+      "query": "inşaat sonrası daire temizliği",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7
+    },
+    {
+      "query": "inşaat temizliği ne kadar",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8
+    },
+    {
+      "query": "inşaat sonrası",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 9
+    },
+    {
+      "query": "inşaat daire temizliği ne kadar",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10
+    },
+    {
+      "query": "ankara inşaat sonrası temizlik",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11
+    },
+    {
+      "query": "sarıyer rezidans tadilat maliyeti",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 12
+    },
+    {
+      "query": "tadilat sonrası temizlik fiyatları",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 15
+    },
+    {
+      "query": "bostancı rezidans tadilat maliyeti",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 23
+    },
+    {
+      "query": "inşaat sonu temizlik",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 27
+    },
+    {
+      "query": "suadiye rezidans tadilat maliyeti",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 34
+    },
+    {
+      "query": "inşaat temizliği püf noktaları",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 37
+    },
+    {
+      "query": "tarabya villa tadilat maliyeti",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 39
+    },
+    {
+      "query": "kartal rezidans tadilat maliyeti",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 73
+    },
+    {
+      "query": "kadıköy rezidans tadilat maliyeti",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 79
+    },
+    {
+      "query": "yıldız inşaat sonrası temizlik",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 81
+    },
+    {
+      "query": "şişli rezidans tadilat maliyeti",
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 94
+    }
+  ],
+  "ads_week": {
+    "header_row": 0,
+    "columns": [
+      "Kampanya Adı",
+      "Kampanya Grubu Adı",
+      "Kampanya Durumu",
+      "Maliyet",
+      "Tıklamalar",
+      "TO"
+    ],
+    "row_count": 2,
+    "sample": [
+      {
+        "Kampanya Adı": "Leads-Search-1ZVT | Sarıyer & İstanbul | Yüksek Değerli Temizlik Talepleri",
+        "Kampanya Grubu Adı": "",
+        "Kampanya Durumu": "Etkin",
+        "Maliyet": "₺869,26",
+        "Tıklamalar": "16",
+        "TO": "%11,03"
+      },
+      {
+        "Kampanya Adı": "Leads-Search-2ZVT | Sarıyer | Koltuk Yıkama",
+        "Kampanya Grubu Adı": "",
+        "Kampanya Durumu": "Etkin",
+        "Maliyet": "₺159,62",
+        "Tıklamalar": "3",
+        "TO": "%7,32"
+      }
+    ]
+  },
+  "type_totals": {
+    "home": {
+      "pages": 1,
+      "clicks": 73,
+      "impressions": 2043
+    },
+    "fiyat": {
+      "pages": 2,
+      "clicks": 14,
+      "impressions": 806
+    },
+    "blog": {
+      "pages": 572,
+      "clicks": 121,
+      "impressions": 8485
+    },
+    "diger": {
+      "pages": 8,
+      "clicks": 17,
+      "impressions": 748
+    },
+    "bolge": {
+      "pages": 68,
+      "clicks": 18,
+      "impressions": 1908
+    },
+    "geo-sss": {
+      "pages": 30,
+      "clicks": 7,
+      "impressions": 305
+    },
+    "donusum": {
+      "pages": 2,
+      "clicks": 4,
+      "impressions": 504
+    },
+    "hizmet": {
+      "pages": 8,
+      "clicks": 6,
+      "impressions": 1480
+    },
+    "cozum": {
+      "pages": 30,
+      "clicks": 3,
+      "impressions": 331
+    },
+    "sss": {
+      "pages": 5,
+      "clicks": 0,
+      "impressions": 28
+    }
+  }
+}
