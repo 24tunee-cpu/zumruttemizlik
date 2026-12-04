@@ -135,6 +135,7 @@ export const GEO_GBP_CHECKLIST = [
   'Citation: Bing + Yandex kayıtlı (kullanıcı); URL’leri env + Admin GEO tracker’a yaz; Apple Connect opsiyonel',
   'sameAs: YouTube / FB / IG / Pinterest / LinkedIn → site-contact.social (şema graph)',
   'YouTube: kanal var; hizmet/önce-sonra video ağırlığı artır (yalnız soundtrack AI citability düşük)',
+  'Faz A GEO leapfrog (2026-12-04): tahmini fiyat citability · llms 3.2 · Google yorum hijyeni · soft mahalle — ISO/MERSİS yok (Faz B)',
   'E-posta (SEO değil): DNS’te SPF + DMARC ekle — teslimat/sahtecilik; Vercel paneli dışı',
 ] as const;
 

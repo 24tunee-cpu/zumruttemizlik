@@ -12,6 +12,7 @@ import {
 } from '@/lib/seo';
 import { Calculator, Calendar, MessageCircle } from 'lucide-react';
 import { SITE_CONTACT } from '@/config/site-contact';
+import { PRICE_CITABILITY_DISCLAIMER } from '@/config/geo-citability';
 import { ConversionSeoAside } from '@/components/site/ConversionSeoAside';
 import { StickySeoCtaBar } from '@/components/site/StickySeoCtaBar';
 import { clampMetaDescription, clampMetaTitle } from '@/lib/meta-clamp';
@@ -163,6 +164,9 @@ export default async function FiyatlarPage() {
           <p className="mt-3 text-slate-600 dark:text-slate-300">
             Aşağıdaki tablolar orta–üst segment hizmet için referans aralıklarıdır. Admin panelden
             güncellenen satırlar varsa listenin üstünde gösterilir.
+          </p>
+          <p className="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm leading-6 text-amber-950 dark:text-amber-50">
+            {PRICE_CITABILITY_DISCLAIMER}
           </p>
           <PricingTablesSection adminPricing={adminPricing} />
         </div>

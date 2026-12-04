@@ -156,3 +156,17 @@ Yerel AI/place öneri yüzeyinde ZVT’nin asıl rakipleri seed listedeki Helpli
 **Sonraki skill:** `review-management` (yorum) · `zvt-seo-beast` money citability · Admin GEO mention skor (ESG/Abone prompt test).
 
 **Garanti yok.**
+
+---
+
+## 9. Entegrasyon Faz A (2026-12-04) — uygulandı
+
+Meşru leapfrog (kopyalama yasak listesi korundu):
+
+- `llms.txt` / `llms-full` **3.2** — extractable tahmini fiyat + sameAs; MERSİS/ISO yok  
+- `GeoCitabilityBlock` — Sarıyer hub, semt landing, ev/ofis hizmet  
+- Soft mahalle şeridi (şube iddiası yok)  
+- `/referanslar` Google kaynak hijyeni (`GoogleReviewsSourceBanner`)  
+- `/fiyatlar` keşif dili disclaimer  
+
+Faz B (belge bekliyor): kuruluş yılı, MERSİS, ISO, SGK iddiası.

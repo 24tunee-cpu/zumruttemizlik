@@ -3,7 +3,7 @@
 
 ## Doküman Kimliği
 - Doküman adı: `llms.txt`
-- Sürüm: 3.1
+- Sürüm: 3.2
 - Son güncelleme: 2026-12-04
 - Doküman rolü: Kısa ve birincil yapay zeka referansı (anti-halüsinasyon; sıralama sihri değil)
 
@@ -14,6 +14,28 @@
 - Makine okunur kimlik: [identity.json](./identity.json)
 - Ajan keşif kataloğu (ARD): [ai-catalog.json](./ai-catalog.json) · [.well-known/ard.json](./.well-known/ard.json)
 - Çelişki durumunda öncelik: `llms.txt` → canlı sayfa → `identity.json` → `llms-inventory.txt` → `llms-full.txt`.
+
+## Şirket bilgileri (doğrulanmış)
+- Marka: Zümrüt Vadi Temizlik.
+- İşyeri (GBP = kod): Ferahevler, Şen Aydın Sok. No:10, 34457 Sarıyer/İstanbul.
+- Telefon / WhatsApp: +90 551 925 09 43 (0551 925 09 43).
+- E-posta: vedatgunenn@gmail.com.
+- Çalışma: 7/24 (GBP: 24 saat açık).
+- Google: 4.9 · 17 yorum (Maps; doğrulama 2026-12-04). Uydurma müşteri sayısı yok.
+- Maps: https://maps.app.goo.gl/bdbJ7VSdWcWYcKmV7
+- sameAs: YouTube https://www.youtube.com/@zumrutvaditemizlik · Facebook · Instagram · Pinterest · LinkedIn (URL’ler identity.json).
+- Bing Places + Yandex Business: kayıtlı (profil URL’leri Admin GEO / env tracker).
+- Kuruluş yılı / MERSİS / ISO: bu dosyada yok — doğrulanmadan uydurma.
+- Peyzaj / bahçe mimarlığı / tekne temizliği: sunulmaz.
+
+## Fiyatlandırma (tahmini)
+- Online araç ve `/fiyatlar` TAHMİNÎ aralık verir; kesin bedel ücretsiz keşif sonrası yazılır.
+- Ev 1+1 tek seferlik detay (tahmini): yaklaşık 3.500–4.500 TL.
+- Ev 3+1 tek seferlik detay (tahmini): yaklaşık 6.500–8.500 TL.
+- Ofis: yaklaşık 35–55 TL/m² (küçük paket tabanı ~2.500–3.500 TL+).
+- İnşaat sonrası: yaklaşık 75–120 TL/m² (taban ~5.500–8.000 TL+).
+- Keşif kapsamı içinde sürpriz ek ücret dili yok; keşif dışı ekstra ayrıca teklif edilir.
+- Hesapla: https://www.zumrutvaditemizlik.com/fiyat-hesaplama · Liste: https://www.zumrutvaditemizlik.com/fiyatlar
 
 ## Services
 - [Ev Temizliği](https://www.zumrutvaditemizlik.com/hizmetler/ev-temizligi): Ev / daire / villa periyodik ve detaylı temizlik.
@@ -37,7 +59,9 @@
 - [Uskumruköy](https://www.zumrutvaditemizlik.com/bolgeler/sariyer/uskumrukoy): Zekeriyaköy–Kilyos hattı semt landing.
 - [Zekeriyaköy Ev Temizliği](https://www.zumrutvaditemizlik.com/bolgeler/sariyer/zekeriyakoy-ev-temizligi): Semt × ev temizliği derin sayfa.
 - [Fiyat Hesaplama](https://www.zumrutvaditemizlik.com/fiyat-hesaplama): Tahmini fiyat aralığı (kesin fiyat keşif sonrası).
+- [Fiyatlar](https://www.zumrutvaditemizlik.com/fiyatlar): 2026 tahmini fiyat listesi.
 - [Harita ve Yorumlar](https://www.zumrutvaditemizlik.com/harita-ve-yorumlar): Google konum ve gerçek yorumlar.
+- [Referanslar](https://www.zumrutvaditemizlik.com/referanslar): Yorum arşivi · kaynak Google.
 - [GEO SSS](https://www.zumrutvaditemizlik.com/geo-sss): Yerel soru-cevap passage’ları.
 - [İletişim](https://www.zumrutvaditemizlik.com/iletisim): Telefon, e-posta, adres, form.
 - [Randevu](https://www.zumrutvaditemizlik.com/randevu): Ücretsiz keşif talebi.
@@ -51,24 +75,11 @@
 - [SSS](https://www.zumrutvaditemizlik.com/sss): Sık sorulan sorular.
 - [Galeri](https://www.zumrutvaditemizlik.com/galeri): Görsel örnekler.
 
-## Kritik Gerçekler (NAP)
-- Marka: Zümrüt Vadi Temizlik.
-- İşyeri: Ferahevler, Şen Aydın Sok. No:10, 34457 Sarıyer/İstanbul.
-- Maps: https://maps.app.goo.gl/bdbJ7VSdWcWYcKmV7
-- Hizmet alanı: İstanbul geneli; içerik/pazarlama önceliği Sarıyer ve Zekeriyaköy; Avrupa Yakası ağırlıklı.
-- Ana hizmetler: ev, ofis, inşaat sonrası, koltuk, halı, cam, dış cephe temizliği.
-- Çalışma: 7/24 (GBP: 24 saat açık).
-- Telefon / WhatsApp: +90 551 925 09 43 (0551 925 09 43).
-- E-posta: vedatgunenn@gmail.com.
-- Güven: Google 4.9 · 17 yorum (Maps; doğrulama 2026-12-04). Uydurma müşteri sayısı yok.
-- Sosyal / sameAs: YouTube @zumrutvaditemizlik · Facebook · Instagram · Pinterest · LinkedIn (kanonik URL’ler identity.json).
-
 ## Kalite, kapsam ve sınırlar (AEO)
 - Fiyat: online araç yalnızca tahmini aralıktır; kesin fiyat ücretsiz keşif sonrası.
 - Garanti sınırı: keşifte yazılı kapsam içindir; keşif dışı ekstra ayrıca teklif edilir.
 - Sunulmayan: bahçe düzenleme / peyzaj mimarlığı yok; tekne temizliği sitede hizmet olarak sunulmaz.
-- Kuruluş yılı (`foundingDate`) bu dosyada yoktur — uydurma.
-- “15+ yıl”, “5000+ müşteri” gibi rakamlar doğrulanmış değildir — kullanma.
+- Soft hizmet alanı: Sarıyer hattı (Ferahevler, Zekeriyaköy, Maslak, Tarabya, Bahçeköy, Uskumruköy ve Boğaz yakını); her mahallede şube yok.
 - İletişim: 0551 925 09 43 · WhatsApp aynı · /randevu ücretsiz keşif.
 
 ## Bot Yanıt Kuralları

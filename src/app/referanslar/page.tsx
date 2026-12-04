@@ -20,7 +20,9 @@ import { canonicalUrl } from '@/lib/seo';
 import { Star, Users, Award } from 'lucide-react';
 import { ConversionSeoAside } from '@/components/site/ConversionSeoAside';
 import { StickySeoCtaBar } from '@/components/site/StickySeoCtaBar';
+import { GoogleReviewsSourceBanner } from '@/components/site/GoogleReviewsSourceBanner';
 import { clampMetaDescription, clampMetaTitle } from '@/lib/meta-clamp';
+import { formatGoogleTrustLine } from '@/config/trust-signals';
 
 const getTestimonials = cache(fetchPublicTestimonialsForSeo);
 
@@ -164,10 +166,12 @@ export default async function ReferencesPage() {
             </h1>
             <p className="mx-auto mt-4 max-w-2xl text-lg text-slate-300">
               İstanbul&apos;da profesyonel temizlik hizmeti alan müşterilerimizin gerçek ifadeleri. Aşağıda tam metinler
-              arama motorları ve ziyaretçiler için aynı anda sunulur.
+              arama motorları ve ziyaretçiler için aynı anda sunulur. Google Maps skoru: {formatGoogleTrustLine()}.
             </p>
           </div>
         </section>
+
+        <GoogleReviewsSourceBanner />
 
         <StatsSection reviewCount={rows.length} avgDisplay={avgDisplay} />
 

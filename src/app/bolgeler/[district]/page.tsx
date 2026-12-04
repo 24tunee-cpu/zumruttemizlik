@@ -23,6 +23,7 @@ import { DistrictBreadcrumb } from '@/components/site/DistrictBreadcrumb';
 import { DistrictHubLinks } from '@/components/site/DistrictHubLinks';
 import { StickySeoCtaBar } from '@/components/site/StickySeoCtaBar';
 import { ConversionSeoAside } from '@/components/site/ConversionSeoAside';
+import { GeoCitabilityBlock } from '@/components/site/GeoCitabilityBlock';
 import { SITE_CONTACT, toTelHref } from '@/config/site-contact';
 import { formatGoogleTrustLine } from '@/config/trust-signals';
 import { clampMetaDescription, clampMetaTitle } from '@/lib/meta-clamp';
@@ -281,6 +282,14 @@ export default async function DistrictPage({ params }: Props) {
                 </Link>
               </div>
             ) : null}
+
+            <GeoCitabilityBlock
+              districtName={districtData.name}
+              tone="dark"
+              showSoftNeighborhoods={isSariyerHub}
+              showPriceEstimates
+              showServiceTable
+            />
 
             <div className="mt-6 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
               <p className="text-sm font-medium text-emerald-100">Yakın bölgeler</p>

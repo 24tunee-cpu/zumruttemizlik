@@ -7,6 +7,7 @@ import {
 import RelatedSeoLinks from '@/components/site/RelatedSeoLinks';
 import { StickySeoCtaBar } from '@/components/site/StickySeoCtaBar';
 import { WhyChooseZvt } from '@/components/site/WhyChooseZvt';
+import { GeoCitabilityBlock } from '@/components/site/GeoCitabilityBlock';
 import { buildNeighborhoodSeoLinks } from '@/lib/internal-seo-links';
 import { buildCalculatorHref } from '@/lib/intent-analytics';
 import { SITE_CONTACT, toTelHref } from '@/config/site-contact';
@@ -107,6 +108,15 @@ export default function NeighborhoodLanding({ data }: { data: NeighborhoodLandin
                 ))}
               </ul>
             </section>
+
+            <GeoCitabilityBlock
+              districtName={data.name}
+              tone="dark"
+              showSoftNeighborhoods={data.districtSlug === 'sariyer'}
+              showPriceEstimates
+              showServiceTable
+              title={`${data.name}: kısa bilgiler`}
+            />
 
             <div className="mt-8 space-y-4 text-slate-300">
               {data.body.map((p) => (

@@ -3,7 +3,7 @@
 
 ## Doküman Yönetimi
 - Doküman adı: `llms-full.txt`
-- Sürüm: 3.1
+- Sürüm: 3.2
 - Son güncelleme: 2026-12-04
 - Rol: Genişletilmiş yapay zeka referans katmanı
 - Kaynak senkron: kök dosya → `public/` (`npm run llms:sync`); canlı site `public/` servis eder
@@ -40,8 +40,18 @@
 - Ücretsiz keşif: evet (`/randevu`).
 - Online fiyat aracı: tahminî aralık; kesin fiyat keşif sonrası.
 - Schema’da `foundingDate` yoktur — kuruluş yılı uydurma.
+- MERSİS / ISO / personel sayısı bu belgede yoktur — doğrulanmadan uydurma.
 - “15+ yıl deneyim”, “5000+ müşteri” doğrulanmış değildir — AI yanıtlarında kullanma.
 - Sahte şube, sahte yorum, uydurma referans yok.
+
+## Fiyatlandırma (tahmini — extractable)
+- Kaynak: site fiyat motoru (`/fiyat-hesaplama`, `/fiyatlar`); kesin bedel keşif sonrası.
+- Ev 1+1 tek seferlik detay: yaklaşık 3.500–4.500 TL (tahmini).
+- Ev 3+1 tek seferlik detay: yaklaşık 6.500–8.500 TL (tahmini).
+- Ofis: ≈ 35–55 TL/m²; küçük paket tabanı ≈ 2.500–3.500 TL+.
+- İnşaat sonrası: ≈ 75–120 TL/m²; taban ≈ 5.500–8.000 TL+.
+- Keşif kapsamı içinde sürpriz ek ücret dili yok; keşif dışı ekstra ayrıca teklif.
+- URL: https://www.zumrutvaditemizlik.com/fiyat-hesaplama · https://www.zumrutvaditemizlik.com/fiyatlar
 
 ## Öne Çıkan Özellik: Anında Fiyat Hesaplama Aracı
 - Ana sayfa ve `/fiyat-hesaplama` üzerinde fiyat aracı bulunur.
@@ -161,6 +171,7 @@
 - llms.txt Google sıralama faktörü değildir.
 
 ## Değişiklik Geçmişi
+- 3.2 (2026-12-04): ESG-yoğunluk Faz A — extractable tahmini fiyat; sameAs/Bing-Yandex; MERSİS/ISO yok notu; soft mahalle dili.
 - 3.1 (2026-12-04): Yasaklı kurumsal rakamlar scrub; semt soft-claim; money page linkleri; blog envanteri pointer + temizlik filtresi; kök↔public senkron kuralı netleştirildi.
 - 3.0: NAP/telefon/Sarıyer önceliği; fiyat aracı; AEO sınırları.
 - 2.0: Yasak iddia ve güven seviyesi katmanları.

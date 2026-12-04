@@ -27,6 +27,7 @@ import { SITE_CONTACT, toTelHref } from '@/config/site-contact';
 import RelatedSeoLinks from '@/components/site/RelatedSeoLinks';
 import { StickySeoCtaBar } from '@/components/site/StickySeoCtaBar';
 import { WhyChooseZvt } from '@/components/site/WhyChooseZvt';
+import { GeoCitabilityBlock } from '@/components/site/GeoCitabilityBlock';
 import {
   GeoExtractAnswer,
   buildServiceExtractAnswer,
@@ -573,6 +574,17 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         {/* Main Content */}
         <main className="bg-white dark:bg-slate-900">
           <article className="mx-auto max-w-4xl px-4 py-16 sm:px-6 lg:px-8">
+            {service.slug === 'ev-temizligi' || service.slug === 'ofis-temizligi' ? (
+              <GeoCitabilityBlock
+                districtName="Sarıyer / İstanbul"
+                tone="light"
+                showSoftNeighborhoods={service.slug === 'ev-temizligi'}
+                showPriceEstimates
+                showServiceTable
+                title={`${service.title}: kısa bilgiler`}
+              />
+            ) : null}
+
             {/* Service Image */}
             {displayImage ? (
               <figure className="mb-12 aspect-video overflow-hidden rounded-2xl">
