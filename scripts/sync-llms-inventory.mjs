@@ -1,6 +1,8 @@
 /**
  * Build-time llms-full.txt blog envanteri — tsx gerektirmez (Vercel NODE_ENV=production).
  * Runtime cron FS yazmaz; canlı liste: /llms-inventory.txt
+ *
+ * 2026-12-04: Offtopic/stale dump yasak — yalnız temizlik niyetli örnekler (max 40) + pointer.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,6 +10,14 @@ import { PrismaClient } from '@prisma/client';
 
 const SECTION_START = '## Otomatik Blog Envanteri (GEO)';
 const SECTION_END = '## GEO SSS Mini Sayfalar';
+const MAX_EMBEDDED = 40;
+
+/** blog-offtopic-noindex.ts ile hizalı (mjs — TS import yok) */
+const CLEANING_INTENT_RE =
+  /(temizli|temizlik|yikama|yıkama|hijyen|koltuk|hali-|halı|insaat|inşaat|tadilat|ofis-temiz|(^|-)ofis(-|$)|villa|tasinma|taşınma|kira-teslim|dis-cephe|dış-cephe|cam-temiz|cam-sil|plaza-dis|bosaltma|dezenfekt|leke|ev-temiz|deep-clean|fine-clean|periyodik-temiz|genel-ev|mutfak-banyo|banyo-temiz|zemin-temiz)/i;
+
+const OFFTOPIC_PATTERN_RE =
+  /(sinema|dogalgaz|doğalgaz|elektrik-faturasi|vergi-dairesi|emlak-vergisi|belediye-vergi|vergi-takvimi|vergi-iadesi|thy-mil|otopark|metrobus|metrobüs|airpods|black-friday|cyber-monday|hepsiburada|trendyol|amazon-tr|5g-kapsama|whatsapp-|istanbulkart|muzeler|nufus-mudurlugu|nufus-artisi|grip-sezonu|-asisi-|kayak-sezonu|balik-pazari|tuketici-kredisi|enflasyon|ucak-bileti|konser-etkinlik|iphone-|android-yeni|android-guncelleme|trafik-ceza|kira-fiyatlari|kira-artisi|kira-artis|kira-sozlesmesi|market-fiyatlari|yaz-etkinlik|cocuk-atolye|deprem-zamani|konut-sigortasi|iett-otobus|ulasim-zammi|uludag-kayak|sahte-indirim|kasim-indirim|vizyon-kasim|kahve-kulturu|anaokulu|kres-ucret|pet-kuafor)/i;
 
 function siteUrl() {
   const raw =
@@ -41,6 +51,13 @@ function patchSection(content, block) {
   return `${content.trimEnd()}\n\n${block}`;
 }
 
+function isCleaningIntent(post) {
+  const hay = [post.slug, post.title, post.category].filter(Boolean).join(' ');
+  if (!CLEANING_INTENT_RE.test(hay)) return false;
+  if (OFFTOPIC_PATTERN_RE.test(post.slug) && !CLEANING_INTENT_RE.test(post.slug)) return false;
+  return true;
+}
+
 async function main() {
   if (!process.env.DATABASE_URL) {
     console.log('[llms:inventory] DATABASE_URL yok — atlandı');
@@ -69,20 +86,22 @@ async function main() {
     const posts = await prisma.blogPost.findMany({
       where: { published: true },
       orderBy: { updatedAt: 'desc' },
-      take: 200,
+      take: 400,
       select: { slug: true, title: true, category: true, updatedAt: true },
     });
 
+    const cleaning = posts.filter(isCleaningIntent).slice(0, MAX_EMBEDDED);
     const now = new Date().toISOString().slice(0, 10);
     const lines = [
       SECTION_START,
       `- Son otomatik güncelleme: ${now}`,
-      `- Yayınlanmış blog sayısı: ${posts.length}`,
-      `- Not: AI motorları bu listeyi site haritası tamamlayıcısı olarak kullanabilir.`,
-      `- Canlı envanter: ${base}/llms-inventory.txt`,
+      `- Bu dosyada sabit uzun blog listesi tutulmaz (stale/offtopic sızıntı önleme).`,
+      `- Canlı tam envanter: ${base}/llms-inventory.txt`,
+      `- Gömülü örnek (temizlik niyeti, max ${MAX_EMBEDDED}): ${cleaning.length} / yayınlanan tarama ${posts.length}`,
+      `- AI alıntısı için öncelik: /hizmetler/*, /bolgeler/sariyer*, temizlik niyetli bloglar; alakasız gündem yazıları otorite kaynağı değildir.`,
       '',
     ];
-    for (const p of posts) {
+    for (const p of cleaning) {
       lines.push(
         `- [${p.title}](${base}/blog/${p.slug}): ${p.category} — güncelleme ${p.updatedAt.toISOString().slice(0, 10)}`
       );
@@ -100,7 +119,7 @@ async function main() {
       // kök yazılamazsa public yeterli
     }
     fs.writeFileSync(publicFile, content, 'utf8');
-    console.log(`[llms:inventory] ok — ${posts.length} blog`);
+    console.log(`[llms:inventory] ok — cleaning ${cleaning.length} (tarama ${posts.length})`);
   } finally {
     await prisma.$disconnect();
   }
